@@ -37,15 +37,15 @@ const levels = [
       <>
         <h2 class="k-h2">교과목</h2>
         <div class="k-table-wrap">
-          <table class="k-table kc-table">
+          <table class="k-table k-table--stack kc-table">
             <thead><tr><th scope="col">구분</th><th scope="col">학수번호</th><th scope="col">교과목명</th><th scope="col">개설 학기</th></tr></thead>
             <tbody>
               {levels.flatMap(({ level, label }) => courses.filter((c) => c.level === level).map((c) => (
                 <tr>
                   <td class="k-c"><span class:list={['k-pill', level === 'Graduate' && 'k-pill--teal']}>{label}</span></td>
-                  <td class="k-c">{c.code}</td>
-                  <td class="k-c"><strong>{c.titleKo || c.title}</strong></td>
-                  <td class="k-c">{c.semesterKo || '–'}</td>
+                  <td class="k-c" data-label="학수번호">{c.code}</td>
+                  <td class="k-c" data-label="교과목명"><strong>{c.titleKo || c.title}</strong></td>
+                  <td class="k-c" data-label="개설 학기">{c.semesterKo || '–'}</td>
                 </tr>
               )))}
             </tbody>

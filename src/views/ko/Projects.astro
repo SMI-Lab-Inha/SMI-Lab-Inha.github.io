@@ -45,7 +45,7 @@ const grantSchema = projects.map((project) => ({
         <>
           <h2 class="k-h2">{g.heading} <span class="kp-count">{g.items.length}건</span></h2>
           <div class="k-table-wrap">
-            <table class="k-table kp-table">
+            <table class="k-table k-table--stack kp-table">
               <thead>
                 <tr><th scope="col">과제명</th><th scope="col">지원기관</th><th scope="col">연구기간</th><th scope="col">역할</th></tr>
               </thead>
@@ -61,9 +61,9 @@ const grantSchema = projects.map((project) => ({
                         </span>
                       )}
                     </td>
-                    <td class="kp-funder">{funderLabel(p, 'ko')}</td>
-                    <td class="k-c">{periodKo(p.period)}</td>
-                    <td class="k-c">
+                    <td class="kp-funder" data-label="지원기관">{funderLabel(p, 'ko')}</td>
+                    <td class="k-c" data-label="연구기간">{periodKo(p.period)}</td>
+                    <td class="k-c" data-label="역할">
                       <span class:list={['k-pill', p.role === 'Co-Investigator' && 'k-pill--teal']}>{roleKo[p.role]}</span>
                     </td>
                   </tr>

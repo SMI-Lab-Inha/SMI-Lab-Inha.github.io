@@ -50,7 +50,7 @@ const specs = [
 
     <h2 class="k-h2" id="in-house">자체 소프트웨어</h2>
     <div class="k-table-wrap">
-      <table class="k-table ks-table">
+      <table class="k-table k-table--stack ks-table">
         <thead>
           <tr><th scope="col">소프트웨어</th><th scope="col">기능</th><th scope="col">언어</th><th scope="col">상태</th></tr>
         </thead>
@@ -66,9 +66,9 @@ const specs = [
                   </span>
                 )}
               </th>
-              <td class="ks-desc">{s.ko.description}</td>
-              <td class="k-c">{s.language || '—'}</td>
-              <td class="k-c"><span class:list={['k-pill', s.status !== 'public' && 'k-pill--done']}>{status[s.status]}</span></td>
+              <td class="ks-desc" data-label="기능">{s.ko.description}</td>
+              <td class="k-c" data-label="언어">{s.language || '—'}</td>
+              <td class="k-c" data-label="상태"><span class:list={['k-pill', s.status !== 'public' && 'k-pill--done']}>{status[s.status]}</span></td>
             </tr>
           ))}
         </tbody>
@@ -87,7 +87,7 @@ const specs = [
     <h2 class="k-h2" id="computing">전산 장비</h2>
     <p class="ks-text">비선형 해석, 해양구조물 연성 동해석, 매개변수 해석을 위한 워크스테이션 두 대를 운용합니다.</p>
     <div class="k-table-wrap">
-      <table class="k-table ks-spec">
+      <table class="k-table k-table--stack ks-spec">
         <thead>
           <tr>
             <th scope="col">구분</th>
@@ -96,7 +96,7 @@ const specs = [
         </thead>
         <tbody>
           {specs.map(([label, a, b]) => (
-            <tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>
+            <tr><th scope="row">{label}</th><td data-label={machines[0].name}>{a}</td><td data-label={machines[1].name}>{b}</td></tr>
           ))}
         </tbody>
       </table>
@@ -106,11 +106,17 @@ const specs = [
 
 <style>
   .ks-table {
-    min-width: 46rem;
+    min-width: 42rem;
   }
-  .ks-table tbody th {
-    width: 11rem;
-    vertical-align: top;
+  @media (min-width: 641px) {
+    .ks-table tbody th {
+      width: 11rem;
+      vertical-align: top;
+    }
+    .ks-spec tbody th {
+      width: 7rem;
+      text-align: center;
+    }
   }
   .ks-table tr {
     scroll-margin-top: 1rem;
@@ -138,10 +144,6 @@ const specs = [
   }
   .ks-spec {
     min-width: 40rem;
-  }
-  .ks-spec tbody th {
-    width: 7rem;
-    text-align: center;
   }
   .ks-spec thead th span {
     display: block;
