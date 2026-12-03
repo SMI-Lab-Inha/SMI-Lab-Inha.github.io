@@ -216,6 +216,7 @@ export function routesAffectedBy(changedFiles) {
 export function lastmodFor(url, map) {
   const { pathname } = new URL(url);
   if (map.has(pathname)) return map.get(pathname);
-  if (pathname.startsWith('/news/') && map.has('__news__')) return map.get('__news__');
+  // News items in both editions come from news.json and one shared view.
+  if (/^\/(ko\/)?news\//.test(pathname) && map.has('__news__')) return map.get('__news__');
   return undefined;
 }
