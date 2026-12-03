@@ -1,0 +1,725 @@
+---
+// The Korean home page. Written for the Korean site, not adapted from the
+// English one: its readers are Inha students and Korean industry, and it is
+// laid out as Korean university sites are (main visual beside a news board,
+// quick links, research fields, project board, contact). Director, 2026-12-03.
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import d from '../../data/director.json';
+import { members, news, projects, publications, recruitment, researchAreas } from '../../data/content';
+import { newsSlug } from '../../lib/content';
+import { periodKo, telKo } from '../../lib/i18n';
+
+const dated = news.filter((n) => !n.pinned && n.date).sort((a, b) => b.date.localeCompare(a.date));
+const board = dated.slice(0, 5);
+// "N" marks an item from the last 45 days, as Korean notice boards do.
+const now = Date.now();
+const isNew = (date: string) => now - new Date(`${date}T00:00:00Z`).getTime() < 45 * 86_400_000;
+const dot = (date: string) => date.replaceAll('-', '.');
+
+const current = projects.filter((p) => p.status === 'current');
+const journals = publications.filter((p) => p.type === 'journal');
+const journalCount = journals.length;
+// publications.json is kept newest first; titles stay verbatim, as citations.
+const recentPapers = journals.slice(0, 4);
+const tel = telKo(d.phone);
+
+const degreeKo: Record<string, string> = { MSc: '석사과정', PhD: '박사과정' };
+const roleKo: Record<string, string> = { 'Principal Investigator': '연구책임자', 'Co-Investigator': '참여연구원' };
+
+const quick = [
+  { href: '/ko/team/director/', title: '지도교수', note: '서재훈 교수 약력', icon: 'person' },
+  { href: '/ko/research/research-areas/', title: '연구분야', note: '주요 연구분야 소개', icon: 'ship' },
+  { href: '/ko/research/projects/', title: '연구과제', note: '수행 과제와 지원기관', icon: 'doc' },
+  { href: '/ko/publications/journal-papers/', title: '연구실적', note: '국제학술지 논문', icon: 'book' },
+];
+---
+
+<Base title={`인하대학교 ${site.ko.fullName} (SMI Lab)`} description={site.ko.shortDescription}>
+  <section class="kh-top">
+    <div class="wrap kh-top-grid">
+      <div class="kh-visual">
+        <p class="kh-kicker">{site.ko.university} {site.ko.department}</p>
+        <h1>선박해양 구조역학 및<br />구조건전성평가 연구실</h1>
+        <p class="kh-line">
+          선박과 해양구조물의 구조 안전성을 연구합니다.
+        </p>
+        <dl class="kh-stats">
+          <div><dt>수행 중인 과제</dt><dd>{current.length}</dd></div>
+          <div><dt>국제학술지 논문</dt><dd>{journalCount}</dd></div>
+          <div><dt>학생 연구원</dt><dd>{members.length}</dd></div>
+        </dl>
+      </div>
+
+      <div class="kh-side">
+        <section class="kh-board" aria-labelledby="kh-news">
+          <div class="kh-board-head">
+            <h2 id="kh-news">연구실 소식</h2>
+            <a class="kh-more" href="/ko/news/" aria-label="연구실 소식 더보기">+</a>
+          </div>
+          <ul>
+            {board.map((n) => (
+              <li>
+                <a href={`/ko/news/${newsSlug(n)}/`}>
+                  <span class="kh-board-title">{n.ko.title}</span>
+                  {isNew(n.date) && <span class="kh-new" role="img" aria-label="새 소식">N</span>}
+                </a>
+                <time datetime={n.date}>{dot(n.date)}</time>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="kh-recruit" aria-labelledby="kh-recruit">
+          <p class="kh-recruit-state">{recruitment.active ? '모집 중' : '모집 마감'}</p>
+          <h2 id="kh-recruit">대학원생·학부연구생 모집</h2>
+          {recruitment.active && (
+            <p>
+              {recruitment.positions.map((p) => `${degreeKo[p.degree]} ${p.count}명`).join(' · ')}
+              <br />{recruitment.ko.intake}
+            </p>
+          )}
+          {recruitment.undergraduateSlotsAvailable && <p>학부연구생 상시 모집</p>}
+          <a href="/ko/join-us/">모집 요강 보기 →</a>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="kh-quick" aria-label="바로가기">
+    <ul class="wrap">
+      {quick.map((q) => (
+        <li>
+          <a href={q.href}>
+            <span class={`kh-icon kh-icon--${q.icon}`} aria-hidden="true"></span>
+            <span><strong>{q.title}</strong><small>{q.note}</small></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="kh-section">
+    <div class="wrap">
+      <div class="kh-head">
+        <h2>주요 연구분야</h2>
+        <a href="/ko/research/research-areas/">전체 보기 →</a>
+      </div>
+      <ul class="kh-fields">
+        {researchAreas.map((a) => (
+          <li>
+            <a href={`/ko/research/research-areas/#${a.slug}`}>
+              <h3>{a.ko.field}</h3>
+              <ul>
+                {a.ko.work.map((w) => <li>{w}</li>)}
+              </ul>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="kh-section kh-section--subtle">
+    <div class="wrap">
+      <div class="kh-head">
+        <h2>최근 논문</h2>
+        <a href="/ko/publications/journal-papers/">전체 보기 →</a>
+      </div>
+      <ul class="kh-papers">
+        {recentPapers.map((p) => (
+          <li>
+            <p class="kh-paper-kind">국제학술지 · {p.year}</p>
+            <p class="kh-paper-venue" lang="en-GB">{p.venue}</p>
+            <p class="kh-paper-title" lang="en-GB">
+              {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}
+            </p>
+            <p class="kh-paper-meta">{p.inPress && !p.doi ? '게재 확정' : p.volume ? `Vol. ${p.volume}` : ''}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="kh-section">
+    <div class="wrap">
+      <div class="kh-head">
+        <h2>수행 중인 연구과제</h2>
+        <a href="/ko/research/projects/">전체 보기 →</a>
+      </div>
+      <div class="kh-table-wrap">
+        <table class="kh-table">
+          <thead>
+            <tr><th scope="col">과제명</th><th scope="col">지원기관</th><th scope="col">연구기간</th><th scope="col">역할</th></tr>
+          </thead>
+          <tbody>
+            {current.map((p) => (
+              <tr>
+                <td>{p.titleKo ?? p.title}</td>
+                <td>{p.ko.funder}{p.ko.agency && <><br /><small>{p.ko.agency}</small></>}</td>
+                <td class="kh-nowrap">{periodKo(p.period)}</td>
+                <td class="kh-nowrap">{roleKo[p.role] ?? p.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="kh-section kh-section--subtle">
+    <div class="wrap kh-two">
+      <div class="kh-box">
+        <h2>산학협력</h2>
+        <p>
+          조선소, 해상풍력 개발사, 선급, 엔지니어링 기업과의 공동연구와 기술 협력을 환영합니다.
+          협력 가능한 분야는 다음과 같습니다.
+        </p>
+        <ul>
+          <li>선박·해양구조물의 구조 강도와 피로 수명 검토</li>
+          <li>부유식 해상풍력발전기 통합하중해석과 계류선·동적 전력선 설계</li>
+          <li>용접부 균열·결함의 파괴역학 기반 안전성 검토</li>
+          <li>충돌·좌초·폭발 사고 시 구조 손상 예측</li>
+          <li>계측 데이터 기반 구조 모니터링과 디지털 트윈</li>
+        </ul>
+        <p class="kh-box-contact">문의: <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <div class="kh-box">
+        <h2>연락처</h2>
+        <dl class="kh-contact">
+          <div><dt>지도교수</dt><dd><a href="/ko/team/director/">서재훈 교수</a></dd></div>
+          <div><dt>주소</dt><dd>{site.ko.address}</dd></div>
+          <div><dt>전화</dt><dd><a href={`tel:${d.phone.replace(/\s+/g, '')}`}>{tel}</a></dd></div>
+          <div><dt>이메일</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kh-top {
+    background: var(--c-bg-inset);
+    padding-block: 1.75rem;
+  }
+  .kh-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 0;
+  }
+  .kh-visual {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    padding: clamp(2rem, 4vw, 3.5rem);
+    background:
+      radial-gradient(ellipse 70% 60% at 85% 115%, rgba(83, 170, 226, 0.55), transparent 62%),
+      radial-gradient(ellipse 45% 70% at 105% 10%, rgba(83, 170, 226, 0.3), transparent 60%),
+      linear-gradient(120deg, #030d3d 0%, #051766 50%, #0a3a9a 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 23rem;
+  }
+  /* The lab's own mark — ship, turbine and waves, as on the English home
+     page — drawn faintly behind the text (director, 2026-12-03). */
+  .kh-visual::after {
+    content: '';
+    position: absolute;
+    right: -1.5rem;
+    bottom: -2.5rem;
+    width: 21rem;
+    height: 21rem;
+    background: #fff;
+    opacity: 0.1;
+    mask: url('/images/logo.svg') center / contain no-repeat;
+    pointer-events: none;
+  }
+  .kh-visual > * {
+    position: relative;
+    z-index: 1;
+  }
+  .kh-kicker {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    opacity: 0.85;
+  }
+  .kh-visual h1 {
+    margin: 0 0 1rem;
+    color: #fff;
+    font-size: clamp(1.7rem, 1.2rem + 2vw, 2.55rem);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .kh-line {
+    max-width: 34rem;
+    margin: 0 0 1.75rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    opacity: 0.95;
+  }
+  .kh-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.25rem;
+    margin: 0;
+  }
+  .kh-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .kh-stats dt {
+    font-size: 0.85rem;
+    opacity: 0.85;
+  }
+  .kh-stats dd {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .kh-visual,
+  .kh-side,
+  .kh-side > * {
+    min-width: 0;
+  }
+  .kh-side {
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  /* The news board takes the bright university blue Inha's own homepage
+     uses for its news panels, with white lettering (6.3:1), and the red N
+     badge that Inha and the department sites both use. */
+  .kh-board {
+    background: var(--ko-blue);
+    color: #fff;
+    padding: 1.4rem 1.5rem 1.2rem;
+  }
+  .kh-board-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+  }
+  .kh-board h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.2rem;
+  }
+  .kh-more {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    color: #fff;
+    text-decoration: none;
+    line-height: 1;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .kh-more:hover {
+    background: #fff;
+    color: var(--ko-blue);
+  }
+  .kh-board ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kh-board li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding-block: 0.3rem;
+    font-size: 0.92rem;
+  }
+  .kh-board li::before {
+    content: '';
+    flex: none;
+    width: 3px;
+    height: 3px;
+    background: #53aae2;
+    transform: translateY(-0.25rem);
+  }
+  .kh-board li a {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex: 1;
+    min-width: 0;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .kh-board-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kh-board li a:hover .kh-board-title {
+    font-weight: 700;
+  }
+  .kh-new {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 0.95rem;
+    height: 0.95rem;
+    background: #e3262b;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+  .kh-board time {
+    flex: none;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Recruitment takes the teal the department site gives its lab tile. */
+  .kh-recruit {
+    background: var(--ko-teal);
+    color: #fff;
+    padding: 1.4rem 1.5rem;
+  }
+  .kh-recruit .kh-recruit-state {
+    display: inline-block;
+    margin: 0 0 0.5rem;
+    padding: 0.15rem 0.6rem;
+    background: #fff;
+    color: var(--ko-teal);
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 3px;
+  }
+  .kh-recruit h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.3rem;
+    color: #fff;
+  }
+  .kh-recruit p {
+    margin: 0 0 0.4rem;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .kh-recruit a {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .kh-quick {
+    background: var(--c-bg-subtle);
+    border-block: 1px solid var(--c-border);
+  }
+  .kh-quick ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 0;
+    padding-block: 1.6rem;
+    list-style: none;
+  }
+  .kh-quick a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .kh-quick strong {
+    display: block;
+    font-size: 1.08rem;
+  }
+  .kh-quick small {
+    color: var(--c-text-muted);
+    font-size: 0.85rem;
+  }
+  .kh-quick a:hover strong {
+    color: var(--c-accent);
+  }
+  .kh-icon {
+    position: relative;
+    flex: none;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    background: #051766;
+  }
+  .kh-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: #fff;
+    mask: var(--icon) center / contain no-repeat;
+  }
+  .kh-quick li:nth-child(2) .kh-icon {
+    background: var(--ko-blue);
+  }
+  .kh-quick li:nth-child(3) .kh-icon {
+    background: var(--c-sky);
+  }
+  .kh-quick li:nth-child(3) .kh-icon::before {
+    background: #051766;
+  }
+  .kh-quick li:nth-child(4) .kh-icon {
+    background: var(--ko-teal);
+  }
+  .kh-icon--person {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7'/%3E%3C/svg%3E");
+  }
+  /* A ship over waves for research. An earlier mast-and-crossbar drawing read
+     as a grave marker (director, 2026-12-03). */
+  .kh-icon--ship {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 13.5h18l-2.6 4.5H5.6z'/%3E%3Cpath d='M7 13.5V10h7.5v3.5M10 10V7h3v3'/%3E%3Cpath d='M2 21.2c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.7-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1'/%3E%3C/svg%3E");
+  }
+  .kh-icon--doc {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M15 3v4h4M9 11h7M9 15h7M9 19h4'/%3E%3C/svg%3E");
+  }
+  .kh-icon--book {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7'%3E%3Cpath d='M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z'/%3E%3C/svg%3E");
+  }
+
+  .kh-section {
+    padding-block: 3.25rem;
+  }
+  .kh-section--subtle {
+    background: var(--c-bg-subtle);
+    border-block: 1px solid var(--c-border);
+  }
+  .kh-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .kh-head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .kh-head a {
+    color: var(--c-text-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+  .kh-head a:hover {
+    color: var(--c-accent);
+  }
+
+  .kh-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kh-fields > li > a {
+    display: block;
+    height: 100%;
+    padding: 1.35rem 1.4rem 1.2rem;
+    border: 1px solid var(--c-border);
+    border-top: 3px solid var(--c-accent);
+    background: var(--c-bg);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .kh-fields > li > a:hover {
+    border-color: var(--c-accent);
+    box-shadow: 0 8px 18px rgba(5, 23, 102, 0.08);
+  }
+  .kh-fields h3 {
+    margin: 0 0 0.7rem;
+    font-size: 1.08rem;
+    line-height: 1.45;
+  }
+  .kh-fields ul {
+    margin: 0;
+    padding-left: 1rem;
+    color: var(--c-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .kh-papers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kh-papers li {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.3rem;
+    background: var(--c-bg);
+    border: 1px solid var(--c-border);
+  }
+  .kh-papers p {
+    margin: 0;
+  }
+  .kh-paper-kind {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--c-accent);
+  }
+  .kh-paper-venue {
+    margin-top: 0.3rem !important;
+    font-size: 0.85rem;
+    color: var(--c-text-muted);
+  }
+  .kh-paper-title {
+    margin-top: 0.7rem !important;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .kh-paper-title a {
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .kh-paper-title a:hover {
+    color: var(--c-accent);
+  }
+  .kh-paper-meta {
+    margin-top: auto !important;
+    padding-top: 0.7rem;
+    font-size: 0.82rem;
+    color: var(--c-text-muted);
+  }
+  .kh-table-wrap {
+    overflow-x: auto;
+  }
+  .kh-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--c-bg);
+    border-top: 2px solid var(--c-text);
+    font-size: 0.95rem;
+  }
+  .kh-table th {
+    padding: 0.8rem 0.9rem;
+    background: var(--c-bg-inset);
+    border-bottom: 1px solid var(--c-border-strong);
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .kh-table td {
+    padding: 0.85rem 0.9rem;
+    border-bottom: 1px solid var(--c-border);
+    vertical-align: top;
+  }
+  .kh-table td:not(:first-child) {
+    text-align: center;
+  }
+  .kh-table small {
+    color: var(--c-text-muted);
+  }
+  .kh-nowrap {
+    white-space: nowrap;
+  }
+
+  .kh-two {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .kh-box {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    padding: 1.6rem 1.75rem;
+    border: 1px solid var(--c-border);
+    background: var(--c-bg);
+  }
+  .kh-box h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1.35rem;
+  }
+  .kh-box ul {
+    margin: 0 0 1rem;
+    padding-left: 1.1rem;
+    line-height: 1.75;
+  }
+  .kh-box-contact {
+    margin: 0;
+    font-weight: 600;
+  }
+  .kh-box a {
+    text-decoration: none;
+  }
+  .kh-contact {
+    margin: 0;
+  }
+  .kh-contact div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: 0.75rem;
+    padding-block: 0.65rem;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .kh-contact dt {
+    font-weight: 600;
+    color: var(--c-text-muted);
+  }
+  .kh-contact dd {
+    margin: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .kh-top-grid {
+      grid-template-columns: 1fr;
+    }
+    .kh-visual {
+      min-height: 0;
+    }
+    .kh-fields {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kh-quick ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .kh-papers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .kh-top {
+      padding-block: 0;
+    }
+    .kh-top-grid {
+      padding-inline: 0;
+    }
+    .kh-fields,
+    .kh-papers,
+    .kh-two {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kh-quick ul {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .kh-table th:nth-child(4),
+    .kh-table td:nth-child(4) {
+      display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .kh-table th:nth-child(2),
+    .kh-table td:nth-child(2) {
+      display: none;
+    }
+  }
+  .kh-table-wrap {
+    max-width: 100%;
+    min-width: 0;
+  }
+</style>

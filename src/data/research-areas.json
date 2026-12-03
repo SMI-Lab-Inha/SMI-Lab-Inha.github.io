@@ -6,7 +6,7 @@
       "mooring-and-cable-integrity",
       "floating-solar"
     ],
-    "summary": "We work on floating wind, floating solar and offshore substations, mainly on the integrity of moorings and dynamic power cables. CableDyn computes the global dynamics of mooring lines and cables; CableXSec analyses the cable cross-section and its fatigue. The floating solar studies cover wave response, connectors and float arrangement.",
+    "summary": "We work on floating wind, floating solar and offshore substations. For floating wind turbines we treat the system as a whole: integrated load analysis across design load cases, control that accounts for structural damage, and the integrity of moorings and dynamic power cables. CableDyn computes the global dynamics of mooring lines and cables; CableXSec analyses the cable cross-section and its fatigue. The floating solar studies cover wave response, connectors and float arrangement.",
     "short": "Floating wind, floating solar and offshore substations; mooring and power cable integrity.",
     "keywords": [
       "CableDyn",
@@ -15,6 +15,8 @@
       "offshore substations"
     ],
     "topics": [
+      "Integrated load analysis of floating wind turbines: coupled aero-hydro-servo-elastic simulation and the loads it gives across design load cases",
+      "Controllers for floating wind turbines that take structural damage into account",
       "Cross-section mechanics of layered power cable constructions, linking manufacturer-level cable design to the stiffness properties used in global dynamic analysis",
       "Shape and curvature of lazy-wave dynamic cables, where fatigue damage concentrates at the sag and hog bends and the touchdown zone",
       "Inter-wire slip and hysteresis in helical armour, measured in moment-curvature tests and resolved component by component",
@@ -24,7 +26,7 @@
       "Design challenges and standardisation gaps for floating solar systems deployed at sea",
       "Design challenges, structural integrity and standardisation gaps for floating offshore substations"
     ],
-    "methods": "OpenFAST and OrcaFlex for coupled and line dynamics; our in-house packages CableDyn and CableXSec; Bayesian filtering and surrogate modelling in Python.",
+    "methods": "OpenFAST for integrated load analysis across design load cases; OrcaFlex for line dynamics; our in-house packages CableDyn and CableXSec; Bayesian filtering and surrogate modelling in Python.",
     "selected": [
       "10.1016/j.oceaneng.2026.128332",
       "10.1016/j.oceaneng.2026.126528",
@@ -55,9 +57,18 @@
     ],
     "ko": {
       "title": "해양 재생에너지",
-      "short": "부유식 해상풍력·해상 태양광·해상변전소, 계류선과 다이나믹 케이블의 구조건전성",
-      "summary": "부유식 해상풍력, 해상 부유식 태양광, 해상변전소를 대상으로 하며, 특히 계류선과 다이나믹 해저케이블(해상풍력 동적 전력선)의 구조건전성을 중점적으로 연구합니다. 연구실에서 개발한 CableDyn으로 계류선과 케이블의 글로벌 동적 해석을, CableXSec으로 케이블 단면 해석과 피로 평가를 수행합니다. 부유식 태양광 연구에서는 파랑 중 운동응답, 부유체 연결부, 부유체 배치를 다룹니다.",
+      "short": "부유식 해상풍력발전기 시스템 엔지니어링과 통합하중해석, 계류선·해저케이블 설계",
+      "field": "부유식 해상풍력발전기 시스템 엔지니어링·통합하중해석",
+      "work": [
+        "OpenFAST 기반 통합하중해석과 설계하중조건(DLC) 검토",
+        "구조 손상을 고려한 부유식 해상풍력발전기 제어기 설계",
+        "계류선·동적 전력선(다이나믹 해저케이블)의 동적 거동과 피로 수명 예측",
+        "자체 프로그램 CableDyn·CableXSec 개발"
+      ],
+      "summary": "부유식 해상풍력, 해상 부유식 태양광, 해상변전소를 연구합니다. 부유식 해상풍력발전기는 시스템 전체를 대상으로 하여, 설계하중조건별 통합하중해석, 구조 손상을 고려한 제어, 계류선과 다이나믹 해저케이블(해상풍력 동적 전력선)의 구조건전성까지 다룹니다. 연구실에서 개발한 CableDyn으로 계류선과 케이블의 글로벌 동적 해석을, CableXSec으로 케이블 단면 해석과 피로 평가를 수행합니다. 부유식 태양광 연구에서는 파랑 중 운동응답, 부유체 연결부, 부유체 배치를 다룹니다.",
       "topics": [
+        "부유식 해상풍력발전기 통합하중해석: 공력–수력–제어–구조 연성 해석과 설계하중조건(DLC)별 하중 평가",
+        "구조 손상을 고려한 부유식 해상풍력발전기 제어기 설계",
         "부유식 해상풍력발전기 동적 전력선의 단면 역학: 제조사 단면 설계로부터 글로벌 해석에 쓰이는 강성 특성 도출",
         "Lazy-wave 다이나믹 케이블의 형상과 곡률, 피로손상이 집중되는 새그 벤드(sag bend)·호그 벤드(hog bend)와 터치다운 구간",
         "나선형 외장선(armour wire) 간 미끄럼과 굽힘 이력 거동: 모멘트–곡률 시험과 구성 요소별 분석",
@@ -67,7 +78,7 @@
         "해상 부유식 태양광 시스템의 설계상 난제와 표준·기준 미비 사항",
         "해상변전소의 설계상 난제, 구조건전성, 표준·기준 미비 사항"
       ],
-      "methods": "OpenFAST·OrcaFlex 연성 해석 및 계류선·케이블 동적 해석; 자체 소프트웨어 CableDyn, CableXSec; Python 기반 베이지안 필터링과 대리모델"
+      "methods": "OpenFAST 통합하중해석(설계하중조건별 연성 해석); OrcaFlex 계류선·케이블 동적 해석; 자체 소프트웨어 CableDyn, CableXSec; Python 기반 베이지안 필터링과 대리모델"
     }
   },
   {
@@ -103,7 +114,13 @@
     ],
     "ko": {
       "title": "피로 및 파괴",
-      "short": "피로균열 진전, 결함이 있는 구조물의 건전성 평가",
+      "short": "선박·해양구조물의 피로 수명 예측과 균열·결함 안전성 검토",
+      "field": "피로 수명 예측 및 용접부 균열 건전성",
+      "work": [
+        "용접 이음부의 피로균열 진전 예측",
+        "결함이 있는 구조물의 파괴역학 기반 결함 평가(ECA)",
+        "대체연료 저장탱크(IMO Type B·C)의 균열 안전성 연구"
+      ],
       "summary": "결함이 있는 상태로 반복하중을 받는 구조물을 계속 사용할 수 있는지 판단하는 사용적합성 평가를 연구합니다. 파괴역학 기반 결함 평가, 용접 이음부의 피로균열 진전, 파랑 분포표 선택이 피로수명 추정에 미치는 영향을 다룹니다.",
       "topics": [
         "용접 구조물의 공학적 결함 평가(ECA)와 사용적합성 평가(FFS)",
@@ -160,7 +177,13 @@
     ],
     "ko": {
       "title": "운용 중 구조건전성 평가 및 모니터링",
-      "short": "제한된 계측 데이터로 운용 중 하중과 피로손상 추정",
+      "short": "센서 데이터와 인공지능을 활용한 해양구조물 상태 모니터링·디지털 트윈",
+      "field": "구조 모니터링 및 AI‑물리모델 연계 디지털 트윈",
+      "work": [
+        "플랫폼 운동 계측값을 이용한 계류선 장력 추정(가상 센싱)",
+        "칼만 필터·기계학습 기반 구조 상태 추정",
+        "부유식 해상풍력 디지털 트윈 개발"
+      ],
       "summary": "운용 중인 구조물의 하중, 구조 응답, 피로손상을 플랫폼 운동, 계류선 상단 장력, 변형률 같은 소수의 계측값으로부터 추정합니다. 역학 모델에 기반한 가상 센싱, 시스템 식별, 역유한요소법(iFEM)을 사용하며, 운용 평가를 위한 디지털 트윈을 개발하고 있습니다.",
       "topics": [
         "플랫폼 운동으로부터 계류선 장력을 추정하는 물리 기반 가상 센싱: 집중질량 계류선 모델과 칼만 필터 계열 상태 추정",
@@ -215,7 +238,13 @@
     "methods": "Explicit nonlinear finite element analysis in Abaqus; material testing across stress states and temperatures; calibration of Hosford–Coulomb, GTN and BWH criteria; user material subroutines (VUMAT) for shell and solid elements, with the mesh-size regularisation that shell fracture prediction depends on.",
     "ko": {
       "title": "사고 및 손상 시 한계상태",
-      "short": "충돌·좌초·충격·폭발에 의한 연성 파단과 판의 찢김, 손상 구조의 잔류강도",
+      "short": "선박 충돌·좌초·폭발 사고 시 구조 손상 예측과 안전성 연구",
+      "field": "선박 충돌·좌초·폭발 시 구조 손상",
+      "work": [
+        "충돌·좌초 시 선체 손상과 판의 찢김 거동",
+        "수중폭발 충격에 대한 함정 구조 응답",
+        "강재 연성 파단 모델과 Abaqus 사용자 서브루틴(VUMAT) 개발"
+      ],
       "summary": "충돌, 좌초, 충격, 공기 중 폭발과 수중폭발에 의한 판의 찢김, 관통, 구조 손상을 수치해석으로 연구합니다. 해석에 쓰는 파단 모델은 여러 응력 상태와 온도에서 수행한 재료 시험으로 연구실에서 직접 보정합니다. 손상된 구조물의 잔류강도도 평가합니다.",
       "topics": [
         "파단 기준을 적용한 선박 충돌·좌초 해석과 사고한계상태(ALS) 평가",
@@ -264,17 +293,23 @@
     "development": "Propeller–ice interaction and ice milling is a current student topic, within the mandate’s propeller-induced and ice-induced vibration. The lab has no publications on it yet.",
     "ko": {
       "title": "동적 응답",
-      "short": "선박·해양구조물의 진동: 휘핑, 충격 응답, 모드 특성",
-      "summary": "ISSC II.2 위원회의 업무 범위(mandate)에 따라, 안전성·사용성·거주성에 관련된 조선해양 구조물의 진동 응답과 그 불확실성을 다룹니다. 연구실에서는 수중폭발에 의한 선체 거더의 과도 진동과 휘핑, 탑재 장비에 전달되는 충격 가속도, 부유식 해상풍력 터빈의 고유진동수와 감쇠비, 그리고 로터 방위각 샘플링이 이들에 미치는 영향을 연구합니다.",
+      "short": "충격·폭발 하중에 대한 선박 구조와 부유식 해상풍력발전기의 동적 응답",
+      "field": "선박·해양구조물 동적 응답",
+      "work": [
+        "수중폭발에 의한 선체 거더 휘핑 응답",
+        "충격 하중에 대한 선체 구조와 탑재 장비의 응답",
+        "부유식 해상풍력발전기의 고유 주파수·감쇠비와 모드 특성"
+      ],
+      "summary": "ISSC II.2 위원회의 업무 범위(mandate)에 따라, 안전성·사용성·거주성에 관련된 조선해양 구조물의 동적 응답과 그 불확실성을 다룹니다. 연구실에서는 수중폭발에 의한 선체 거더의 과도 응답과 휘핑, 탑재 장비에 전달되는 충격 가속도, 부유식 해상풍력 터빈의 고유 주파수와 감쇠비, 그리고 로터 방위각 샘플링이 이들에 미치는 영향을 연구합니다.",
       "topics": [
         "수중폭발 하중에 의한 선체 거더 휘핑과 선체 비탄성 거동의 영향",
         "장비·무장 탑재부에 전달되는 충격 가속도와 파단 모델에 대한 민감도",
-        "부유식 해상풍력 터빈의 모드 특성: 고유진동수·감쇠비와, 그 추정 결과에 영향을 주는 로터 방위각 샘플링과 평균화",
+        "부유식 해상풍력 터빈의 모드 특성: 고유 주파수·감쇠비와, 그 추정 결과에 영향을 주는 로터 방위각 샘플링과 평균화",
         "선형화 동적 모델의 불확실성: 블레이드 통과 주파수(3P) 고조파의 에일리어싱과 방위각 평균화로 사라지는 주기성",
         "충격성 하중에 대한 비선형 구조 동역학과 과도 응답"
       ],
       "methods": "Abaqus/Explicit 비선형 유한요소해석; 다중 블레이드 좌표 변환(MBC)과 플로케(Floquet) 해석을 포함한 OpenFAST 선형화; 자체 소프트웨어 VANE, pyBModes",
-      "development": "프로펠러–빙 상호작용과 빙 밀링(ice milling)은 현재 학생 연구 주제로, 업무 범위 중 프로펠러 기진 진동과 빙 유기 진동에 해당합니다. 아직 발표된 논문은 없습니다."
+      "development": "프로펠러–빙 상호작용과 빙 밀링(ice milling)은 현재 학생 연구 주제로, 업무 범위 중 프로펠러와 빙 하중에 의한 동적 응답에 해당합니다. 아직 발표된 논문은 없습니다."
     }
   },
   {
@@ -310,7 +345,13 @@
     ],
     "ko": {
       "title": "최종강도",
-      "short": "선체 거더·보강판·원환보강 원통의 좌굴과 점진적 붕괴",
+      "short": "선체 구조의 최종강도와 붕괴 거동",
+      "field": "선체 최종강도와 붕괴 거동",
+      "work": [
+        "선체 거더의 최종강도와 점진적 붕괴",
+        "보강판·원통 구조의 좌굴 강도",
+        "자체 최종강도 프로그램 pyULSAN 개발"
+      ],
       "summary": "판과 보강판의 좌굴, 선체 거더의 점진적 붕괴, 원환보강 원통의 좌굴과 붕괴를 연구하며, 비대칭 굽힘, 중립축의 회전, 용접 잔류응력과 초기 처짐, 손상, 횡경사의 영향을 고려합니다. 이상화 구조요소법(ISUM)을 JAX로 미분 가능하게 구현한 코드를 검증하고 있습니다.",
       "topics": [
         "조합하중과 비대칭 굽힘을 받는 비손상 및 손상 선체 거더의 점진적 붕괴",

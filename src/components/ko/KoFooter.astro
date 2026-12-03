@@ -1,0 +1,103 @@
+---
+// Korean footer, as Korean university sites close a page: the lab, its
+// address with postcode, telephone and e-mail on one line, then copyright.
+import site from '../../data/site.json';
+import d from '../../data/director.json';
+import { telKo } from '../../lib/i18n';
+
+// +82 32 860 7341 → 032-860-7341, the form Korean readers dial.
+const tel = telKo(d.phone);
+const year = new Date().getFullYear();
+---
+
+<footer class="ko-footer">
+  <div class="wrap ko-footer-inner">
+    <div class="ko-footer-brand">
+      <img src="/images/icon.svg" alt="" width="40" height="40" />
+      <div>
+        <strong>{site.ko.fullName}</strong>
+        <span>{site.ko.university} {site.ko.department} · SMI Lab</span>
+      </div>
+    </div>
+    <address class="ko-footer-contact">
+      <span>{site.ko.address}</span>
+      <span>Tel <a href={`tel:${d.phone.replace(/\s+/g, '')}`}>{tel}</a></span>
+      <span>E-mail <a href={`mailto:${site.email}`}>{site.email}</a></span>
+    </address>
+    <ul class="ko-footer-links">
+      <li><a href="/ko/join-us/">학생 모집</a></li>
+      <li><a href="/ko/teaching/">담당 교과목</a></li>
+      <li><a href="/ko/links/">관련 사이트</a></li>
+      <li><a href="/ko/research/software/">자체 소프트웨어</a></li>
+      <li><a href="https://github.com/SMI-Lab-Inha">GitHub</a></li>
+      <li><a href={`https://orcid.org/${d.orcid}`}>ORCID</a></li>
+    </ul>
+    <p class="ko-copyright">Copyright © {year} SMI Lab, Inha University. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .ko-footer {
+    margin-top: auto;
+    background: var(--c-bg-subtle);
+    border-top: 1px solid var(--c-border);
+    color: var(--c-text-muted);
+    font-size: 0.88rem;
+  }
+  .ko-footer-inner {
+    display: grid;
+    gap: 0.9rem;
+    padding-block: 2rem 2.4rem;
+  }
+  .ko-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .ko-footer-brand img {
+    background: #fff;
+    border-radius: 50%;
+  }
+  .ko-footer-brand div {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+  .ko-footer-brand strong {
+    color: var(--c-text);
+  }
+  .ko-footer-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    font-style: normal;
+    color: var(--c-text);
+  }
+  .ko-footer-contact a,
+  .ko-footer-links a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ko-footer-contact a:hover,
+  .ko-footer-links a:hover {
+    color: var(--c-accent);
+  }
+  .ko-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ko-footer-links li + li::before {
+    content: '|';
+    margin-inline: 0.7rem;
+    color: var(--c-border-strong);
+  }
+  .ko-copyright {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--c-text-faint);
+  }
+</style>

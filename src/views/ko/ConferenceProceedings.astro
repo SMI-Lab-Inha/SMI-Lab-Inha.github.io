@@ -1,0 +1,22 @@
+---
+// 학술대회 논문: the filterable publication list inside the Korean subpage frame.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { publications } from '../../data/content';
+import { publicationSchema } from '../../lib/content';
+
+const items = publications.filter((p) => p.type === 'conference');
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+---
+
+<Base
+  title="학술대회 논문: 선박 충돌·연성 파단·수중폭발"
+  description="OMAE, PRADS, MARSTRUCT 등 국제학술대회에서 발표한 선박 충돌, 연성 파단, 수중폭발, 함정 구조 손상 논문."
+  structuredData={publicationSchema(items, origin)}
+>
+  <KoSub title="학술대회 논문">
+    <p class="k-intro">조선해양 구조 분야 국제학술대회와 심포지엄에서 발표한 논문 {items.length}편입니다.</p>
+    <PublicationList items={items} emptyWhat="아직 등록된 학술대회 논문이 없습니다." />
+  </KoSub>
+</Base>

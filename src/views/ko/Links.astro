@@ -1,0 +1,79 @@
+---
+// 관련 사이트: external links as one table per category. Not in the main menu
+// (director, 2026-12-03); linked from the footer.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import Pending from '../../components/Pending.astro';
+import { links } from '../../data/content';
+import { splitScript } from '../../lib/content';
+
+const groups = links.filter((g) => g.items.length > 0);
+const parts = (item: (typeof links)[number]['items'][number]) => splitScript(item.labelKo ?? item.label);
+---
+
+<Base
+  title="조선해양 관련 링크"
+  description="조선해양 구조 분야의 학회, 연구기관, 정부 부처, 선급, 조선소, 학술지 링크."
+>
+  <KoSub title="관련 사이트">
+    <p class="k-intro">조선해양 구조와 해양에너지 분야의 학회, 연구기관, 학술지 등 외부 사이트를 모았습니다.</p>
+    {groups.length === 0 ? (
+      <Pending what="아직 등록된 링크가 없습니다." />
+    ) : (
+      groups.map((g) => (
+        <>
+          <h2 class="k-h2">{g.groupKo}</h2>
+          <ul class="kl-grid">
+            {g.items.map((item) => (
+              <li>
+                {item.url ? (
+                  <a href={item.url} rel="external noopener">{parts(item).map((p) => (p.korean ? p.text : <span lang="en">{p.text}</span>))}</a>
+                ) : (
+                  <span>{parts(item).map((p) => (p.korean ? p.text : <span lang="en">{p.text}</span>))}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    )}
+  </KoSub>
+</Base>
+
+<style>
+  .kl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--c-text);
+  }
+  .kl-grid li {
+    border-bottom: 1px solid var(--c-border);
+  }
+  .kl-grid a,
+  .kl-grid span:only-child {
+    display: block;
+    height: 100%;
+    padding: 0.75rem 0.9rem;
+    color: var(--c-text);
+    font-size: 0.93rem;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+  .kl-grid a:hover {
+    color: var(--ko-blue);
+    background: var(--c-accent-soft);
+  }
+  @media (max-width: 860px) {
+    .kl-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .kl-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

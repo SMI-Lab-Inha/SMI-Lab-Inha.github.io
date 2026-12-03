@@ -5,7 +5,9 @@
 // line breaks and measure stay identical across platforms.
 //
 // Korean is Pretendard, the modern Korean face used across contemporary Korean
-// web design.
+// web design. The Korean edition sets its Latin in Pretendard too (director,
+// 2026-12-03): Arial capitals inside a Korean sentence looked pasted in. So the
+// subset carries the Latin the site uses as well as the Hangul.
 //
 // Google slices its Korean families into hundreds of unicode-range subsets (372
 // for Noto Sans KR), and 128 Hangul characters still scatter across 27 of them,
@@ -33,6 +35,7 @@ const PRETENDARD =
 const KO_WEIGHTS = [
   ['Regular', 400],
   ['SemiBold', 600],
+  ['Bold', 700],
 ];
 
 const OUT_DIR = 'public/fonts';
@@ -118,7 +121,7 @@ for (const [weightName, weight] of KO_WEIGHTS) {
       await fetch(`${PRETENDARD}/Pretendard-${weightName}.otf`, { headers: { 'User-Agent': UA } })
     ).arrayBuffer()
   );
-  const out = await subsetFont(src, koChars, { targetFormat: 'woff2' });
+  const out = await subsetFont(src, allChars, { targetFormat: 'woff2' });
   const name = `pretendard-${weight}.woff2`;
   fs.writeFileSync(path.join(OUT_DIR, name), out);
   total += out.length;

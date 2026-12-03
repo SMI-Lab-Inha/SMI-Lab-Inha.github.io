@@ -1,0 +1,95 @@
+---
+// 담당 교과목: courses as a Korean course table by level, then the teaching
+// aims. Not in the main menu (director, 2026-12-03); linked from the footer.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import Pending from '../../components/Pending.astro';
+import { teaching as courses } from '../../data/content';
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const courseSchema = courses.map((course) => ({
+  '@type': 'Course',
+  name: course.title,
+  alternateName: course.titleKo || undefined,
+  courseCode: course.code,
+  description: course.description || undefined,
+  educationalLevel: course.level,
+  inLanguage: ['en', 'ko'],
+  provider: { '@id': `${origin}/#lab` },
+}));
+const levels = [
+  { level: 'Undergraduate', label: '학부' },
+  { level: 'Graduate', label: '대학원' },
+] as const;
+---
+
+<Base
+  title="서재훈 교수 강의: 정역학·동역학·재료역학·조선해양구조역학"
+  description="인하대학교 조선해양공학과 서재훈 교수의 학부·대학원 강의: 정역학, 동역학, 재료역학, 조선해양구조역학, 해상풍력발전."
+  structuredData={courseSchema}
+>
+  <KoSub title="담당 교과목">
+    <p class="k-intro">서재훈 교수가 담당하는 조선해양공학과 학부·대학원 교과목입니다.</p>
+
+    {courses.length === 0 ? (
+      <Pending what="아직 등록된 강의가 없습니다." />
+    ) : (
+      <>
+        <h2 class="k-h2">교과목</h2>
+        <div class="k-table-wrap">
+          <table class="k-table kc-table">
+            <thead><tr><th scope="col">구분</th><th scope="col">학수번호</th><th scope="col">교과목명</th><th scope="col">개설 학기</th></tr></thead>
+            <tbody>
+              {levels.flatMap(({ level, label }) => courses.filter((c) => c.level === level).map((c) => (
+                <tr>
+                  <td class="k-c"><span class:list={['k-pill', level === 'Graduate' && 'k-pill--teal']}>{label}</span></td>
+                  <td class="k-c">{c.code}</td>
+                  <td class="k-c"><strong>{c.titleKo || c.title}</strong></td>
+                  <td class="k-c">{c.semesterKo || '–'}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )}
+
+    <div class="kc-aims">
+      <section>
+        <h2 class="k-h2">학부 교육 목표</h2>
+        <ul class="k-list">
+          <li>정역학, 동역학, 구조역학 등 공학 역학의 기본 원리를 익힙니다</li>
+          <li>조선해양 기술 문제를 스스로 풀어 가는 능력을 기릅니다</li>
+          <li>산업 현장에서 쓰는 설계 방법을 직접 연습합니다</li>
+          <li>공학 원리를 친환경·지속가능 기술에 적용하는 관점을 기릅니다</li>
+        </ul>
+      </section>
+      <section>
+        <h2 class="k-h2">대학원 교육 목표</h2>
+        <ul class="k-list">
+          <li>조선해양 구조역학 분야에서 자립적으로 연구할 역량을 기릅니다</li>
+          <li>복잡한 조선해양 시스템에 심화 해석 기법을 적용합니다</li>
+          <li>선박, 해양구조물, 해양에너지 시스템의 공학 문제를 해결하는 능력을 기릅니다</li>
+          <li>조선해양 산업의 친환경 전환에 기여할 역량을 기릅니다</li>
+        </ul>
+      </section>
+    </div>
+    <p class="k-note">대학원 강의에서는 OrcaFlex, OpenFAST 등 산업계와 연구계에서 널리 쓰는 소프트웨어를 사용합니다.</p>
+  </KoSub>
+</Base>
+
+<style>
+  .kc-table {
+    min-width: 36rem;
+  }
+  .kc-aims {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+  }
+  @media (max-width: 760px) {
+    .kc-aims {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

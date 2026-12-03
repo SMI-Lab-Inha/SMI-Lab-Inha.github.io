@@ -1,0 +1,156 @@
+---
+// 소프트웨어·장비: in-house software as a table, the commercial tools in one
+// paragraph, and the workstations as a side-by-side specification table — the
+// form Korean labs use for 연구 장비.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import { software } from '../../data/content';
+import { slugify } from '../../lib/content';
+
+const status = { public: '공개', beta: '비공개 베타', alpha: '비공개 알파', 'in-development': '개발 중' } as const;
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const softwareSchema = software.map((pkg) => ({
+  '@type': 'SoftwareSourceCode',
+  name: pkg.name,
+  alternateName: pkg.expansion || undefined,
+  description: pkg.ko.description,
+  programmingLanguage: pkg.language || undefined,
+  license: pkg.licence || undefined,
+  codeRepository: pkg.repo || undefined,
+  url: pkg.docs || pkg.repo || undefined,
+  author: { '@id': `${origin}/team/director/#person` },
+  maintainer: { '@id': `${origin}/#lab` },
+  isAccessibleForFree: pkg.status === 'public' || undefined,
+}));
+
+const machines = [
+  { name: 'SMIL2', role: '주 해석용 워크스테이션', use: 'CPU 부하가 큰 장시간 해석과 대형 모델' },
+  { name: 'SMIL', role: '보조 워크스테이션', use: 'Abaqus/Explicit 빙–구조물 상호작용 해석' },
+];
+const specs = [
+  ['용도', machines[0].use, machines[1].use],
+  ['프로세서', 'AMD Ryzen Threadripper PRO 7965WX, 24코어 48스레드, 기본 4.20 GHz, 최대 5.30 GHz', 'AMD Ryzen Threadripper PRO 7945WX, 12코어 24스레드, 기본 4.70 GHz, 최대 5.30 GHz'],
+  ['메모리', '128 GB DDR5-5200 ECC RDIMM, 8채널 모두 장착', '128 GB DDR5-5200 ECC RDIMM, 8채널'],
+  ['그래픽', 'NVIDIA RTX 2000 Ada Generation, 16 GB GDDR6', 'NVIDIA RTX A1000, 8 GB GDDR6'],
+  ['저장장치', '운영체제와 진행 중인 과제용 2 TB PCIe 5.0 NVMe SSD, 해석 결과와 연구 데이터 전용 4 TB PCIe 5.0 NVMe SSD', '4 TB PCIe 4.0 NVMe SSD, 2 TB·1 TB NVMe SSD, 보관용 2 TB HDD'],
+];
+---
+
+<Base
+  title="연구 소프트웨어와 장비: CableDyn·CableXSec·pyULSAN"
+  description="SMI Lab의 자체 소프트웨어(다이나믹 케이블·동적 전력선 해석 CableDyn·CableXSec, 부유식 해상풍력 모드 해석, 최종강도 해석)와 연구실 전산 장비."
+  structuredData={softwareSchema}
+>
+  <KoSub title="소프트웨어·장비">
+    <p class="k-intro">
+      연구를 위해 직접 개발한 소프트웨어, 사용하는 상용 프로그램, 연구실 전산 장비를 소개합니다. 각
+      소프트웨어는 해당 논문을 투고할 때 공개합니다.
+    </p>
+
+    <h2 class="k-h2" id="in-house">자체 소프트웨어</h2>
+    <div class="k-table-wrap">
+      <table class="k-table ks-table">
+        <thead>
+          <tr><th scope="col">소프트웨어</th><th scope="col">기능</th><th scope="col">언어</th><th scope="col">상태</th></tr>
+        </thead>
+        <tbody>
+          {software.map((s) => (
+            <tr id={slugify(s.name)}>
+              <th scope="row">
+                {s.ko.name ?? s.name}
+                {(s.repo || s.docs) && (
+                  <span class="ks-links">
+                    {s.repo && <a href={s.repo}>저장소</a>}
+                    {s.docs && <a href={s.docs}>{s.docs.includes('marketplace.visualstudio.com') ? 'VS Code Marketplace' : '문서'}</a>}
+                  </span>
+                )}
+              </th>
+              <td class="ks-desc">{s.ko.description}</td>
+              <td class="k-c">{s.language || '—'}</td>
+              <td class="k-c"><span class:list={['k-pill', s.status !== 'public' && 'k-pill--done']}>{status[s.status]}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="k-h2" id="commercial">상용 및 공개 소프트웨어</h2>
+    <p class="ks-text">
+      비선형 유한요소해석에는 Abaqus를 쓰며, 파괴 해석에는 사용자 서브루틴(VUMAT, UMAT)을, 충격
+      해석에는 양해법 동적 해석을 사용합니다. 계류선, 케이블, 동유체력 해석에는 OrcaFlex와 OrcaWave를,
+      설계하중조건을 포함한 풍력 터빈 연성 해석에는 OpenFAST를, 격자 생성과 후처리에는 Altair
+      HyperWorks를 사용합니다. 프로그래밍은 주로 Python(NumPy, SciPy, JAX, scikit-learn, PyTorch)으로
+      하며, 일부 신호 처리와 제어 작업에는 MATLAB을 씁니다.
+    </p>
+
+    <h2 class="k-h2" id="computing">전산 장비</h2>
+    <p class="ks-text">비선형 해석, 해양구조물 연성 동해석, 매개변수 해석을 위한 워크스테이션 두 대를 운용합니다.</p>
+    <div class="k-table-wrap">
+      <table class="k-table ks-spec">
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            {machines.map((m) => <th scope="col">{m.name}<span>{m.role}</span></th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {specs.map(([label, a, b]) => (
+            <tr><th scope="row">{label}</th><td>{a}</td><td>{b}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </KoSub>
+</Base>
+
+<style>
+  .ks-table {
+    min-width: 46rem;
+  }
+  .ks-table tbody th {
+    width: 11rem;
+    vertical-align: top;
+  }
+  .ks-table tr {
+    scroll-margin-top: 1rem;
+  }
+  .ks-table tr:target > * {
+    background: var(--c-accent-soft);
+  }
+  .ks-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.7rem;
+    margin-top: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 400;
+  }
+  .ko-content .ks-links a {
+    color: var(--ko-blue);
+  }
+  .ks-desc {
+    font-size: 0.9rem;
+    color: var(--c-text-muted);
+  }
+  .ks-text {
+    line-height: 1.8;
+  }
+  .ks-spec {
+    min-width: 40rem;
+  }
+  .ks-spec tbody th {
+    width: 7rem;
+    text-align: center;
+  }
+  .ks-spec thead th span {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--c-text-muted);
+  }
+  .ks-spec td {
+    font-size: 0.92rem;
+    vertical-align: top;
+  }
+</style>

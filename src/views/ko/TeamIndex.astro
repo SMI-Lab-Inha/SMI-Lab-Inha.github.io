@@ -1,0 +1,74 @@
+---
+// 연구실소개: the section landing, as a Korean lab overview — what the lab is,
+// a fact table, and the way to the professor and members pages.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import site from '../../data/site.json';
+import d from '../../data/director.json';
+import { telKo } from '../../lib/i18n';
+import { members } from '../../data/content';
+
+const tel = telKo(d.phone);
+---
+
+<Base
+  title="연구실소개"
+  description="인하대학교 조선해양공학과 SMI Lab의 지도교수와 학생 연구원을 소개합니다. 각 구성원의 연구 주제를 볼 수 있습니다."
+>
+  <KoSub title="연구실소개">
+    <p class="k-intro">{site.ko.shortDescription}</p>
+
+    <h2 class="k-h2">연구실 개요</h2>
+    <dl class="k-dl">
+      <div><dt>연구실명</dt><dd>{site.ko.fullName}(SMI Lab)</dd></div>
+      <div><dt>소속</dt><dd>{site.ko.university} {site.ko.department}</dd></div>
+      <div><dt>지도교수</dt><dd><a href="/ko/team/director/">{d.nameKo} 교수</a></dd></div>
+      <div><dt>개설</dt><dd>2025년 3월</dd></div>
+      <div><dt>구성원</dt><dd><a href="/ko/team/current-members/">학생 연구원 {members.length}명</a></dd></div>
+      <div><dt>위치</dt><dd>{site.ko.address}</dd></div>
+      <div><dt>연락처</dt><dd><a href={`tel:${d.phone.replace(/\s+/g, '')}`}>{tel}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+    </dl>
+
+    <h2 class="k-h2">바로가기</h2>
+    <ul class="kt-cards">
+      <li><a href="/ko/team/director/"><strong>지도교수</strong><span>{d.nameKo} 교수 약력과 연구자 정보</span></a></li>
+      <li><a href="/ko/team/current-members/"><strong>구성원</strong><span>학생 연구원과 연구 주제</span></a></li>
+    </ul>
+  </KoSub>
+</Base>
+
+<style>
+  .kt-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kt-cards a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.3rem 1.4rem;
+    border: 1px solid var(--c-border);
+    border-top: 3px solid var(--ko-blue);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .kt-cards a:hover strong {
+    color: var(--ko-blue);
+  }
+  .kt-cards strong {
+    font-size: 1.1rem;
+  }
+  .kt-cards span {
+    color: var(--c-text-muted);
+    font-size: 0.92rem;
+  }
+  @media (max-width: 600px) {
+    .kt-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

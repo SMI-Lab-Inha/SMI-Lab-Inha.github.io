@@ -69,10 +69,14 @@ const recruitingAreas = researchAreas.filter((area) => recruitment.areas.include
 
       <h2>모집 분야</h2>
       <ul>
-        {recruitingAreas.map((area) => <li><strong>{area.ko.title}:</strong> {area.ko.short}</li>)}
+        {/* Plain subject lines, not the ISSC committee titles: applicants are
+            undergraduates, and the committee names meant little to them
+            (director, 2026-12-03). */}
+        {recruitingAreas.map((area) => <li>{area.ko.short}</li>)}
       </ul>
       <p>
-        주요 연구 방법은 공학적 결함 평가(ECA), 상태 추정, 대리모델, 미분 가능 시뮬레이션입니다.
+        유한요소 구조해석을 중심으로, 연구실에서 직접 개발한 해석 프로그램과 인공지능(기계학습)
+        모델을 함께 활용합니다.
         대체연료 저장 시스템의 구조 평가는 최근 새로 시작한 연구 주제입니다. 자세한 내용은{' '}
         <a href={href('/research/research-areas', 'ko')}>연구 분야</a>를 참고하세요.
       </p>

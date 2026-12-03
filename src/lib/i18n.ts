@@ -55,3 +55,7 @@ export const periodKo = (period: string): string =>
   period
     .replace(/(\d{4})\/(\d{1,2})/g, (_, y: string, m: string) => `${y}.${m.padStart(2, '0')}`)
     .replace(/\s*–\s*/g, '–');
+
+// +82 32 860 7341 → 032‑860‑7341, the form Korean readers dial. The hyphens
+// are non-breaking (U+2011), so a number never splits across lines.
+export const telKo = (phone: string): string => phone.replace(/^\+82\s*/, '0').replace(/\s+/g, '‑');

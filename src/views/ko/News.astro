@@ -1,0 +1,125 @@
+---
+// 연구실소식: a Korean notice board — 번호 · 제목 · 등록일, recruitment pinned as
+// 공지, and the N badge on recent posts.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import Pending from '../../components/Pending.astro';
+import { newsSlug } from '../../lib/content';
+import { boardNews, dotDate, isNew } from '../../lib/ko-news';
+
+const numbered = boardNews.filter((n) => !n.pinned).length;
+let n = numbered + 1;
+---
+
+<Base
+  title="연구실 소식"
+  description="인하대학교 SMI Lab 소식: 위촉, 학술대회, 논문, 새로 합류한 구성원."
+>
+  <KoSub title="연구실소식">
+    {boardNews.length === 0 ? (
+      <Pending what="아직 올라온 소식이 없습니다." />
+    ) : (
+      <>
+        <p class="kn-total">전체 <strong>{boardNews.length}</strong>건</p>
+        <table class="kn-board">
+          <thead>
+            <tr><th scope="col" class="kn-no">번호</th><th scope="col">제목</th><th scope="col" class="kn-date">등록일</th></tr>
+          </thead>
+          <tbody>
+            {boardNews.map((item) => {
+              if (!item.pinned) n -= 1;
+              return (
+                <tr class:list={[item.pinned && 'is-pinned']}>
+                  <td class="kn-no">{item.pinned ? <span class="kn-notice">공지</span> : n}</td>
+                  <td class="kn-title">
+                    <a href={`/ko/news/${newsSlug(item)}/`}>{item.ko.title}</a>
+                    {isNew(item.date) && <span class="kn-new" role="img" aria-label="새 소식">N</span>}
+                  </td>
+                  <td class="kn-date">{item.date ? dotDate(item.date) : item.ko.display || '–'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </>
+    )}
+  </KoSub>
+</Base>
+
+<style>
+  .kn-total {
+    margin: 0 0 0.6rem;
+    font-size: 0.92rem;
+    color: var(--c-text-muted);
+  }
+  .kn-total strong {
+    color: var(--ko-blue);
+  }
+  .kn-board {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid var(--c-text);
+    font-size: 0.95rem;
+  }
+  .kn-board th,
+  .kn-board td {
+    padding: 0.85rem 0.8rem;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .kn-board thead th {
+    background: var(--c-bg-inset);
+    font-weight: 600;
+  }
+  .kn-no,
+  .kn-date {
+    width: 6.5rem;
+    text-align: center;
+    color: var(--c-text-muted);
+    white-space: nowrap;
+  }
+  .kn-title a {
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .kn-title a:hover {
+    color: var(--ko-blue);
+  }
+  .is-pinned td {
+    background: var(--c-accent-soft);
+  }
+  .is-pinned .kn-title a {
+    font-weight: 700;
+  }
+  .kn-notice {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    background: var(--ko-teal);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .kn-new {
+    display: inline-grid;
+    place-items: center;
+    width: 0.95rem;
+    height: 0.95rem;
+    margin-left: 0.4rem;
+    background: #e3262b;
+    color: #fff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    vertical-align: 0.1em;
+  }
+  @media (max-width: 600px) {
+    .kn-board thead {
+      display: none;
+    }
+    .kn-board .kn-no {
+      display: none;
+    }
+    .kn-board .kn-date {
+      width: auto;
+      font-size: 0.82rem;
+    }
+  }
+</style>
