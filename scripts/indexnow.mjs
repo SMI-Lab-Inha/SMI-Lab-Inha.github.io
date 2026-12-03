@@ -85,7 +85,7 @@ if (flag('all')) {
     urls = all.filter((u) => {
       const { pathname } = new URL(u);
       if (routes.has(pathname)) return true;
-      return routes.has('__news__') && pathname.startsWith('/news/');
+      return routes.has('__news__') && /^\/(ko\/)?news\//.test(pathname);
     });
   }
 }
