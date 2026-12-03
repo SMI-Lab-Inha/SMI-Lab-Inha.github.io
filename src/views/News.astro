@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Pending from '../components/Pending.astro';
+import AssetImage from '../components/AssetImage.astro';
+import { news } from '../data/content';
+import { newsBody, newsSlug, recruitmentStatusLabel } from '../lib/content';
+
+const all = news;
+import { href, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+
+// Pinned items sit at the top; the rest run newest first. Items whose date the
+// lab has not yet supplied keep their relative order at the foot of the list
+// rather than being given an invented one.
+const pinned = all.filter((n) => n.pinned);
+const dated = all.filter((n) => !n.pinned && n.date).sort((a, b) => b.date.localeCompare(a.date));
+const undated = all.filter((n) => !n.pinned && !n.date);
+const items = [...pinned, ...dated, ...undated];
+---
+
+<Base
+  title={ko ? '연구실 소식' : 'News'}
+  description={ko
+    ? '인하대학교 SMI Lab 소식: 위촉, 학술대회, 논문, 새로 합류한 구성원.'
+    : 'Announcements and updates from the SMI Lab at Inha University: appointments, conferences, publications, and the people joining the group.'}
+>
+  <PageHeader eyebrow={ko ? '연구실' : 'Lab'} title={ko ? '소식' : 'News'} />
+
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      {
+        items.length === 0 ? (
+          <Pending
+            what={ko ? '아직 올라온 소식이 없습니다.' : 'No news items have been posted yet.'}
+          />
+        ) : (
+          items.map((item) => (
+            <article class={`item${item.image ? ' has-image' : ''}`} aria-labelledby={`news-${newsSlug(item)}`}>
+              {item.image && (
+                <AssetImage
+                  src={item.image}
+                  alt={ko ? item.ko.imageAlt : item.imageAlt}
+                  sizes="(min-width: 720px) 240px, 100vw"
+                  widths={[320, 480, 640]}
+                />
+              )}
+              <div>
+                {item.pinned ? (
+                  <p class="date pin">{recruitmentStatusLabel(lang)}</p>
+                ) : (
+                  (ko ? item.ko.display : item.display) && <time class="date" datetime={item.date}>{ko ? item.ko.display : item.display}</time>
+                )}
+                <h2 id={`news-${newsSlug(item)}`}>
+                  <a href={href(`/news/${newsSlug(item)}/`, lang)}>{ko ? item.ko.title : item.title}</a>
+                </h2>
+                <p>{newsBody(item, lang)}</p>
+                {item.link && (
+                  <p class="more">
+                    <a href={href(item.link, lang)}>{ko ? item.ko.linkText || '더 보기' : item.linkText || 'More'} →</a>
+                  </p>
+                )}
+              </div>
+            </article>
+          ))
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .item {
+    padding-block: 1.8rem;
+    border-top: 1px solid var(--c-border);
+  }
+
+  .item:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .item.has-image {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .item img {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--c-border);
+    background: var(--c-bg-subtle);
+  }
+
+  .item h2 {
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+    font-size: 1.2rem;
+  }
+
+  .item h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .item h2 a:hover {
+    color: var(--c-accent);
+    text-decoration: none;
+  }
+
+  .item p:last-child {
+    margin-bottom: 0;
+  }
+
+  .date {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .date.pin {
+    display: inline-block;
+    background: var(--c-accent);
+    color: var(--c-on-accent);
+    border-radius: 3px;
+    padding: 0.15em 0.55em;
+  }
+
+  .more {
+    margin-top: 0.6rem;
+    font-size: 0.93rem;
+  }
+
+  .more a {
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .more a:hover {
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .item.has-image {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+  }
+</style>

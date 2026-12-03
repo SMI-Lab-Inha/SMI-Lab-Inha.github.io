@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Pending from '../components/Pending.astro';
+import AssetImage from '../components/AssetImage.astro';
+import { members } from '../data/content';
+import { langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// "Class of ’21 · joined September 2025" becomes "21학번 · 2025년 9월 합류". The two
+// dates are different facts (university entry, lab entry) and both are kept.
+function yearKo(year: string) {
+  const m = year.match(/^Class of ’(\d{2}) · joined (\w+) (\d{4})$/);
+  if (!m || !months.includes(m[2])) throw new Error(`Unrecognised member year: ${year}`);
+  return `${m[1]}학번 · ${m[3]}년 ${months.indexOf(m[2]) + 1}월 합류`;
+}
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+
+// Each researcher as a Person affiliated with the lab. Students are named on
+// this page already; giving them machine-readable affiliation and subject
+// means a search for their name and topic can find them here.
+const peopleSchema = members.map((member) => ({
+  '@type': 'Person',
+  name: ko ? member.nameKo || member.name : member.name,
+  alternateName: (ko ? member.name : member.nameKo) || undefined,
+  affiliation: { '@id': `${origin}/#lab` },
+  memberOf: { '@id': `${origin}/#lab` },
+  jobTitle: ko ? member.ko.role || '연구원' : member.role || 'Researcher',
+  knowsAbout: (ko ? member.ko.topic : member.topic) || undefined,
+  email: member.email || undefined,
+}));
+
+---
+
+<Base
+  title={ko ? '학생 연구원' : 'Current members'}
+  description={ko
+    ? 'SMI Lab 학생 연구원을 소개합니다. 파괴, 피로, 다이나믹 케이블, 계류 체인, 최종강도, 프로펠러–빙 상호작용을 연구합니다.'
+    : 'SMI Lab researchers working on fracture, fatigue, dynamic power cables, mooring chains, ultimate strength, and propeller–ice interaction.'}
+  structuredData={peopleSchema}
+>
+  <PageHeader eyebrow={ko ? '구성원' : 'Team'} title={ko ? '학생 연구원' : 'Current members'} />
+
+  <section class="section">
+    <div class="wrap">
+      {
+        members.length === 0 ? (
+          <Pending
+            what={ko ? '아직 등록된 구성원이 없습니다.' : 'No lab members are listed yet.'}
+          />
+        ) : (
+          <div class="grid">
+            {members.map((m) => (
+              <article class="card person">
+                {m.photo && (
+                  <AssetImage
+                    src={m.photo}
+                    alt={ko ? `${m.nameKo} 사진` : `Portrait of ${m.name}`}
+                    sizes="(min-width: 1000px) 250px, (min-width: 600px) 40vw, 100vw"
+                    widths={[240, 360, 480, 640]}
+                  />
+                )}
+                {ko ? (
+                  <>
+                    <h2>{m.nameKo || m.name}</h2>
+                    {m.ko.role && <p class="role">{m.ko.role}</p>}
+                    {m.year && <p class="muted year">{yearKo(m.year)}</p>}
+                    {m.ko.topic && <p class="muted">{m.ko.topic}</p>}
+                  </>
+                ) : (
+                  <>
+                <h2>{m.name}</h2>
+                {m.nameKo && <p class="name-ko" lang="ko">{m.nameKo}</p>}
+                {m.role && <p class="role">{m.role}</p>}
+                {m.year && <p class="muted year">{m.year}</p>}
+                {m.topic && <p class="muted">{m.topic}</p>}
+                  </>
+                )}
+                {m.email && (
+                  <p>
+                    <a href={`mailto:${m.email}`}>{m.email}</a>
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .person img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    background: var(--c-bg-inset);
+  }
+
+  .person h2 {
+    font-size: 1.08rem;
+    margin-bottom: 0.1rem;
+  }
+
+  .person p {
+    margin-bottom: 0.35rem;
+  }
+
+  .person p:last-child {
+    margin-bottom: 0;
+  }
+
+  .name-ko {
+    font-family: var(--font-body);
+    color: var(--c-text-muted);
+  }
+
+  .role {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-accent-hover);
+    background: var(--c-accent-soft);
+    border-radius: 999px;
+    padding: 0.15em 0.7em;
+  }
+
+  .year {
+    font-size: 0.88rem;
+  }
+</style>

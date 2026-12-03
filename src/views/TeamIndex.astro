@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import d from '../data/director.json';
+import { alumni } from '../data/content';
+import { href, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+
+const sections = (ko ? [
+  { href: '/team/director', title: '지도교수', text: `${d.nameKo} 교수, ${d.ko.title}` },
+  { href: '/team/current-members', title: '학생 연구원', text: '현재 연구실 학생들과 연구 주제.' },
+  { href: '/team/alumni', title: '졸업생', text: '연구실에서 석사·박사 학위를 받은 졸업생.' },
+] : [
+  { href: '/team/director', title: 'Director', text: `${d.name}, ${d.title}.` },
+  {
+    href: '/team/current-members',
+    title: 'Current members',
+    text: 'The founding cohort of the lab.',
+  },
+  {
+    href: '/team/alumni',
+    title: 'Alumni',
+    text: 'MSc and PhD graduates of the lab.',
+  },
+]).filter((section) => section.href !== '/team/alumni' || alumni.length > 0);
+---
+
+<Base
+  title={ko ? '구성원' : 'Team'}
+  description={ko
+    ? '인하대학교 조선해양공학과 SMI Lab의 지도교수와 학생 연구원을 소개합니다. 각 구성원의 연구 주제를 볼 수 있습니다.'
+    : 'Professor Jae Hoon Seo and the student researchers of the SMI Lab at Inha University.'}
+>
+  <PageHeader eyebrow={ko ? '구성원' : 'People'} title={ko ? '구성원' : 'Team'} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid">
+        {
+          sections.map((s) => (
+            <a class="card link-card" href={href(s.href, lang)}>
+              <h2>{s.title}</h2>
+              <p class="muted">{s.text}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .link-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .link-card:hover {
+    border-color: var(--c-accent);
+    color: inherit;
+  }
+
+  .link-card h2 {
+    color: var(--c-accent);
+    font-size: 1.1rem;
+    letter-spacing: -0.011em;
+    margin-top: 0;
+  }
+</style>

@@ -9,7 +9,14 @@
     "linkText": "Read the details",
     "image": "",
     "imageAlt": "",
-    "pinned": true
+    "pinned": true,
+    "ko": {
+      "title": "대학원생·학부연구생 모집",
+      "display": "",
+      "body": "",
+      "linkText": "모집 안내 보기",
+      "imageAlt": ""
+    }
   },
   {
     "date": "2026-11-24",
@@ -19,7 +26,14 @@
     "link": "/publications/journal-papers#paper-cable-global-local-fatigue-fretting",
     "linkText": "Publication details",
     "image": "",
-    "imageAlt": ""
+    "imageAlt": "",
+    "ko": {
+      "title": "CableXSec 논문, Ocean Engineering 게재 확정",
+      "display": "2026년 11월 24일",
+      "body": "다이나믹 해저케이블의 피로·프레팅 하중을 글로벌 해석에서 국부 해석까지 연결해 평가한 논문 “Global-to-local fatigue and fretting loading analysis of dynamic power cables for floating offshore wind turbines”가 Ocean Engineering 계류·케이블 시스템 특별호에 게재 확정되었습니다. 연구실이 공개한 케이블 단면 해석 라이브러리 CableXSec의 바탕이 되는 연구입니다.",
+      "linkText": "논문 정보",
+      "imageAlt": ""
+    }
   },
   {
     "date": "2026-10-19",
@@ -29,7 +43,14 @@
     "link": "/publications/journal-papers#paper-iacs-wave-scatter-fatigue",
     "linkText": "Publication details",
     "image": "",
-    "imageAlt": ""
+    "imageAlt": "",
+    "ko": {
+      "title": "파랑 분포표와 선체 피로 논문, IJNAOE 게재 확정",
+      "display": "2026년 10월 19일",
+      "body": "IACS 북대서양 파랑 분포표(wave scatter diagram) 개정이 선체 구조의 피로손상에 미치는 영향을 다룬 논문 “Effect of the revised IACS North Atlantic wave scatter diagram on fatigue damage in ship structures”가 International Journal of Naval Architecture and Ocean Engineering(IJNAOE)에 게재 확정되었습니다.",
+      "linkText": "논문 정보",
+      "imageAlt": ""
+    }
   },
   {
     "date": "2026-09-21",
@@ -39,7 +60,14 @@
     "link": "https://doi.org/10.1016/j.oceaneng.2026.128332",
     "linkText": "Read the paper",
     "image": "",
-    "imageAlt": ""
+    "imageAlt": "",
+    "ko": {
+      "title": "CableDyn 논문, Ocean Engineering 게재 확정",
+      "display": "2026년 9월",
+      "body": "연구실이 개발한 CableDyn(계류선과 다이나믹 해저케이블을 음해법 유한요소법으로 해석하는 프로그램)을 소개하는 논문이 Ocean Engineering 계류·케이블 시스템 특별호에 게재 확정되었습니다. 연구실 학생 임준수, 심규성이 공저자로 참여했습니다. 논문은 제368권 Part 2(논문 번호 128332)로 출판되었습니다.",
+      "linkText": "논문 보기",
+      "imageAlt": ""
+    }
   },
   {
     "date": "2026-07-01",
@@ -49,7 +77,14 @@
     "link": "/team/current-members",
     "linkText": "Meet the team",
     "image": "/images/news/csrh-2026.webp",
-    "imageAlt": "Students at the 22nd IACS CSR-H practical training course"
+    "imageAlt": "Students at the 22nd IACS CSR-H practical training course",
+    "ko": {
+      "title": "연구실 학생 전원, 제22회 IACS CSR-H 실무 교육 수료",
+      "display": "2026년 7월 1–3일",
+      "body": "연구실 학생 6명 전원이 인하공업전문대학에서 열린 제22회 IACS CSR-H 실무 교육을 수료했습니다. 대한조선학회 선박해양플랜트구조연구회가 주관하고 한국선급이 후원한 과정으로, KR SeaTrust-HullScan을 사용해 아프라막스 유조선 중앙단면에 공통구조규칙(CSR-H)을 적용하는 실습을 했습니다.",
+      "linkText": "구성원 보기",
+      "imageAlt": "제22회 IACS CSR-H 실무 교육에 참가한 학생들"
+    }
   },
   {
     "date": "2026-07-01",
@@ -60,7 +95,14 @@
     "link": "https://www.sciencedirect.com/journal/international-journal-of-naval-architecture-and-ocean-engineering",
     "linkText": "The journal",
     "image": "/images/news/ijnaoe.webp",
-    "imageAlt": "International Journal of Naval Architecture and Ocean Engineering"
+    "imageAlt": "International Journal of Naval Architecture and Ocean Engineering",
+    "ko": {
+      "title": "서재훈 교수, IJNAOE 편집위원 위촉",
+      "display": "2026년 7월",
+      "body": "International Journal of Naval Architecture and Ocean Engineering(IJNAOE) 편집위원으로 위촉되었습니다. 임기는 2028년 7월까지입니다. IJNAOE는 JCR Engineering, Marine 분야 학술지 25종 가운데 5위입니다.",
+      "linkText": "학술지 홈페이지",
+      "imageAlt": "International Journal of Naval Architecture and Ocean Engineering"
+    }
   },
   {
     "date": "2026-05-15",
@@ -70,7 +112,14 @@
     "link": "",
     "linkText": "",
     "image": "/images/news/teachers-day.webp",
-    "imageAlt": "The lab celebrating Teachers' Day"
+    "imageAlt": "The lab celebrating Teachers' Day",
+    "ko": {
+      "title": "스승의 날",
+      "display": "2026년 5월 15일",
+      "body": "2026년 5월 15일, 학생들이 합류한 뒤 처음 맞은 스승의 날을 연구실 구성원이 함께 보냈습니다.",
+      "linkText": "",
+      "imageAlt": "스승의 날을 함께한 연구실 구성원"
+    }
   },
   {
     "date": "2026-02-01",
@@ -80,7 +129,14 @@
     "link": "/team/current-members",
     "linkText": "Meet the team",
     "image": "",
-    "imageAlt": ""
+    "imageAlt": "",
+    "ko": {
+      "title": "연구실 첫 학생 6명 합류",
+      "display": "2026년 2월",
+      "body": "2025년 9월부터 2026년 2월 사이에 임준수, 심규성, 송진우, 이우진, 황준혁, 이희원 학생이 연구실에 합류했습니다. 연구 주제는 각각 프로펠러–빙 상호작용, 파괴역학, 다이나믹 케이블, 최종강도, 계류 체인 피로, 공학적 결함 평가(ECA)입니다.",
+      "linkText": "구성원 보기",
+      "imageAlt": ""
+    }
   },
   {
     "date": "2025-10-01",
@@ -90,7 +146,14 @@
     "link": "",
     "linkText": "",
     "image": "",
-    "imageAlt": ""
+    "imageAlt": "",
+    "ko": {
+      "title": "서재훈 교수, ISSC 전문위원회 V.4 위원 선임",
+      "display": "2025년 10월",
+      "body": "국제 선박해양구조 학술회의(ISSC) 전문위원회 V.4(해양 재생에너지)에 한국 대표 위원으로 선임되었습니다. 임기는 2025–2028년입니다.",
+      "linkText": "",
+      "imageAlt": ""
+    }
   },
   {
     "date": "2025-09-22",
@@ -100,7 +163,14 @@
     "link": "",
     "linkText": "",
     "image": "/images/news/issc-2025.webp",
-    "imageAlt": "Professor Seo at the 22nd International Ship and Offshore Structures Congress in Wuxi"
+    "imageAlt": "Professor Seo at the 22nd International Ship and Offshore Structures Congress in Wuxi",
+    "ko": {
+      "title": "서재훈 교수, ISSC 2025 참석(중국 우시)",
+      "display": "2025년 9월 22–26일",
+      "body": "중국 우시에서 열린 제22회 국제 선박해양구조 학술회의(ISSC)에 한국 대표 옵서버로 참석했습니다.",
+      "linkText": "",
+      "imageAlt": "중국 우시에서 열린 제22회 국제 선박해양구조 학술회의에 참석한 서재훈 교수"
+    }
   },
   {
     "date": "2025-05-29",
@@ -110,7 +180,14 @@
     "link": "",
     "linkText": "",
     "image": "/images/news/madex-2025.webp",
-    "imageAlt": "MADEX 2025 naval seminar in Busan"
+    "imageAlt": "MADEX 2025 naval seminar in Busan",
+    "ko": {
+      "title": "서재훈 교수, MADEX 2025 함정 세미나 좌장",
+      "display": "2025년 5월 29일",
+      "body": "부산에서 열린 MADEX 2025 함정 세미나에서 통합생존성·손상통제·특수성능 세션의 좌장을 맡았습니다.",
+      "linkText": "",
+      "imageAlt": "부산에서 열린 MADEX 2025 함정 세미나"
+    }
   },
   {
     "date": "2025-05-29",
@@ -120,7 +197,14 @@
     "link": "https://www.inha.ac.kr/kr/953/subview.do?&enc=Zm5jdDF8QEB8JTJGYmJzJTJGa3IlMkYxMCUyRjQwNjEyJTJGYXJ0Y2xWaWV3LmRvJTNGcGFnZSUzRDElMjZzcmNoQ29sdW1uJTNEJTI2c3JjaFdyZCUzRCUyNmJic0NsU2VxJTNEJTI2YmJzT3BlbldyZFNlcSUzRCUyNnJnc0JnbmRlU3RyJTNEJTI2cmdzRW5kZGVTdHIlM0QlMjZpc1ZpZXdNaW5lJTNEZmFsc2UlMjZwYXNzd29yZCUzRCUyNg==",
     "linkText": "Read the interview",
     "image": "/images/news/inha-interview.webp",
-    "imageAlt": "Interview published on the Inha University homepage"
+    "imageAlt": "Interview published on the Inha University homepage",
+    "ko": {
+      "title": "서재훈 교수 인하대학교 인터뷰",
+      "display": "2025년 5월 29일",
+      "body": "인하대학교 홈페이지에 인터뷰가 실렸습니다. 지금까지의 연구 여정과 앞으로의 계획을 이야기했습니다.",
+      "linkText": "인터뷰 읽기",
+      "imageAlt": "인하대학교 홈페이지에 실린 인터뷰"
+    }
   },
   {
     "date": "2025-05-09",
@@ -130,7 +214,14 @@
     "link": "",
     "linkText": "",
     "image": "/images/news/ksoe-2025.webp",
-    "imageAlt": "Presentation at the KSOE 2025 spring meeting in Busan"
+    "imageAlt": "Presentation at the KSOE 2025 spring meeting in Busan",
+    "ko": {
+      "title": "서재훈 교수, 한국해양공학회 2025 춘계학술회의 발표",
+      "display": "2025년 5월 9일",
+      "body": "부산에서 열린 한국해양공학회 춘계학술회의에서 부유식 해상풍력 계류 시스템의 실시간 모니터링을 위한 기계학습 모델 개발 연구(“Development of a Machine Learning Model for Real-Time Monitoring of FOWT Mooring Systems”)를 발표했습니다.",
+      "linkText": "",
+      "imageAlt": "한국해양공학회 2025 춘계학술회의 발표"
+    }
   },
   {
     "date": "2025-04-30",
@@ -140,7 +231,14 @@
     "link": "https://www.arirang.com/news/view?id=283026&lang=en",
     "linkText": "Watch the interview",
     "image": "/images/news/arirang-tv.webp",
-    "imageAlt": "Arirang TV interview"
+    "imageAlt": "Arirang TV interview",
+    "ko": {
+      "title": "서재훈 교수, 아리랑TV 인터뷰",
+      "display": "2025년 4월 30일",
+      "body": "존 펠런 미 해군성 장관의 국내 조선소 방문을 계기로 아리랑TV 인터뷰에 출연해 한미 조선 협력에 대한 견해를 밝혔습니다.",
+      "linkText": "인터뷰 보기",
+      "imageAlt": "아리랑TV 인터뷰"
+    }
   },
   {
     "date": "2025-03-31",
@@ -150,7 +248,14 @@
     "link": "https://www.snak.or.kr/snakzine/sub.html?md_no=957",
     "linkText": "SNAKZINE",
     "image": "/images/news/snakzine.webp",
-    "imageAlt": "SNAKZINE new faculty greeting"
+    "imageAlt": "SNAKZINE new faculty greeting",
+    "ko": {
+      "title": "서재훈 교수, 대한조선학회 소식지 신임 교원 인사",
+      "display": "2025년 3월 31일",
+      "body": "대한조선학회 소식지 SNAKZINE 2025년 3월호에 서재훈 교수의 신임 교원 인사말이 실렸습니다.",
+      "linkText": "SNAKZINE",
+      "imageAlt": "SNAKZINE 신임 교원 인사"
+    }
   },
   {
     "date": "2025-03-01",
@@ -160,6 +265,13 @@
     "link": "",
     "linkText": "",
     "image": "",
-    "imageAlt": ""
+    "imageAlt": "",
+    "ko": {
+      "title": "연구실 개설",
+      "display": "2025년 3월 1일",
+      "body": "서재훈 교수의 인하대학교 부임과 함께 선박해양 구조역학 및 구조건전성평가 연구실이 개설되었습니다.",
+      "linkText": "",
+      "imageAlt": ""
+    }
   }
 ]

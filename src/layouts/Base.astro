@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
 import d from '../data/director.json';
 import directorPhoto from '../assets/images/director.webp';
+import { basePath, href, htmlLang, langOf, ogLocale } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -15,27 +16,43 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
 const {
   title,
-  description = site.shortDescription,
+  description = ko ? site.ko.shortDescription : site.shortDescription,
   noindex = false,
   ogType = 'website',
   structuredData,
 } = Astro.props;
-const fullPageTitle = title === site.fullName ? title : `${title} · ${site.name}`;
+// Korean searchers look for 인하대 and the subject, not "SMI Lab", so the
+// Korean suffix names the university, and Korean page titles carry the
+// subjects the lab wants to be found for. A title that already names the lab
+// or the university stands alone.
+const titleSuffix = ko ? '인하대 SMI Lab' : site.name;
+const fullPageTitle =
+  title === site.fullName || /SMI Lab|인하대/.test(title) ? title : `${title} · ${titleSuffix}`;
 const pageTitle =
   fullPageTitle.length <= 70
     ? fullPageTitle
     : title.length <= 70
       ? title
       : `${title.slice(0, 67).replace(/\s+\S*$/, '')}…`;
+// Hangul carries more per character, so the Korean edition is cut shorter.
+const descriptionLimit = ko ? 120 : 160;
 const metaDescription =
-  description.length > 160
-    ? `${description.slice(0, 157).replace(/\s+\S*$/, '')}…`
+  description.length > descriptionLimit
+    ? `${description.slice(0, descriptionLimit - 3).replace(/\s+\S*$/, '')}…`
     : description;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
 const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
-const isHome = Astro.url.pathname === '/';
+const sharedPath = basePath(Astro.url.pathname);
+const isHome = sharedPath === '/';
+// The same page in each edition, for hreflang. English is also the default.
+const editions = {
+  en: new URL(sharedPath, `${origin}/`).href,
+  ko: new URL(href(sharedPath, 'ko'), `${origin}/`).href,
+};
 
 // Structured data: search engines and Google Scholar use this to connect the
 // lab, the director, and his two published author names to one identity.
@@ -44,12 +61,14 @@ const identityGraph = isHome
     {
       '@type': 'ResearchOrganization',
       '@id': `${origin}/#lab`,
-      name: site.fullName,
-      alternateName: ['SMI Lab', '선박해양 구조역학 및 구조건전성평가 연구실'],
+      name: ko ? `인하대학교 ${site.ko.fullName}` : site.fullName,
+      alternateName: ko
+        ? [site.fullName, 'SMI Lab', site.ko.fullName]
+        : ['SMI Lab', site.ko.fullName],
       url: origin,
       logo: `${origin}/images/og-banner.png`,
       email: site.email,
-      description: site.shortDescription,
+      description: ko ? site.ko.shortDescription : site.shortDescription,
       parentOrganization: {
         '@type': 'CollegeOrUniversity',
         name: site.university,
@@ -91,14 +110,34 @@ const identityGraph = isHome
         '부유식 해상풍력',
         '계류 시스템',
         '해상풍력발전',
+        // The Korean edition's own subject terms, each as the Korean
+        // research-area copy writes it (checked against SNAK and KSOE usage).
+        '피로 및 파괴',
+        '파괴역학',
+        '공학적 결함 평가(ECA)',
+        '피로균열 진전',
+        '수소취화',
+        '연성 파단',
+        '선박 충돌·좌초',
+        '수중폭발',
+        '최종강도',
+        '점진적 붕괴',
+        '원환보강 원통',
+        '해양 재생에너지',
+        '계류선',
+        '다이나믹 해저케이블',
+        '해상 부유식 태양광',
+        '가상 센싱',
+        '디지털 트윈',
+        '휘핑',
       ],
     },
     {
       '@type': 'Person',
       '@id': `${origin}/team/director/#person`,
-      name: d.name,
-      alternateName: [d.formerName, d.nameKo],
-      jobTitle: d.title,
+      name: ko ? d.nameKo : d.name,
+      alternateName: ko ? [d.name, d.formerName] : [d.formerName, d.nameKo],
+      jobTitle: ko ? `인하대학교 조선해양공학과 ${d.ko.title}` : d.title,
       email: d.email,
       telephone: d.phone,
       identifier: `https://orcid.org/${d.orcid}`,
@@ -114,21 +153,34 @@ const identityGraph = isHome
       url: `${origin}/`,
       name: site.fullName,
       publisher: { '@id': `${origin}/#lab` },
-      inLanguage: 'en-GB',
+      inLanguage: ['en-GB', 'ko'],
     },
   ]
   : [];
 
-const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const pathSegments = sharedPath.split('/').filter(Boolean);
+const navLabelsKo = new Map<string, string>(
+  [...site.nav, ...site.nav.flatMap((item: any) => item.children ?? [])].map((item: any) => [
+    item.href.replace(/\/+$/, ''),
+    item.labelKo,
+  ]),
+);
 const breadcrumbItems = [
-  { name: 'Home', item: `${origin}/` },
-  ...pathSegments.map((segment, index) => ({
-    name:
-      index === pathSegments.length - 1
-        ? title
-        : segment.replace(/-/g, ' ').replace(/^\w/, (letter) => letter.toUpperCase()),
-    item: `${origin}/${pathSegments.slice(0, index + 1).join('/')}/`,
-  })),
+  { name: ko ? '홈' : 'Home', item: ko ? editions.ko : `${origin}/` },
+  ...pathSegments.map((segment, index) => {
+    const path = `/${pathSegments.slice(0, index + 1).join('/')}`;
+    return {
+      name:
+        index === pathSegments.length - 1
+          ? // The Korean title carries search keywords after a colon; the
+            // breadcrumb keeps only the page's own name.
+            (ko ? title.split(/[:(·]/)[0].trim() : title)
+          : ko
+            ? (navLabelsKo.get(path) ?? segment)
+            : segment.replace(/-/g, ' ').replace(/^\w/, (letter) => letter.toUpperCase()),
+      item: ko ? new URL(href(`${path}/`, 'ko'), `${origin}/`).href : `${origin}${path}/`,
+    };
+  }),
 ];
 
 const pageGraph = !isHome && !noindex
@@ -139,6 +191,7 @@ const pageGraph = !isHome && !noindex
         url: canonical.href,
         name: pageTitle,
         description: metaDescription,
+        inLanguage: htmlLang[lang],
         isPartOf: { '@id': `${origin}/#website` },
         ...(ogType === 'profile' ? { mainEntity: { '@id': `${origin}/team/director/#person` } } : {}),
       },
@@ -171,7 +224,7 @@ const schema = {
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -191,17 +244,21 @@ const schema = {
     <meta name="description" content={metaDescription} />
     {!noindex && <link rel="canonical" href={canonical.href} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {!noindex && <link rel="alternate" hreflang="en-GB" href={editions.en} />}
+    {!noindex && <link rel="alternate" hreflang="ko" href={editions.ko} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={editions.en} />}
 
     <meta property="og:type" content={ogType === 'profile' ? 'profile' : ogType} />
-    <meta property="og:site_name" content={site.fullName} />
+    <meta property="og:site_name" content={ko ? site.ko.fullName : site.fullName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:image" content={new URL('/images/og-banner.png', canonical).href} />
-    <meta property="og:image:alt" content="SMI Lab — Marine Structural Mechanics and Integrity Lab at Inha University" />
+    <meta property="og:image:alt" content={ko ? 'SMI Lab — 인하대학교 선박해양 구조역학 및 구조건전성평가 연구실' : 'SMI Lab — Marine Structural Mechanics and Integrity Lab at Inha University'} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[ko ? 'en' : 'ko']} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#051766" />
 
@@ -225,7 +282,7 @@ const schema = {
     )}
 
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="SMI Lab news" href="/news/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={ko ? 'SMI Lab 소식' : 'SMI Lab news'} href={ko ? '/ko/news/rss.xml' : '/news/rss.xml'} />
 
     {schema['@graph'].length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
 
@@ -246,7 +303,7 @@ const schema = {
   </head>
 
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{ko ? '본문 바로가기' : 'Skip to content'}</a>
     <Nav />
     <main id="main">
       <slot />

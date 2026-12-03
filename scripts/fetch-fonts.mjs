@@ -134,4 +134,11 @@ fs.writeFileSync(
     css
 );
 
+// The Korean characters the subset covers. validate-build.mjs fails when a
+// page renders one that is missing: the browser would otherwise draw that
+// syllable alone in a system font, and a word would mix two typefaces of
+// different size and weight — which is what the Korean edition did until
+// this script was re-run for it in December 2026.
+fs.writeFileSync('src/styles/fonts-ko-coverage.txt', [...koChars].sort().join('') + '\n');
+
 console.log(`${fs.readdirSync(OUT_DIR).length} files, ${Math.round(total / 1024)} KB total`);

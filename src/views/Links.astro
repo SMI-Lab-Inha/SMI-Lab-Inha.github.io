@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Pending from '../components/Pending.astro';
+import { links } from '../data/content';
+import { splitScript } from '../lib/content';
+import { href, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+
+const groups = links.filter((g) => g.items.length > 0);
+const count = groups.reduce((a, g) => a + g.items.length, 0);
+---
+
+<Base
+  title={ko ? '조선해양 관련 링크' : 'Links'}
+  description={ko
+    ? '조선해양 구조 분야의 학회, 연구기관, 정부 부처, 선급, 조선소, 학술지 링크.'
+    : 'External organisations, institutes, agencies, classification societies, and journals relevant to naval architecture and marine structural integrity.'}
+>
+  <PageHeader
+    eyebrow={ko ? '참고 자료' : 'Reference'}
+    title={ko ? '관련 링크' : 'Links'}
+    lead={ko
+      ? '조선해양 구조와 해양에너지 분야의 학회, 연구기관, 학술지 등 외부 링크를 모았습니다.'
+      : 'Organisations, institutes and journals in naval architecture, marine structures and offshore energy.'}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      {ko ? (
+        <p class="note">
+          연구실에서 개발한 소프트웨어는{' '}
+          <a href={href('/research/software', 'ko')}>소프트웨어와 전산 장비</a>, 서재훈 교수의 연구자
+          프로필은 <a href={href('/team/director', 'ko')}>지도교수</a> 페이지에 있습니다.
+        </p>
+      ) : (
+      <p class="note">
+        These are outside resources we refer to, not lab pages. Our own software is on the{' '}
+        <a href="/research/software">Software &amp; facilities</a> page, and Professor Seo's
+        author profiles are listed on the <a href="/team/director">Director</a> page.
+      </p>
+      )}
+
+      {
+        groups.length === 0 ? (
+          <Pending what={ko ? '아직 등록된 링크가 없습니다.' : 'No links are listed yet.'} />
+        ) : (
+          <>
+            <p class="count">{ko ? `${groups.length}개 분류, 링크 ${count}개` : `${count} links across ${groups.length} categories`}</p>
+            <div class="cols">
+              {groups.map((g) => (
+                <section class="group">
+                  <h2>{ko ? g.groupKo : g.group}</h2>
+                  <ul class="list-plain">
+                    {g.items.map((item) => (
+                      <li>
+                        {item.url ? (
+                          <a href={item.url} rel="external noopener">
+                            {splitScript(ko ? item.labelKo ?? item.label : item.label).map((part) =>
+                              part.korean ? <span lang="ko">{part.text}</span> : part.text,
+                            )}
+                          </a>
+                        ) : (
+                          <span>{splitScript(ko ? item.labelKo ?? item.label : item.label).map((part) => (part.korean ? <span lang="ko">{part.text}</span> : part.text))}</span>
+                        )}
+                        {item.note && <span class="muted"> — {item.note}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .note {
+    border-left: 3px solid var(--c-accent);
+    background: var(--c-bg-subtle);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.94rem;
+    max-width: 66ch;
+  }
+
+  .count {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+    margin: 2rem 0 1rem;
+  }
+
+  /* Long lists read better in columns on a wide screen; groups are kept
+     whole so a heading never separates from its list. */
+  .cols {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  .group {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+
+  .group h2 {
+    margin-top: 0;
+    font-size: 1.05rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--c-accent);
+  }
+
+  .group li {
+    padding-block: 0.32rem;
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  .group a {
+    text-decoration: none;
+  }
+
+  .group a:hover {
+    text-decoration: none;
+  }
+
+  /* The journals group is long; let it run full width rather than
+     stranding twenty items in one narrow column. */
+  .group:last-child {
+    column-span: all;
+  }
+
+  .group:last-child ul {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+
+  .group:last-child li {
+    break-inside: avoid;
+  }
+
+  @media (max-width: 720px) {
+    .cols,
+    .group:last-child ul {
+      columns: 1;
+    }
+  }
+</style>

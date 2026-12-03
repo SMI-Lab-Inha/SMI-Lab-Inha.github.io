@@ -117,5 +117,82 @@
     "hIndex": 20,
     "asOf": "30 November 2026",
     "source": "Scopus"
+  },
+  "ko": {
+    "title": "조선해양공학과 조교수",
+    "office": "2N481호",
+    "photoAlt": "서재훈 교수",
+    "bio": "서재훈 교수는 인하대학교 조선해양공학과 조교수로, 선박해양 구조역학 및 구조건전성평가 연구실(SMI Lab)을 이끌고 있습니다. 선박과 해양구조물의 파괴, 피로, 최종강도를 연구하며, 연성 파단, 충격, 공학적 결함 평가(ECA), 피로 모니터링, 점진적 붕괴를 다룹니다. 해양에너지 분야에서는 부유식 해상풍력의 계류선과 다이나믹 해저케이블을 연구하고 있습니다. 뉴캐슬대학교 싱가포르 캠퍼스 조교수(2014–2017), 인하대학교 책임연구원(2017–2023), 영국 크랜필드대학교 조교수(2023–2025)를 거쳐 2025년 3월 인하대학교 조선해양공학과에 부임했습니다.",
+    "education": [
+      {
+        "degree": "공학박사(조선공학)",
+        "institution": "울산대학교",
+        "year": "2014",
+        "note": ""
+      },
+      {
+        "degree": "공학석사(기계공학)",
+        "institution": "게브제 공과대학교, 튀르키예",
+        "year": "2011",
+        "note": ""
+      },
+      {
+        "degree": "공학사(조선해양공학)",
+        "institution": "이스탄불 공과대학교, 튀르키예",
+        "year": "2009",
+        "note": "수석 졸업"
+      }
+    ],
+    "appointments": [
+      {
+        "role": "조교수",
+        "institution": "인하대학교 조선해양공학과",
+        "period": "2025.03 – 현재",
+        "note": ""
+      },
+      {
+        "role": "조교수(기계공학)",
+        "institution": "크랜필드대학교, 영국",
+        "period": "2023.06 – 2025.02",
+        "note": ""
+      },
+      {
+        "role": "책임연구원",
+        "institution": "인하대학교",
+        "period": "2017.09 – 2023.05",
+        "note": ""
+      },
+      {
+        "role": "조교수(조선해양 구조)",
+        "institution": "뉴캐슬대학교 싱가포르 캠퍼스",
+        "period": "2014.08 – 2017.08",
+        "note": ""
+      },
+      {
+        "role": "함정 시스템 엔지니어",
+        "institution": "STM A.Ş., 튀르키예",
+        "period": "2009.10 – 2010.08",
+        "note": ""
+      }
+    ],
+    "qualifications": [
+      "영국 공인엔지니어(Chartered Engineer, CEng) — 영국 공학위원회(Engineering Council)",
+      "영국 Chartered Marine Engineer(CMarEng) — IMarEST(Institute of Marine Engineering, Science and Technology)",
+      "정회원(MIMarEST) — IMarEST",
+      "정회원(MRINA) — 영국왕립조선학회(RINA)",
+      "정회원(MSNAME) — 미국조선해양공학회(SNAME)",
+      "정회원 — 대한조선학회",
+      "고등교육 펠로(Fellow of the Higher Education Academy, FHEA) — 영국 Advance HE"
+    ],
+    "service": [
+      "International Journal of Naval Architecture and Ocean Engineering(IJNAOE) 편집위원, 2026.07 – 2028.07",
+      "국제 선박해양구조 학술회의(ISSC) 전문위원회 V.4(해양 재생에너지) 위원, 대한민국 대표, 2025–2028"
+    ],
+    "awards": [
+      "특별귀화 허가(과학기술 분야 우수인재) — 법무부, 2019",
+      "한국연구재단 해외우수과학자유치사업(브레인풀) 선정, 2017",
+      "대한조선학회 우수논문상(공저), 2022",
+      "뉴캐슬대학교 Teaching Excellence Award 최종 후보 — 학생회 선정 “Outstanding Contribution to Teaching on Global Campuses” 부문, 2017"
+    ]
   }
 }

@@ -1,4 +1,5 @@
 import { recruitment, type NewsItem, type Project, type Publication } from '../data/content';
+import { longDate, type Lang } from './i18n';
 
 export function slugify(value: string) {
   return value
@@ -17,7 +18,8 @@ export function publicationAnchor(paper: Publication) {
   return `paper-${paper.id || (paper.doi ? paper.doi.replace(/[^a-zA-Z0-9]+/g, '-') : slugify(paper.title))}`;
 }
 
-export function acceptanceLabel(paper: Publication) {
+export function acceptanceLabel(paper: Publication, lang: Lang = 'en') {
+  if (lang === 'ko') return paper.acceptedDate ? `${longDate(paper.acceptedDate, 'ko')} 게재 확정` : '출판 예정';
   if (!paper.acceptedDate) return 'In press';
   const date = new Intl.DateTimeFormat('en-GB', {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
@@ -26,21 +28,32 @@ export function acceptanceLabel(paper: Publication) {
 }
 
 // Follows the acknowledgement wording: "supported by <agency>, funded by <funder>".
-export function funderLabel(project: Project) {
+export function funderLabel(project: Project, lang: Lang = 'en') {
+  if (lang === 'ko') return project.ko.agency ? `${project.ko.funder} · ${project.ko.agency}` : project.ko.funder;
   return project.agency ? `${project.agency}, funded by the ${project.funder}` : project.funder;
 }
 
-export function newsBody(item: NewsItem) {
+export function newsBody(item: NewsItem, lang: Lang = 'en') {
+  if (lang === 'ko') return item.kind === 'recruitment' ? recruitment.ko.summary : item.ko.body;
   return item.kind === 'recruitment' ? recruitment.summary : item.body;
 }
 
-export function positionsLabel() {
+const degreeKo = { MSc: '석사과정', PhD: '박사과정', Postdoctoral: '박사후연구원' } as const;
+
+export function positionsLabel(lang: Lang = 'en') {
+  if (lang === 'ko') {
+    return recruitment.positions.map(({ degree, count }) => `${degreeKo[degree]} ${count}명`).join(', ');
+  }
   return recruitment.positions
     .map(({ degree, count }) => `${count} ${degree} ${count === 1 ? 'position' : 'positions'}`)
     .join(' and ');
 }
 
-export function recruitmentStatusLabel() {
+export function recruitmentStatusLabel(lang: Lang = 'en') {
+  if (lang === 'ko') {
+    if (!recruitment.active) return '모집 마감';
+    return recruitment.openUntil ? `${longDate(recruitment.openUntil, 'ko')}까지 모집` : '모집 중';
+  }
   if (!recruitment.active) return 'Applications closed';
   if (recruitment.openUntil) {
     const date = new Intl.DateTimeFormat('en-GB', {

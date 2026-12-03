@@ -142,9 +142,22 @@ for (const file of htmlFiles) {
       );
     }
   }
-  if (!/<html lang="en-GB">/.test(html)) fail(file, 'document language must be British English');
-  if (!/<meta property="og:locale" content="en_GB">/.test(html)) {
-    fail(file, 'Open Graph locale must be British English');
+  // Two editions: British English at the root, Korean under /ko/.
+  const korean = path.relative(root, file).split(path.sep)[0] === 'ko';
+  if (korean) {
+    if (!/<html lang="ko">/.test(html)) fail(file, 'Korean edition page must declare lang="ko"');
+    if (!/<meta property="og:locale" content="ko_KR">/.test(html)) fail(file, 'Korean edition Open Graph locale must be ko_KR');
+  } else {
+    if (!/<html lang="en-GB">/.test(html)) fail(file, 'document language must be British English');
+    if (!/<meta property="og:locale" content="en_GB">/.test(html)) {
+      fail(file, 'Open Graph locale must be British English');
+    }
+  }
+  // Every indexable page names its counterpart in the other edition.
+  if (!noindex) {
+    for (const lang of ['en-GB', 'ko', 'x-default']) {
+      if (!html.includes(`<link rel="alternate" hreflang="${lang}"`)) fail(file, `missing hreflang ${lang}`);
+    }
   }
   if (/TODO\(user\)|TODO:|TODO\b/.test(html)) fail(file, 'contains a public TODO marker');
 
@@ -152,8 +165,10 @@ for (const file of htmlFiles) {
   const description = rawDescription ? decodeHtmlAttribute(rawDescription) : undefined;
   if (!description) fail(file, 'missing meta description');
   else {
-    if (description.length < 50 || description.length > 165) {
-      fail(file, `meta description length is ${description.length}; expected 50–165`);
+    // Hangul carries more per character, so the Korean edition's range is shorter.
+    const [min, max] = korean ? [40, 120] : [50, 165];
+    if (description.length < min || description.length > max) {
+      fail(file, `meta description length is ${description.length}; expected ${min}–${max}`);
     }
     const previous = descriptions.get(description);
     if (previous && !file.endsWith('404.html')) fail(file, `duplicates meta description from ${previous}`);
@@ -190,7 +205,11 @@ for (const file of htmlFiles) {
   if (/(?:[A-Za-z\p{Script=Hangul}]|:)<a\b[^>]*href="mailto:/u.test(html)) {
     fail(file, 'email link is missing whitespace before it');
   }
-  if (/<a\b[^>]*href="mailto:[^"]*"[^>]*>[^<]*<\/a>[A-Za-z\p{Script=Hangul}]/u.test(html)) {
+  // A Korean particle attaches directly to the address it follows (…@inha.ac.kr로).
+  const afterEmail = korean
+    ? /<a\b[^>]*href="mailto:[^"]*"[^>]*>[^<]*<\/a>[A-Za-z]/u
+    : /<a\b[^>]*href="mailto:[^"]*"[^>]*>[^<]*<\/a>[A-Za-z\p{Script=Hangul}]/u;
+  if (afterEmail.test(html)) {
     fail(file, 'email link is missing whitespace after it');
   }
 
@@ -257,6 +276,8 @@ const BANNED = [
   'cutting-edge', 'cutting edge', 'next-generation', 'next generation',
   'state-of-the-art', 'AI-driven', 'real-world impact', 'seamless workflow',
   'comprehensive toolset', 'game-chang', 'revolutionar', 'leverage',
+  // The same register in the Korean edition.
+  '최첨단', '혁신적', '차세대', '획기적', '세계 최고', '선도적',
 ];
 
 function proseStrings(value, keys) {
@@ -296,9 +317,34 @@ for (const [fileName, keys] of Object.entries(PROSE_FIELDS)) {
   }
 }
 
+// Every Korean character on a page must be in the self-hosted Pretendard
+// subset. A missing one is drawn alone in a system font, so a word mixes two
+// typefaces of different size and weight. The fix is to re-run
+// `node scripts/fetch-fonts.mjs` after `npm run build`.
+const coverageFile = path.resolve('src/styles/fonts-ko-coverage.txt');
+const covered = new Set(fs.existsSync(coverageFile) ? [...fs.readFileSync(coverageFile, 'utf8').trim()] : []);
+const isKoreanGlyph = (ch) => {
+  const c = ch.codePointAt(0);
+  return (c >= 0x1100 && c <= 0x11ff) || (c >= 0x3130 && c <= 0x318f) || (c >= 0xac00 && c <= 0xd7af) || (c >= 0x4e00 && c <= 0x9fff);
+};
+const uncovered = new Map();
+for (const file of htmlFiles) {
+  const text = fs.readFileSync(file, 'utf8')
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  for (const ch of text) if (isKoreanGlyph(ch) && !covered.has(ch) && !uncovered.has(ch)) uncovered.set(ch, file);
+}
+if (uncovered.size > 0) {
+  fail(
+    [...uncovered.values()][0],
+    `${uncovered.size} Korean character(s) missing from the Pretendard subset (${[...uncovered.keys()].join('')}); run \`node scripts/fetch-fonts.mjs\` after building`,
+  );
+}
+
 if (failures.length > 0) {
   console.error(`Build validation failed with ${failures.length} issue(s):\n${failures.join('\n')}`);
   process.exit(1);
 }
 
-console.log(`Validated ${htmlFiles.length} HTML pages: British English metadata and prose, banned phrases, colour themes, contrast, heading order, email spacing, images, JSON-LD, TODOs, and internal links.`);
+console.log(`Validated ${htmlFiles.length} HTML pages: British English and Korean editions, hreflang, prose, banned phrases, colour themes, contrast, heading order, email spacing, images, JSON-LD, TODOs, and internal links.`);

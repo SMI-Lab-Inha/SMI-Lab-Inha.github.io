@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import d from '../data/director.json';
+import { publications } from '../data/content';
+import { href, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+
+// Scopus figures carry an English date ("30 November 2026"); the Korean
+// edition writes the same date in its own order.
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const asOfKo = (() => {
+  const m = d.stats.asOf.match(/^(\d{1,2}) (\w+) (\d{4})$/);
+  if (!m || !months.includes(m[2])) throw new Error(`Unrecognised stats.asOf: ${d.stats.asOf}`);
+  return `${m[3]}년 ${months.indexOf(m[2]) + 1}월 ${m[1]}일`;
+})();
+
+// Counted from the publication list rather than stored. A stored count drifts:
+// this one had been left at 32 while the list grew past it.
+const journalCount = publications.filter((p) => p.type === 'journal').length;
+
+const sections = (ko ? [
+  { href: '/publications/journal-papers', title: '학술지 논문', text: '국제학술지에 게재된 논문.' },
+  { href: '/publications/conference-proceedings', title: '학술대회 논문', text: '국제학술대회와 심포지엄에서 발표한 논문.' },
+] : [
+  {
+    href: '/publications/journal-papers',
+    title: 'Journal papers',
+    text: 'Peer-reviewed articles in international journals.',
+  },
+  {
+    href: '/publications/conference-proceedings',
+    title: 'Conference proceedings',
+    text: 'Papers presented at international conferences and symposia.',
+  },
+]).filter((section) =>
+  section.href.includes('conference')
+    ? publications.some((publication) => publication.type === 'conference')
+    : true,
+);
+---
+
+<Base
+  title={ko ? '논문: 서재훈 교수 연구 성과' : 'Publications'}
+  description={ko
+    ? 'SMI Lab의 논문 목록: 선박과 해양구조물의 파괴, 피로, 충격, 최종강도, 구조건전성 평가.'
+    : 'The verified SMI Lab publication record in fracture, fatigue, impact, ultimate strength, and integrity assessment of ships and offshore structures.'}
+>
+  <PageHeader eyebrow={ko ? '연구 성과' : 'Output'} title={ko ? '논문' : 'Publications'} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid">
+        {
+          sections.map((s) => (
+            <a class="card link-card" href={href(s.href, lang)}>
+              <h2>{s.title}</h2>
+              <p class="muted">{s.text}</p>
+            </a>
+          ))
+        }
+      </div>
+
+      <dl class="stats">
+        <div>
+          <dt>{ko ? '학술지 논문' : 'Journal papers'}</dt>
+          <dd>{journalCount}</dd>
+        </div>
+        <div>
+          <dt>{ko ? '피인용 수' : 'Citations'}</dt>
+          <dd>{d.stats.citations}</dd>
+        </div>
+        <div>
+          <dt>h-index</dt>
+          <dd>{d.stats.hIndex}</dd>
+        </div>
+      </dl>
+      {ko ? (
+        <p class="stats-note muted">
+          피인용 수와 h-index는 {asOfKo} 기준 {d.stats.source} 자료이고, 논문 수는 이 홈페이지에
+          수록된 목록 기준입니다. 전체 기록은{' '}
+          <a href={`https://orcid.org/${d.orcid}`}>ORCID {d.orcid}</a>에서 볼 수 있습니다.
+        </p>
+      ) : (
+      <p class="stats-note muted">
+        Citations and h-index from {d.stats.source}, as of {d.stats.asOf}; the paper count is
+        this site's own list. The full record is available on{' '}
+        <a href={`https://orcid.org/${d.orcid}`}>ORCID {d.orcid}</a>.
+      </p>
+      )}
+
+      {ko ? (
+        <p class="note">
+          2025년까지의 국제 논문은 <strong lang="en-GB">{d.formerName}</strong>, 국내 학술지 논문과
+          2026년 이후 논문은 <strong>{d.nameKo}({d.name})</strong>이라는 이름으로 발표되었습니다. {d.formerName}과
+          {d.nameKo}은 동일 인물입니다.
+        </p>
+      ) : (
+      <p class="note">
+        International papers up to 2025 appear under the name <strong>{d.formerName}</strong>;
+        Korean-language journals and papers from 2026 use <strong>{d.name}</strong>. Both refer
+        to the same author.
+      </p>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .link-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .link-card:hover {
+    border-color: var(--c-accent);
+    color: inherit;
+  }
+
+  .link-card h2 {
+    color: var(--c-accent);
+    font-size: 1.1rem;
+    letter-spacing: -0.011em;
+    margin-top: 0;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0 0.7rem;
+  }
+
+  .stats div {
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+    background: var(--c-bg-subtle);
+  }
+
+  .stats dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c-text-muted);
+  }
+
+  .stats dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-body);
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--c-accent);
+    line-height: 1.1;
+  }
+
+  .stats-note {
+    font-size: 0.88rem;
+  }
+
+  .note {
+    margin-top: 2rem;
+    border-left: 3px solid var(--c-accent);
+    background: var(--c-bg-subtle);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.94rem;
+  }
+</style>

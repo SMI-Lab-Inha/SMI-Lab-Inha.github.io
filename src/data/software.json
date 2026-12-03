@@ -9,7 +9,11 @@
     "status": "public",
     "repo": "https://github.com/SMI-Lab-Inha/CableDyn",
     "docs": "https://cabledyn.readthedocs.io/",
-    "featured": true
+    "featured": true,
+    "ko": {
+      "short": "OpenFAST와 연성된 계류선·다이나믹 케이블 동적 해석",
+      "description": "부유식 해상풍력 터빈과 해상변전소에 쓰이는 계류선·다이나믹 해저케이블의 동적 해석 프로그램입니다. Fortran 2018로 작성했습니다. Lazy-wave 케이블과 긴장(taut)·반긴장(semi-taut)·현수선(catenary) 계류를 다루며, OpenFAST 내에서 계류 모듈(CompMooring = 5)로 실행됩니다. 정확도와 안정성은 벤치마크 문제로 검증합니다."
+    }
   },
   {
     "name": "CableXSec",
@@ -21,7 +25,11 @@
     "status": "public",
     "repo": "https://github.com/SMI-Lab-Inha/CableXSec",
     "docs": "https://cablexsec.readthedocs.io/",
-    "featured": true
+    "featured": true,
+    "ko": {
+      "short": "다이나믹 케이블의 단면 역학과 피로",
+      "description": "다이나믹 해저케이블의 단면 거동을 해석하는 Python 라이브러리입니다. 나선형 외장선(armour wire)의 스틱–슬립에 따른 굽힘 이력(히스테리시스), 와이어와 각 구성 요소의 응력, 접촉과 프레팅, 온도, 외장선·도체·시스의 피로손상을 계산합니다. CableDyn, RIFLEX, OrcaFlex의 글로벌 해석 결과를 읽어 들이고, 글로벌 해석에 쓸 굽힘 이력 모델을 내보냅니다."
+    }
   },
   {
     "name": "VANE",
@@ -33,7 +41,11 @@
     "status": "public",
     "repo": "https://github.com/SMI-Lab-Inha/VANE",
     "docs": "https://vane.readthedocs.io",
-    "featured": true
+    "featured": true,
+    "ko": {
+      "short": "OpenFAST 모델의 선형화와 모드 해석",
+      "description": "여러 운전 조건에서 OpenFAST 선형화를 수행하고 결과를 처리하는 Python 라이브러리입니다. 모드 식별을 수행하고, 감쇠비를 포함한 캠벨 선도와 디지털 트윈용 상태공간 모델을 생성하며, 칼만 추정기로 시스템 식별을 수행합니다. OpenFAST의 네 가지 기준 터빈으로 검증합니다."
+    }
   },
   {
     "name": "FOWCON",
@@ -45,7 +57,11 @@
     "status": "alpha",
     "repo": "",
     "docs": "",
-    "featured": true
+    "featured": true,
+    "ko": {
+      "short": "부유식 해상풍력 터빈용 게인 스케줄링 LQR 제어기",
+      "description": "구조 손상을 고려하는 부유식 해상풍력 터빈용 게인 스케줄링 LQR 제어기이며, DISCON 라이브러리 형태로 구현했습니다."
+    }
   },
   {
     "name": "ISUM",
@@ -57,7 +73,11 @@
     "status": "alpha",
     "repo": "",
     "docs": "",
-    "featured": false
+    "featured": false,
+    "ko": {
+      "short": "JAX 기반 미분 가능 최종강도 해석",
+      "description": "이상화 구조요소법(ISUM)을 JAX로 미분 가능하게 구현한 코드로, 선박과 해양구조물의 최종강도와 점진적 붕괴를 해석합니다. 요소 방정식 전체를 자동 미분하므로 부재 치수와 재료 물성에 대한 최종강도의 민감도를 바로 얻을 수 있습니다. 해석해와 Nishihara, Dow의 실험 결과로 검증하고 있습니다."
+    }
   },
   {
     "name": "pyBModes",
@@ -69,7 +89,11 @@
     "status": "public",
     "repo": "https://github.com/SMI-Lab-Inha/pyBModes",
     "docs": "https://pybmodes.readthedocs.io/en/latest/",
-    "featured": true
+    "featured": true,
+    "ko": {
+      "short": "OpenFAST용 블레이드·타워 모드 형상",
+      "description": "풍력 터빈 블레이드와 타워의 모드 해석을 위한 Python 유한요소 라이브러리입니다. OpenFAST, BModes, WindIO 입력 파일을 읽어 ElastoDyn에 필요한 모드 형상 다항식을 출력합니다. 여섯 가지 벤치마크에서 Fortran판 BModes와의 차이가 0.01% 이내입니다."
+    }
   },
   {
     "name": "pyIECWind",
@@ -81,7 +105,11 @@
     "status": "public",
     "repo": "https://github.com/SMI-Lab-Inha/pyIECWind",
     "docs": "https://pyiecwind.readthedocs.io/en/latest/",
-    "featured": true
+    "featured": true,
+    "ko": {
+      "short": "OpenFAST용 IEC 61400-1 풍속 입력 파일 생성",
+      "description": "OpenFAST InflowWind 모듈에 쓰는 IEC 61400-1 풍속 입력 파일을 만듭니다. NREL의 IECWind를 Python 라이브러리와 명령줄 프로그램으로 다시 구현했습니다."
+    }
   },
   {
     "name": "OpenFAST, ROSCO and TurbSim syntax highlighting for VS Code",
@@ -92,7 +120,12 @@
     "status": "public",
     "repo": "https://github.com/SMI-Lab-Inha/OpenFAST-ROSCO-TurbSim-syntax-highlighting",
     "docs": "https://marketplace.visualstudio.com/items?itemName=SMI-Lab.openfast-rosco-syntax-highlighting",
-    "featured": false
+    "featured": false,
+    "ko": {
+      "name": "VS Code용 OpenFAST·ROSCO·TurbSim 구문 강조",
+      "short": "",
+      "description": "Visual Studio Code에서 OpenFAST, ROSCO, TurbSim 입력 파일의 구문을 강조해 주는 확장 프로그램입니다."
+    }
   },
   {
     "name": "pyULSAN",
@@ -104,7 +137,11 @@
     "status": "beta",
     "repo": "",
     "docs": "",
-    "featured": false
+    "featured": false,
+    "ko": {
+      "short": "IACS CSR-H 선체 거더 최종강도",
+      "description": "IACS 공통구조규칙(CSR-H) Part 1, Chapter 5, Appendix 2의 증분–반복법으로 선체 거더 단면의 최종 굽힘 강도와 탄성·소성 단면 특성을 계산합니다. 횡경사 상태의 굽힘, 최종강도 상관 곡선, 손상 단면도 다룹니다. 사용자·이론·검증 매뉴얼을 갖춘 데스크톱 프로그램입니다."
+    }
   },
   {
     "name": "OpenFAST GUI",
@@ -116,6 +153,10 @@
     "status": "in-development",
     "repo": "",
     "docs": "",
-    "featured": false
+    "featured": false,
+    "ko": {
+      "short": "OpenFAST 모델 구성용 데스크톱 프로그램",
+      "description": "OpenFAST와 TurbSim 모델을 구성하고 점검하는 Python 데스크톱 프로그램으로, 구성한 모델을 3차원으로 시각화합니다. 대학원 해상풍력 강의에 쓰기 위해 개발하고 있습니다."
+    }
   }
 ]

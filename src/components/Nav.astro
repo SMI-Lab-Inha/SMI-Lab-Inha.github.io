@@ -1,7 +1,14 @@
 ---
 import site from '../data/site.json';
+import { basePath, counterpart, href, langOf } from '../lib/i18n';
 
-const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+// Both editions share routes, so the current item is matched on the shared path.
+const path = basePath(Astro.url.pathname).replace(/\/+$/, '') || '/';
+const label = (item: any) => (ko ? item.labelKo : item.label);
+// The 404 page exists once, in English; its switch leads to the Korean home page.
+const other = /^\/404(\.html)?$/.test(path) ? href('/', 'ko') : counterpart(Astro.url.pathname, lang);
 
 function isCurrent(href: string) {
   return path === (href.replace(/\/+$/, '') || '/');
@@ -13,12 +20,25 @@ function isSectionActive(item: any) {
 ---
 
 <header class="site-header">
+  {/* The language switch has a bar of its own, above the header, as Korean
+      university sites place it. It is outside the collapsible menu so that it
+      is visible on a phone without opening anything — the reader who needs it
+      most is the one who cannot read the menu — and it leaves the header row
+      as it was: the English name and menu already fill a 1060px column, and
+      a switch on that row wrapped both. */}
+  <div class="utility-bar">
+    <div class="wrap utility-inner">
+      <a class="lang-switch" href={other} hreflang={ko ? 'en-GB' : 'ko'} lang={ko ? 'en-GB' : 'ko'}>
+        {ko ? 'English' : '한국어'}
+      </a>
+    </div>
+  </div>
   <div class="wrap header-inner">
-    <a class="brand" href="/">
+    <a class="brand" href={href('/', lang)}>
       <img class="brand-mark" src="/images/icon.svg" alt="" width="44" height="44" />
       <span class="brand-text">
-        <strong>{site.fullName}</strong>
-        <small>{site.university}</small>
+        <strong>{ko ? site.ko.fullName : site.fullName}</strong>
+        <small>{ko ? site.ko.university : site.university}</small>
       </span>
     </a>
 
@@ -27,12 +47,14 @@ function isSectionActive(item: any) {
       type="button"
       aria-expanded="false"
       aria-controls="primary-nav"
-      aria-label="Toggle navigation"
+      aria-label={ko ? '메뉴 열기' : 'Open navigation'}
+      data-label-open={ko ? '메뉴 열기' : 'Open navigation'}
+      data-label-close={ko ? '메뉴 닫기' : 'Close navigation'}
     >
       <span class="nav-toggle-bar"></span>
     </button>
 
-    <nav id="primary-nav" class="nav" aria-label="Primary">
+    <nav id="primary-nav" class="nav" aria-label={ko ? '주 메뉴' : 'Primary'}>
       <ul class="nav-list">
         {
           site.nav.map((item: any, index: number) => (
@@ -42,8 +64,8 @@ function isSectionActive(item: any) {
                 isSectionActive(item) && 'is-section-active',
               ]}
             >
-              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                {item.label}
+              <a href={href(item.href, lang)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {label(item)}
               </a>
               {item.children && (
                 <>
@@ -52,7 +74,7 @@ function isSectionActive(item: any) {
                     type="button"
                     aria-expanded="false"
                     aria-controls={`submenu-${index}`}
-                    aria-label={`Show ${item.label} links`}
+                    aria-label={ko ? `${item.labelKo} 하위 메뉴` : `Show ${item.label} links`}
                   >
                     <span aria-hidden="true">⌄</span>
                   </button>
@@ -60,10 +82,10 @@ function isSectionActive(item: any) {
                     {item.children.map((child: any) => (
                     <li>
                       <a
-                        href={child.href}
+                        href={href(child.href, lang)}
                         aria-current={isCurrent(child.href) ? 'page' : undefined}
                       >
-                        {child.label}
+                        {label(child)}
                       </a>
                     </li>
                     ))}
@@ -74,10 +96,10 @@ function isSectionActive(item: any) {
           ))
         }
         <li class="theme-item">
-          <select id="theme-select" class="theme-select" aria-label="Colour theme">
-            <option value="system">System theme</option>
-            <option value="light">Light theme</option>
-            <option value="dark">Dark theme</option>
+          <select id="theme-select" class="theme-select" aria-label={ko ? '화면 테마' : 'Colour theme'}>
+            <option value="system">{ko ? '시스템 설정' : 'System theme'}</option>
+            <option value="light">{ko ? '밝은 화면' : 'Light theme'}</option>
+            <option value="dark">{ko ? '어두운 화면' : 'Dark theme'}</option>
           </select>
         </li>
       </ul>
@@ -134,7 +156,7 @@ function isSectionActive(item: any) {
   const closeSubmenus = () => disclosures.forEach((button) => setExpanded(button, false));
   const closeNavigation = () => {
     toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'Open navigation');
+    toggle?.setAttribute('aria-label', (toggle as HTMLElement).dataset.labelOpen ?? '');
     nav?.classList.remove('is-open');
     closeSubmenus();
   };
@@ -143,7 +165,8 @@ function isSectionActive(item: any) {
     closeSubmenus();
     toggle.setAttribute('aria-expanded', String(open));
     nav?.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    const labels = (toggle as HTMLElement).dataset;
+    toggle.setAttribute('aria-label', (open ? labels.labelClose : labels.labelOpen) ?? '');
   });
   for (const button of disclosures) {
     const item = button.closest<HTMLElement>('.has-children');
@@ -254,6 +277,30 @@ function isSectionActive(item: any) {
   .brand-text small {
     font-size: 0.78rem;
     color: rgba(255, 255, 255, 0.72);
+  }
+
+  .utility-bar {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .utility-inner {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .lang-switch {
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+    font-size: 0.8rem;
+    line-height: 1;
+    padding: 0.45rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  .lang-switch:hover,
+  .lang-switch:focus-visible {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
   }
 
   .nav-list {

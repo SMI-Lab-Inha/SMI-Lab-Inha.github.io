@@ -23,6 +23,8 @@ export const memberSchema = z.object({
   photo: optionalText,
   email: z.union([z.literal(''), z.email()]),
   role: optionalText,
+  // The Korean edition's wording. Written for Korean readers, not translated.
+  ko: z.object({ topic: optionalText, role: optionalText }),
 });
 
 export const alumniSchema = z.object({
@@ -66,6 +68,7 @@ export const projectSchema = z.object({
   awardNumber: optionalText.optional().default(''),
   url: optionalUrl.optional().default(''),
   relatedDois: z.array(z.string()).optional().default([]),
+  ko: z.object({ funder: z.string().min(1), agency: optionalText, summary: optionalText }),
 });
 
 export const softwareSchema = z.object({
@@ -82,6 +85,8 @@ export const softwareSchema = z.object({
   // Shown on the home page. Set explicitly rather than inferred from status:
   // release state says nothing about whether a package represents the lab.
   featured: z.boolean().optional().default(false),
+  // `name` only where the English name is itself a description.
+  ko: z.object({ name: z.string().optional(), short: optionalText, description: z.string().min(1) }),
 });
 
 export const newsSchema = z.object({
@@ -97,6 +102,13 @@ export const newsSchema = z.object({
   imageAlt: optionalText,
   pinned: z.boolean().optional().default(false),
   kind: z.enum(['news', 'recruitment']).optional().default('news'),
+  ko: z.object({
+    title: z.string().min(1),
+    display: optionalText,
+    body: optionalText,
+    linkText: optionalText,
+    imageAlt: optionalText,
+  }),
 });
 
 export const recruitmentSchema = z.object({
@@ -114,6 +126,7 @@ export const recruitmentSchema = z.object({
   // Research area slugs listed on Join us. Not every area is recruiting.
   areas: z.array(z.string()).default([]),
   contact: z.email(),
+  ko: z.object({ intake: z.string().min(1), summary: z.string().min(1) }),
 });
 
 export const researchAreaSchema = z.object({
@@ -142,6 +155,15 @@ export const researchAreaSchema = z.object({
   funding: z.array(z.string()).optional(),
   lineage: optionalText.optional(),
   emerging: optionalText.optional(),
+  ko: z.object({
+    title: z.string().min(1),
+    short: z.string().min(1).max(120),
+    summary: z.string().min(1),
+    topics: z.array(z.string().min(1)).min(1),
+    methods: optionalText.optional(),
+    development: optionalText.optional(),
+    lineage: optionalText.optional(),
+  }),
 });
 
 export const teachingSchema = z.object({
@@ -150,14 +172,19 @@ export const teachingSchema = z.object({
   titleKo: optionalText,
   level: z.enum(['Undergraduate', 'Graduate']),
   semester: optionalText,
+  semesterKo: optionalText,
   description: optionalText,
 });
 
 export const linkGroupSchema = z.object({
   group: z.string().min(1),
+  groupKo: z.string().min(1),
   items: z.array(
     z.object({
       label: z.string().min(1),
+      // Korean organisations by their Korean names. Foreign names and journal
+      // titles are left as they are, which is how Korean readers meet them too.
+      labelKo: z.string().optional(),
       url: optionalUrl,
       note: optionalText,
     }),
@@ -222,6 +249,12 @@ for (const area of researchAreas) {
   }
   // A figure that arrives without alt text degrades the page for anyone using a
   // screen reader, and one without a caption states nothing. Refuse a partial set.
+  // Each aside the English edition carries must exist in the Korean one too.
+  for (const field of ['methods', 'development', 'lineage'] as const) {
+    if (Boolean(area[field]) !== Boolean(area.ko[field])) {
+      throw new Error(`Research area "${area.slug}" has ${field} in one edition but not the other.`);
+    }
+  }
   const figureParts = [area.figure, area.figureAlt, area.figureCaption].filter(Boolean).length;
   if (figureParts > 0 && figureParts < 3) {
     throw new Error(
