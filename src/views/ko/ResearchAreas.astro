@@ -153,6 +153,7 @@ const papersOf = (area: (typeof areas)[number]) =>
     padding: 0.7rem 0.9rem;
     background: var(--c-bg-subtle);
     border: 1px solid var(--c-border);
+    border-radius: 10px;
     color: var(--c-text);
     font-size: 0.92rem;
     line-height: 1.45;
@@ -180,7 +181,8 @@ const papersOf = (area: (typeof areas)[number]) =>
     gap: 1rem;
     align-items: center;
     padding: 1.1rem 1.3rem;
-    background: var(--c-navy);
+    background: linear-gradient(120deg, var(--ko-blue-deep) 0%, #1442b0 55%, var(--ko-blue) 100%);
+    border-radius: var(--ko-radius);
     color: #fff;
   }
   .ka-n {
@@ -211,7 +213,8 @@ const papersOf = (area: (typeof areas)[number]) =>
   .ka-aside {
     margin: 1.2rem 0 0;
     padding: 0.9rem 1.1rem;
-    background: var(--c-accent-soft);
+    background: var(--ko-blue-soft);
+    border-radius: 10px;
     font-size: 0.93rem;
     line-height: 1.7;
   }
@@ -230,17 +233,19 @@ const papersOf = (area: (typeof areas)[number]) =>
     list-style: none;
   }
   .ka-tags li {
-    padding: 0.3rem 0.7rem;
+    padding: 0.3rem 0.75rem;
     border: 1px solid var(--c-border-strong);
+    border-radius: 999px;
     font-size: 0.88rem;
   }
   .ka-sw li {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.35rem 0.7rem;
+    padding: 0.35rem 0.75rem;
     background: var(--c-bg-subtle);
     border: 1px solid var(--c-border);
+    border-radius: 999px;
     font-size: 0.9rem;
   }
   .ka-sw a {

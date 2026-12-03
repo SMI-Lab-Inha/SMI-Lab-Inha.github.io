@@ -132,17 +132,27 @@ const tel = telKo(d.phone);
 <style>
   .kj-intro {
     margin: 0 0 2rem;
-    padding: 1.2rem 1.4rem;
-    background: var(--c-accent-soft);
-    border-left: 4px solid var(--c-accent);
+    padding: 1.25rem 1.5rem;
+    background: var(--ko-blue-soft);
+    border-radius: var(--ko-radius);
     line-height: 1.75;
   }
   h2 {
+    position: relative;
     margin: 2.25rem 0 0.9rem;
-    padding-left: 0.7rem;
-    border-left: 4px solid var(--c-accent);
+    padding-left: 0.85rem;
     font-size: 1.25rem;
     line-height: 1.3;
+  }
+  h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--ko-blue);
   }
   /* Base table styles come from KoSub's shared .k-table; below 641px its
      stacked layout takes over, so these apply on wider screens only. */
