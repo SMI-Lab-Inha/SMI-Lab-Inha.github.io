@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import AssetImage from '../components/AssetImage.astro';
+import { news, recruitment, type NewsItem } from '../data/content';
+import { newsBody, newsSlug, recruitmentStatusLabel } from '../lib/content';
+import { href, htmlLang, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+
+interface Props {
+  item: NewsItem;
+}
+
+const { item } = Astro.props;
+const body = newsBody(item, lang);
+const title = ko ? item.ko.title : item.title;
+const displayDate = item.pinned ? recruitmentStatusLabel(lang) : ko ? item.ko.display : item.display;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: title,
+  description: body,
+  inLanguage: htmlLang[lang],
+  datePublished: item.date || undefined,
+  dateModified: item.date || undefined,
+  mainEntityOfPage: Astro.url.href,
+  image: new URL('/images/og-banner.png', Astro.site ?? Astro.url.origin).href,
+  author: { '@id': `${(Astro.site ?? new URL(Astro.url.origin)).origin}/#lab` },
+  publisher: { '@id': `${(Astro.site ?? new URL(Astro.url.origin)).origin}/#lab` },
+};
+---
+
+<Base
+  title={title}
+  description={body}
+  ogType="article"
+  structuredData={articleSchema}
+>
+  <PageHeader eyebrow={ko ? '소식' : 'News'} title={title} lead={displayDate} />
+
+  <article class="section">
+    <div class="wrap wrap--narrow article-body">
+      {item.image && (
+        <AssetImage
+          src={item.image}
+          alt={ko ? item.ko.imageAlt : item.imageAlt}
+          sizes="(min-width: 820px) 820px, 100vw"
+          widths={[480, 720, 960, 1280]}
+        />
+      )}
+      <p class="lead">{body}</p>
+
+      {
+        item.kind === 'recruitment' && recruitment.active && (
+          <p><a class="btn" href={href('/join-us', lang)}>{ko ? '모집 안내 보기' : 'View open positions'}</a></p>
+        )
+      }
+
+      {
+        item.link && item.kind !== 'recruitment' && (
+          <p class="source">
+            <a href={href(item.link, lang)} rel={item.link.startsWith('http') ? 'external' : undefined}>
+              {ko ? item.ko.linkText || '관련 자료' : item.linkText || 'Related source'} →
+            </a>
+          </p>
+        )
+      }
+
+      <p class="back"><a href={href('/news', lang)}>{ko ? '← 소식 전체 보기' : '← All news'}</a></p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article-body img {
+    width: 100%;
+    max-height: 34rem;
+    object-fit: contain;
+    object-position: left center;
+    background: var(--c-bg-subtle);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+  }
+
+  .source {
+    margin-top: 2rem;
+  }
+
+  .back {
+    border-top: 1px solid var(--c-border);
+    margin-top: 3rem;
+    padding-top: 1rem;
+    font-size: 0.9rem;
+  }
+</style>

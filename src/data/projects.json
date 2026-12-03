@@ -6,7 +6,12 @@
     "period": "2025/3 – 2026/2",
     "role": "Principal Investigator",
     "status": "completed",
-    "summary": "This project develops surrogate models that map platform response to mooring tension, providing a baseline against which to compare the physics-based estimators."
+    "summary": "This project develops surrogate models that map platform response to mooring tension, providing a baseline against which to compare the physics-based estimators.",
+    "ko": {
+      "funder": "인하대학교 신진교수연구비(1차)",
+      "agency": "",
+      "summary": "플랫폼 응답에서 계류선 장력을 예측하는 대리모델을 개발했습니다. 이 모델은 후속 과제에서 물리 기반 추정기의 성능을 비교하는 기준 모델로 쓰입니다."
+    }
   },
   {
     "title": "Development of Demonstration Technology for Key Mooring Components of 3MW-class Floating Offshore Wind Turbines",
@@ -17,7 +22,12 @@
     "role": "Principal Investigator",
     "status": "current",
     "summary": "This project develops and demonstrates key mooring components for 3 MW-class floating offshore wind turbines, in a consortium led by DHMC.",
-    "awardNumber": "RS-2026-25619907"
+    "awardNumber": "RS-2026-25619907",
+    "ko": {
+      "funder": "기후에너지환경부",
+      "agency": "한국에너지기술평가원(KETEP)",
+      "summary": "DHMC가 주관하는 컨소시엄에서 3MW급 부유식 해상풍력 터빈의 계류 핵심부품을 개발하고 실증합니다."
+    }
   },
   {
     "title": "Development of Evaluation Technology for Reliability Enhancement of Dynamic Submarine Cables",
@@ -28,7 +38,12 @@
     "role": "Principal Investigator",
     "status": "current",
     "summary": "This project develops evaluation technology for the reliability of dynamic submarine cables, in a consortium led by the Korea Electrotechnology Research Institute.",
-    "awardNumber": "RS-2026-25615521"
+    "awardNumber": "RS-2026-25615521",
+    "ko": {
+      "funder": "기후에너지환경부",
+      "agency": "한국에너지기술평가원(KETEP)",
+      "summary": "한국전기연구원이 주관하는 컨소시엄에 참여하여 다이나믹 해저케이블의 안정성 평가기술을 개발합니다."
+    }
   },
   {
     "title": "Physics-Based Virtual Sensing Methodology for Estimating Mooring Line Tension in Floating Offshore Wind Turbines",
@@ -37,7 +52,12 @@
     "period": "2026/3 – 2027/2",
     "role": "Principal Investigator",
     "status": "current",
-    "summary": "This project develops Kalman-filter-based tension estimation from platform motion within a physics-based estimator framework."
+    "summary": "This project develops Kalman-filter-based tension estimation from platform motion within a physics-based estimator framework.",
+    "ko": {
+      "funder": "인하대학교 신진교수연구비(2차)",
+      "agency": "",
+      "summary": "물리 기반 계류선 모델과 칼만 필터를 결합해, 계측된 플랫폼 운동으로부터 계류선 장력을 추정하는 방법을 개발합니다."
+    }
   },
   {
     "title": "High-Efficiency Propeller Design for Operation in Both Polar and General Waters",
@@ -47,7 +67,12 @@
     "period": "2026/4 – 2029/12",
     "role": "Co-Investigator",
     "status": "current",
-    "summary": "This project develops high-efficiency propeller design technology suitable for operation across both polar and general-water conditions."
+    "summary": "This project develops high-efficiency propeller design technology suitable for operation across both polar and general-water conditions.",
+    "ko": {
+      "funder": "산업통상부",
+      "agency": "한국산업기술기획평가원(KEIT)",
+      "summary": "극지 해역과 일반 해역 모두에서 운용할 수 있는 고효율 프로펠러 설계기술을 개발합니다."
+    }
   },
   {
     "title": "Analysis Model for Underwater Oxygen Supply in Marine Cages",
@@ -55,8 +80,13 @@
     "funder": "National Institute of Fisheries Science",
     "period": "2026/4 – 2026/11",
     "role": "Co-Investigator",
-    "status": "current",
-    "summary": "This project develops an analysis model for underwater oxygen supply in marine aquaculture cages, with classification-society application in view."
+    "status": "completed",
+    "summary": "This project developed an analysis model for underwater oxygen supply in marine aquaculture cages, with classification-society application in view.",
+    "ko": {
+      "funder": "국립수산과학원",
+      "agency": "",
+      "summary": "해상가두리 양식장의 수중 산소 공급을 분석하는 모델을 개발했으며, 선급 규칙 적용을 염두에 두고 수행했습니다."
+    }
   },
   {
     "title": "BEACON for Future Marine Workforce: Integrating Spatial and Resource Utilization",
@@ -67,7 +97,12 @@
     "role": "Co-Investigator",
     "status": "current",
     "summary": "This multi-year project integrates research and education in marine spatial and resource utilisation to develop talent for sustainable emerging ocean industries.",
-    "awardNumber": "RS-2025-02220608"
+    "awardNumber": "RS-2025-02220608",
+    "ko": {
+      "funder": "해양수산부",
+      "agency": "한국해양과학기술진흥원(KIMST)",
+      "summary": "해양공간·자원 활용 분야의 연구와 교육을 연계하여 해양 신산업 인재를 양성하는 다년도 사업입니다."
+    }
   },
   {
     "title": "Professional Human Resources Training for Digital Shipyard",
@@ -77,6 +112,11 @@
     "period": "2026/3 – 2031/3",
     "role": "Co-Investigator",
     "status": "current",
-    "summary": "This multi-year programme develops specialist engineering talent for the digital transformation of shipyards."
+    "summary": "This multi-year programme develops specialist engineering talent for the digital transformation of shipyards.",
+    "ko": {
+      "funder": "산업통상부",
+      "agency": "한국산업기술진흥원(KIAT)",
+      "summary": "조선소의 디지털 전환을 이끌 전문 인력을 양성하는 다년도 사업입니다."
+    }
   }
 ]

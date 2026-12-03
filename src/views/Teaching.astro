@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Pending from '../components/Pending.astro';
+import { teaching as courses } from '../data/content';
+import { langOf } from '../lib/i18n';
+
+const ko = langOf(Astro.url) === 'ko';
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+
+// Courses carry both the English and Korean titles, since prospective
+// students search for them under either.
+const courseSchema = courses.map((course) => ({
+  '@type': 'Course',
+  name: course.title,
+  alternateName: course.titleKo || undefined,
+  courseCode: course.code,
+  description: course.description || undefined,
+  educationalLevel: course.level,
+  inLanguage: ['en', 'ko'],
+  provider: { '@id': `${origin}/#lab` },
+}));
+
+const list = courses;
+const levels = ['Undergraduate', 'Graduate'];
+const byLevel = levels
+  .map((l) => ({ level: l, items: list.filter((c) => c.level === l) }))
+  .filter((l) => l.items.length > 0);
+---
+
+<Base
+  title={ko ? '서재훈 교수 강의: 정역학·동역학·재료역학·조선해양구조역학' : 'Teaching'}
+  description={ko
+    ? '인하대학교 조선해양공학과 서재훈 교수의 학부·대학원 강의: 정역학, 동역학, 재료역학, 조선해양구조역학, 해상풍력발전.'
+    : 'Undergraduate and graduate courses taught by the SMI Lab in the Department of Naval Architecture and Ocean Engineering, Inha University.'}
+  structuredData={courseSchema}
+>
+  <PageHeader
+    eyebrow={ko ? '교육' : 'Education'}
+    title={ko ? '강의' : 'Teaching'}
+    lead={ko
+      ? '서재훈 교수가 담당하는 조선해양공학과 학부·대학원 교과목입니다.'
+      : 'Courses taught by Professor Seo in the Department of Naval Architecture and Ocean Engineering.'}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      {
+        byLevel.length === 0 ? (
+          <Pending
+            what={ko ? '아직 등록된 강의가 없습니다.' : 'No courses are listed yet.'}
+          />
+        ) : (
+          <div class="layout">
+            <div>
+              {byLevel.map((g) => (
+                <div class="group">
+                  {ko ? (
+                    <h2>{g.level === 'Undergraduate' ? '학부 교과목' : '대학원 교과목'}</h2>
+                  ) : (
+                  <h2>
+                    {g.level}
+                    <span class="ko" lang="ko">{g.level === 'Undergraduate' ? '학부 교과목' : '대학원 교과목'}</span>
+                  </h2>
+                  )}
+                  <ul class="list-plain courses">
+                    {g.items.map((c) => (
+                      <li>
+                        <span class="code">{c.code}</span>
+                        <div class="course-content">
+                          {ko ? (
+                            <>
+                              <strong>{c.titleKo || c.title}</strong>
+                              {c.semesterKo && <div class="muted sem">{c.semesterKo}</div>}
+                            </>
+                          ) : (
+                            <>
+                          <strong>{c.title}</strong>
+                          {c.titleKo && <span class="title-ko" lang="ko"> · {c.titleKo}</span>}
+                          {c.semester && <div class="muted sem">{c.semester}</div>}
+                            </>
+                          )}
+                          {c.description && <div class="muted">{c.description}</div>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <aside class="outcomes">
+              {/* Vector, so it stays crisp at any density and needs no srcset.
+                  Traced from the original sketch; the SVG is now the master. */}
+              <img
+                class="outcomes-figure"
+                src="/images/teaching.svg"
+                alt={ko ? '칠판에서 부가질량 관계식을 유도하는 강의 스케치' : 'Sketch of a lecturer deriving added-mass relations at a blackboard'}
+                width="354"
+                height="251"
+                loading="lazy"
+                decoding="async"
+              />
+              {ko ? (
+                <>
+                  <h3>학부 교육 목표</h3>
+                  <ul>
+                    <li>정역학, 동역학, 구조역학 등 공학 역학의 기본 원리를 익힙니다</li>
+                    <li>조선해양 기술 문제를 스스로 풀어 가는 능력을 기릅니다</li>
+                    <li>산업 현장에서 쓰는 설계 방법을 직접 연습합니다</li>
+                    <li>공학 원리를 친환경·지속가능 기술에 적용하는 관점을 기릅니다</li>
+                  </ul>
+                  <h3>대학원 교육 목표</h3>
+                  <ul>
+                    <li>조선해양 구조역학 분야에서 자립적으로 연구할 역량을 기릅니다</li>
+                    <li>복잡한 조선해양 시스템에 심화 해석 기법을 적용합니다</li>
+                    <li>선박, 해양구조물, 해양에너지 시스템의 공학 문제를 해결하는 능력을 기릅니다</li>
+                    <li>조선해양 산업의 친환경 전환에 기여할 역량을 기릅니다</li>
+                  </ul>
+                  <p class="muted tools">
+                    대학원 강의에서는 OrcaFlex, OpenFAST 등 산업계와 연구계에서 널리 쓰는 소프트웨어를 사용합니다.
+                  </p>
+                </>
+              ) : (
+              <>
+              <h3>Undergraduate outcomes</h3>
+              <ul>
+                <li>Master the fundamental principles of engineering mechanics: statics, dynamics, and structural mechanics</li>
+                <li>Develop problem-solving skills for marine technology challenges</li>
+                <li>Practise industry-standard design methodologies</li>
+                <li>Appraise the integration of engineering principles with sustainable technology</li>
+              </ul>
+              <h3>Graduate outcomes</h3>
+              <ul>
+                <li>Conduct independent research in marine structural mechanics</li>
+                <li>Apply advanced analysis techniques to complex offshore systems</li>
+                <li>Develop solutions for ships, offshore structures, and marine energy systems</li>
+                <li>Contribute to the global transition towards sustainable marine infrastructure</li>
+              </ul>
+              <p class="muted tools">
+                Graduate courses use industry-standard software including OrcaFlex and OpenFAST.
+              </p>
+              </>
+              )}
+            </aside>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .group + .group {
+    margin-top: 2.8rem;
+  }
+
+  .group h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--c-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .ko {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: var(--c-text-muted);
+  }
+
+  .courses li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--c-border);
+    max-width: none;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--c-text-muted);
+  }
+
+  .title-ko {
+    color: var(--c-text-muted);
+    font-weight: 400;
+  }
+
+  .sem {
+    font-size: 0.88rem;
+    margin-top: 0.15rem;
+  }
+
+  .outcomes {
+    background: var(--c-bg-subtle);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+  }
+
+  .outcomes img {
+    width: 100%;
+    /* The width and height attributes reserve the box before the SVG loads;
+       without height:auto they would also fix the rendered height and squash
+       the drawing once the width scales. */
+    height: auto;
+    border-radius: var(--radius);
+    background: #fff;
+    margin-bottom: 1.2rem;
+  }
+
+  .outcomes h3 {
+    margin-top: 0;
+    font-size: 1rem;
+  }
+
+  .outcomes h3 + ul {
+    margin-bottom: 1.4rem;
+  }
+
+  .outcomes ul {
+    padding-left: 1.05rem;
+  }
+
+  .outcomes li {
+    font-size: 0.92rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .tools {
+    font-size: 0.88rem;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .courses li {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

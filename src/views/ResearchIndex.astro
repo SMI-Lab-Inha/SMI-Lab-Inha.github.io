@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { href, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+
+const sections = ko ? [
+  {
+    href: '/research/research-areas',
+    title: '연구 분야',
+    text: '해양 재생에너지, 피로 및 파괴, 운용 중 구조 건전성 평가, 사고 및 손상 한계상태, 동적 응답, 최종강도.',
+  },
+  {
+    href: '/research/software',
+    title: '소프트웨어와 전산 장비',
+    text: '자체 소프트웨어, 상용 소프트웨어, 연구실 전산 장비.',
+  },
+  {
+    href: '/research/projects',
+    title: '연구과제',
+    text: '정부 부처와 대학의 지원을 받아 수행하는 연구과제.',
+  },
+] : [
+  {
+    href: '/research/research-areas',
+    title: 'Research areas',
+    text: 'Offshore renewable energy, fatigue and fracture, assessment during operations, accidental and damage conditions, dynamic response, and ultimate strength.',
+  },
+  {
+    href: '/research/software',
+    title: 'Software & facilities',
+    text: 'Our own packages, the commercial software we use, and our computers.',
+  },
+  {
+    href: '/research/projects',
+    title: 'Projects',
+    text: 'Projects funded by national agencies and the university.',
+  },
+];
+---
+
+<Base
+  title={ko ? '연구: 선박·해양구조물의 피로·파괴·구조건전성' : 'Research'}
+  description={ko
+    ? '구조역학, 가상 센싱, 자체 개발 소프트웨어를 바탕으로 선박과 해양구조물의 파괴와 피로를 연구합니다.'
+    : 'Fracture and fatigue research for ships and offshore structures, supported by structural mechanics, virtual sensing, and open engineering software.'}
+>
+  <PageHeader eyebrow={ko ? '연구 소개' : 'Research'} title={ko ? '연구' : 'Research'} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid">
+        {
+          sections.map((s) => (
+            <a class="card link-card" href={href(s.href, lang)}>
+              <h2>{s.title}</h2>
+              <p class="muted">{s.text}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .link-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .link-card:hover {
+    border-color: var(--c-accent);
+    color: inherit;
+  }
+
+  .link-card h2 {
+    color: var(--c-accent);
+    font-size: 1.1rem;
+    letter-spacing: -0.011em;
+    margin-top: 0;
+  }
+</style>

@@ -2,6 +2,8 @@
 import Pending from './Pending.astro';
 import { type Publication } from '../data/content';
 import { acceptanceLabel, publicationAnchor } from '../lib/content';
+import { langOf } from '../lib/i18n';
+import tagsKo from '../data/publication-tags-ko.json';
 
 interface Props {
   items: Publication[];
@@ -9,6 +11,12 @@ interface Props {
 }
 
 const { items, emptyWhat } = Astro.props;
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+// Tags stay keyed by their English name, which is what the data and the filter
+// script use; only the label a reader sees changes with the edition.
+const tagLabel = (tag: string) => (ko ? (tagsKo as Record<string, string>)[tag] ?? tag : tag);
+const papersLabel = (count: number) => (ko ? `${count}편` : `${count} ${count === 1 ? 'paper' : 'papers'}`);
 
 const years = [...new Set(items.map((p) => p.year))].sort((a, b) => Number(b) - Number(a));
 
@@ -51,25 +59,25 @@ function paperId(publication: Publication) {
     <Pending what={emptyWhat} />
   ) : (
     <>
-      <div class="publication-tools" data-publication-tools>
+      <div class="publication-tools" data-publication-tools data-lang={lang}>
         <label>
-          <span>Search publications</span>
-          <input type="search" placeholder="Title, author, journal, or year" autocomplete="off" data-publication-search />
+          <span>{ko ? '논문 검색' : 'Search publications'}</span>
+          <input type="search" placeholder={ko ? '제목, 저자, 학술지, 연도' : 'Title, author, journal, or year'} autocomplete="off" data-publication-search />
         </label>
         <p class="exports">
-          <a href="/publications/publications.bib" download>Download BibTeX</a>
-          <a href="/publications/publications.ris" download>Download RIS</a>
+          <a href="/publications/publications.bib" download>{ko ? 'BibTeX 내려받기' : 'Download BibTeX'}</a>
+          <a href="/publications/publications.ris" download>{ko ? 'RIS 내려받기' : 'Download RIS'}</a>
         </p>
-        <p class="result-count" aria-live="polite" data-publication-count>{items.length} papers</p>
+        <p class="result-count" aria-live="polite" data-publication-count>{ko ? `논문 ${items.length}편` : `${items.length} papers`}</p>
       </div>
 
       {tags.length > 0 && (
         <div class="filters">
-          <h2 class="filters-title" id="subject-filters">Filter by subject</h2>
+          <h2 class="filters-title" id="subject-filters">{ko ? '분야별 보기' : 'Filter by subject'}</h2>
           <div class="tag-row" role="group" aria-labelledby="subject-filters">
             {tags.map(([tag, count]) => (
-              <button type="button" class="tag" data-tag-filter={tag} aria-pressed="false">
-                {tag}
+              <button type="button" class="tag" data-tag-filter={tag} data-tag-label={tagLabel(tag)} aria-pressed="false">
+                {tagLabel(tag)}
                 <span class="tag-count">{count}</span>
               </button>
             ))}
@@ -77,7 +85,7 @@ function paperId(publication: Publication) {
         </div>
       )}
 
-      <nav class="jump" aria-label="Jump to year">
+      <nav class="jump" aria-label={ko ? '연도로 이동' : 'Jump to year'}>
         {years.map((y) => (
           <a href={`#y${y}`}>{y}</a>
         ))}
@@ -90,7 +98,7 @@ function paperId(publication: Publication) {
             <h2 id={`y${year}`}>
               {year}
               <span class="count">
-                {inYear.length} {inYear.length === 1 ? 'paper' : 'papers'}
+                {ko ? papersLabel(inYear.length) : <>{inYear.length} {inYear.length === 1 ? 'paper' : 'papers'}</>}
               </span>
             </h2>
             <ol class="list-plain pubs">
@@ -98,7 +106,7 @@ function paperId(publication: Publication) {
                 <li
                   id={paperId(p)}
                   data-publication
-                  data-search={`${p.authors} ${p.title} ${p.venue} ${p.year} ${p.tags.join(' ')}`.toLowerCase()}
+                  data-search={`${p.authors} ${p.title} ${p.venue} ${p.year} ${p.tags.join(' ')}${ko ? ` ${p.tags.map(tagLabel).join(' ')}` : ''}`.toLowerCase()}
                   data-tags={p.tags.join('|')}
                 >
                   <span class="num">{numbered.get(p)}.</span>
@@ -122,18 +130,18 @@ function paperId(publication: Publication) {
                     {p.tags.length > 0 && (
                       <p class="pub-topics">
                         {p.tags.map((tag) => (
-                          <button type="button" class="tag" data-tag-filter={tag} aria-pressed="false">
-                            {tag}
+                          <button type="button" class="tag" data-tag-filter={tag} data-tag-label={tagLabel(tag)} aria-pressed="false">
+                            {tagLabel(tag)}
                           </button>
                         ))}
                       </p>
                     )}
                     {!p.doi && p.inPress && (
                       <p class="pub-doi">
-                        <span class="inpress">{acceptanceLabel(p)}</span>
+                        <span class="inpress">{acceptanceLabel(p, lang)}</span>
                         {p.openAccess && (
-                          <span class="oa" title="The paper will be published open access">
-                            Open access upon publication
+                          <span class="oa" title={ko ? '오픈 액세스로 출판될 예정입니다' : 'The paper will be published open access'}>
+                            {ko ? '출판 시 오픈 액세스' : 'Open access upon publication'}
                           </span>
                         )}
                       </p>
@@ -145,17 +153,17 @@ function paperId(publication: Publication) {
                           {p.doi}
                         </a>
                         {p.openAccess && (
-                          <span class="oa" title="A free full-text copy is available">
-                            Open access
+                          <span class="oa" title={ko ? '원문을 무료로 볼 수 있습니다' : 'A free full-text copy is available'}>
+                            {ko ? '오픈 액세스' : 'Open access'}
                           </span>
                         )}
                       </p>
                     )}
                     {(p.preprint || p.code || p.data) && (
                       <p class="pub-links">
-                        {p.preprint && <a href={p.preprint}>Preprint</a>}
-                        {p.code && <a href={p.code}>Code</a>}
-                        {p.data && <a href={p.data}>Data</a>}
+                        {p.preprint && <a href={p.preprint}>{ko ? '프리프린트' : 'Preprint'}</a>}
+                        {p.code && <a href={p.code}>{ko ? '코드' : 'Code'}</a>}
+                        {p.data && <a href={p.data}>{ko ? '데이터' : 'Data'}</a>}
                       </p>
                     )}
                   </div>
@@ -174,6 +182,8 @@ function paperId(publication: Publication) {
   const papers = [...document.querySelectorAll<HTMLElement>('[data-publication]')];
   const years = [...document.querySelectorAll<HTMLElement>('[data-year-section]')];
   const count = document.querySelector<HTMLElement>('[data-publication-count]');
+  const ko = document.querySelector<HTMLElement>('[data-publication-tools]')?.dataset.lang === 'ko';
+  const papersText = (n: number) => (ko ? n + '편' : n + (n === 1 ? ' paper' : ' papers'));
 
   const tagButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]')];
 
@@ -194,7 +204,7 @@ function paperId(publication: Publication) {
       year.hidden = matches === 0;
       const heading = year.querySelector('h2');
       const yearCount = year.querySelector('.count');
-      if (yearCount) yearCount.textContent = matches + (matches === 1 ? ' paper' : ' papers');
+      if (yearCount) yearCount.textContent = papersText(matches);
       const jump = document.querySelector<HTMLAnchorElement>('.jump a[href="#' + heading?.id + '"]');
       if (jump) jump.hidden = matches === 0;
     }
@@ -203,7 +213,9 @@ function paperId(publication: Publication) {
     }
     if (count) {
       const noun = visible === 1 ? 'paper' : 'papers';
-      count.textContent = activeTag
+      const label = tagButtons.find((b) => b.dataset.tagFilter === activeTag)?.dataset.tagLabel ?? activeTag;
+      if (ko) count.textContent = activeTag ? `${label} 분야 논문 ${visible}편` : `논문 ${visible}편`;
+      else count.textContent = activeTag
         ? `${visible} ${noun} tagged ${activeTag}`
         : `${visible} ${noun}`;
     }

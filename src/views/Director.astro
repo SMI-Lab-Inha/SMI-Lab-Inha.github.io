@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import AssetImage from '../components/AssetImage.astro';
+import d from '../data/director.json';
+import { htmlLang, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+// The Korean edition's lists come from director.json's `ko` block, written
+// for Korean readers; names of foreign bodies stay as they are known.
+const t = ko ? { ...d, ...d.ko } : d;
+
+const profiles = d.profiles.filter((p) => p.url);
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const personSchema = {
+  '@type': 'Person',
+  '@id': `${origin}/team/director/#person`,
+  name: d.name,
+  alternateName: [d.formerName, d.nameKo, d.nameHanja],
+  description: t.bio,
+  image: `${origin}${d.photo}`,
+  jobTitle: t.title,
+  email: d.email,
+  telephone: d.phone,
+  identifier: `https://orcid.org/${d.orcid}`,
+  url: `${origin}/team/director/`,
+  affiliation: { '@id': `${origin}/#lab` },
+  worksFor: { '@id': `${origin}/#lab` },
+  sameAs: profiles.map((profile) => profile.url),
+};
+---
+
+<Base
+  title={ko ? '서재훈 교수(Burak Can Cerik) · 인하대학교 조선해양공학과' : 'Director'}
+  description={ko
+    ? `${d.nameKo} 교수(${d.name}, 개명 전 ${d.formerName})는 인하대학교 SMI Lab을 이끌며 파괴, 피로, 충격, 조선해양 구조역학을 연구합니다.`
+    : `${d.name} directs the SMI Lab at Inha University and researches fracture, fatigue, impact, and marine structural mechanics.`}
+  ogType="profile"
+  structuredData={personSchema}
+>
+  <PageHeader eyebrow={ko ? '구성원' : 'Team'} title={ko ? '지도교수' : 'Director'} />
+
+  <section class="section">
+    <div class="wrap director">
+      <div class="portrait">
+        <AssetImage
+          src={d.photo}
+          alt={t.photoAlt}
+          loading="eager"
+          sizes="(min-width: 820px) 272px, 240px"
+          widths={[240, 360, 480, 600]}
+        />
+
+        <div class="contact-card">
+          {ko ? (
+            <>
+              <p class="name">{d.nameKo}</p>
+              <p class="native"><span lang="ko-Hani">{d.nameHanja}</span></p>
+            </>
+          ) : (
+            <>
+          <p class="name">{d.name}</p>
+          <p class="native"><span lang="ko">{d.nameKo}</span> · <span lang="ko-Hani">{d.nameHanja}</span></p>
+            </>
+          )}
+          <p class="role">{t.title}</p>
+          <hr />
+          <p><a href={`mailto:${d.email}`}>{d.email}</a></p>
+          <p class="muted">{d.phone}</p>
+          <p class="muted">{t.office}</p>
+          {
+            profiles.length > 0 && (
+              <p class="profiles">
+                {profiles.map((p) => (
+                  <a href={p.url}>{p.label}</a>
+                ))}
+              </p>
+            )
+          }
+        </div>
+      </div>
+
+      <div class="bio">
+        <p class="lead">{t.bio}</p>
+
+        {ko ? (
+          <p class="former">
+            2025년까지의 국제 논문은 <strong lang={htmlLang.en}>{d.formerName}</strong>, 국내 학술지
+            논문과 2026년 이후 논문은 <strong>{d.nameKo}({d.name})</strong>이라는 이름으로
+            발표했습니다. 두 이름은 동일 인물이며, 전체 기록은 아래 프로필 링크에서 볼 수 있습니다.
+          </p>
+        ) : (
+        <p class="former">
+          {/* The explicit spaces matter: Astro drops a newline before an inline
+              element rather than collapsing it to one, so breaking the line
+              here ran the words into the names. */}
+          International papers up to 2025 appear under the name{' '}
+          <strong>{d.formerName}</strong>; Korean-language journals and papers from 2026 use{' '}
+          <strong>{d.name}</strong>. Both names refer to the same author, and the profile links
+          cover the complete record.
+        </p>
+        )}
+
+        <h2>{ko ? '학력' : 'Education'}</h2>
+        <ul class="timeline list-plain">
+          {
+            t.education.map((e) => (
+              <li>
+                <span class="when">{e.year}</span>
+                <span>
+                  <strong>{e.degree}</strong>
+                  {e.note && <span class="badge">{e.note}</span>}
+                  <br />
+                  <span class="muted">{e.institution}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <h2>{ko ? '경력' : 'Appointments'}</h2>
+        <ul class="timeline list-plain">
+          {
+            t.appointments.map((a) => (
+              <li>
+                <span class="when">{a.period}</span>
+                <span>
+                  <strong>{a.role}</strong>
+                  <br />
+                  <span class="muted">{a.institution}</span>
+                  {a.note && <div class="muted note">{a.note}</div>}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <h2>{ko ? '자격 및 학회 회원' : 'Professional qualifications'}</h2>
+        <ul>
+          {t.qualifications.map((q) => <li>{q}</li>)}
+        </ul>
+
+        <h2>{ko ? '대외 활동' : 'Professional service'}</h2>
+        <ul>
+          {t.service.map((s) => <li>{s}</li>)}
+        </ul>
+
+        <h2>{ko ? '수상' : 'Awards'}</h2>
+        <ul>
+          {t.awards.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .director {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: clamp(1.8rem, 4vw, 3.2rem);
+    align-items: start;
+  }
+
+  .portrait {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius);
+    object-fit: cover;
+    border: 1px solid var(--c-border);
+  }
+
+  .contact-card {
+    margin-top: 1rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    background: var(--c-bg-subtle);
+    padding: 1.1rem;
+    font-size: 0.93rem;
+  }
+
+  .contact-card p {
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-card hr {
+    margin: 0.8rem 0;
+  }
+
+  .name {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .native {
+    font-family: var(--font-body);
+    color: var(--c-text-muted);
+  }
+
+  .role {
+    font-weight: 600;
+  }
+
+  .profiles {
+    margin-top: 0.7rem;
+    margin-bottom: 0;
+  }
+
+  .profiles a {
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .bio h2 {
+    font-size: 1.2rem;
+  }
+
+  .bio h2:first-of-type {
+    margin-top: 2em;
+  }
+
+  .former {
+    border-left: 3px solid var(--c-accent);
+    background: var(--c-bg-subtle);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.94rem;
+  }
+
+  .timeline li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--c-border);
+    max-width: none;
+  }
+
+  .when {
+    color: var(--c-text-muted);
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    font-size: 0.9rem;
+    margin-top: 0.15rem;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-left: 0.5em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--c-accent-hover);
+    background: var(--c-accent-soft);
+    border-radius: 999px;
+    padding: 0.15em 0.6em;
+    vertical-align: 0.15em;
+  }
+
+  @media (max-width: 820px) {
+    .director {
+      grid-template-columns: 1fr;
+    }
+
+    .portrait {
+      position: static;
+      max-width: 15rem;
+    }
+
+    .timeline li {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

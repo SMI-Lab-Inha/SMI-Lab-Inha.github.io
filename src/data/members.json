@@ -6,7 +6,11 @@
     "topic": "Propeller–ice interaction and ice milling",
     "photo": "/images/members/jun-soo-lim.webp",
     "email": "",
-    "role": ""
+    "role": "",
+    "ko": {
+      "topic": "프로펠러–빙 상호작용과 빙 밀링(ice milling)",
+      "role": ""
+    }
   },
   {
     "name": "Kyusung Shim",
@@ -15,7 +19,11 @@
     "topic": "Fracture mechanics and naval ship structures",
     "photo": "/images/members/kyusung-shim.webp",
     "email": "",
-    "role": "Lab manager"
+    "role": "Lab manager",
+    "ko": {
+      "topic": "파괴역학과 함정 구조",
+      "role": "랩장"
+    }
   },
   {
     "name": "Woojin Lee",
@@ -24,7 +32,11 @@
     "topic": "Ultimate strength of ship structures",
     "photo": "/images/members/woojin-lee.webp",
     "email": "",
-    "role": ""
+    "role": "",
+    "ko": {
+      "topic": "선체 구조의 최종강도",
+      "role": ""
+    }
   },
   {
     "name": "Jun Hyeok Hwang",
@@ -33,7 +45,11 @@
     "topic": "Out-of-plane and in-plane bending (OPB/IPB)-induced fatigue in a fairlead mooring chain",
     "photo": "/images/members/jun-hyeok-hwang.webp",
     "email": "",
-    "role": ""
+    "role": "",
+    "ko": {
+      "topic": "페어리드 계류 체인의 면외·면내 굽힘(OPB/IPB) 피로",
+      "role": ""
+    }
   },
   {
     "name": "Hui Won Lee",
@@ -42,7 +58,11 @@
     "topic": "Engineering critical assessment of IMO independent Type B and Type C tanks",
     "photo": "/images/members/hui-won-lee.webp",
     "email": "",
-    "role": ""
+    "role": "",
+    "ko": {
+      "topic": "IMO 독립형 Type B·Type C 탱크의 공학적 결함 평가(ECA)",
+      "role": ""
+    }
   },
   {
     "name": "Jin Seong Park",
@@ -51,6 +71,10 @@
     "topic": "Structural integrity of dynamic power cables",
     "photo": "/images/members/jin-seong-park.webp",
     "email": "",
-    "role": ""
+    "role": "",
+    "ko": {
+      "topic": "다이나믹 해저케이블의 구조건전성",
+      "role": ""
+    }
   }
 ]

@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Pending from '../components/Pending.astro';
+import { projects } from '../data/content';
+
+import { funderLabel, slugify } from '../lib/content';
+import { langOf, periodKo } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+const statusKo = { current: '수행 중', planned: '예정', completed: '완료' } as const;
+
+const list = [...projects].sort((a, b) => {
+  const order = { current: 0, planned: 1, completed: 2 };
+  return order[a.status] - order[b.status];
+});
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+
+// A funded project is an award, so MonetaryGrant is the accurate type: the
+// funding body is the funder, and the lab is what was funded. The Korean
+// title is carried too, because the award is recorded under it domestically.
+const grantSchema = projects.map((project) => ({
+  '@type': 'MonetaryGrant',
+  name: project.title,
+  alternateName: project.titleKo || undefined,
+  description: project.summary || undefined,
+  identifier: project.awardNumber || undefined,
+  funder: { '@type': 'Organization', name: project.funder },
+  sponsor: project.agency ? { '@type': 'Organization', name: project.agency } : undefined,
+  fundedItem: { '@id': `${origin}/#lab` },
+  url: project.url || undefined,
+}));
+
+const groups = [
+  { label: 'Principal Investigator', labelKo: '연구책임자', heading: '연구책임자로 수행하는 과제', role: 'Principal Investigator' },
+  { label: 'Co-Investigator', labelKo: '참여연구자', heading: '참여연구원으로 수행하는 과제', role: 'Co-Investigator' },
+]
+  .map((g) => ({ ...g, items: list.filter((p) => p.role === g.role) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<Base
+  title={ko ? '연구과제: 부유식 해상풍력 계류·다이나믹 해저케이블' : 'Projects'}
+  description={ko
+    ? 'SMI Lab 연구과제: 부유식 해상풍력 계류 핵심부품, 다이나믹 해저케이블, 계류선 장력 추정, 해양 인재 양성, 디지털 조선소.'
+    : 'Funded SMI Lab projects in structural integrity, offshore renewable energy, marine workforce development, and digital shipyard engineering.'}
+  structuredData={grantSchema}
+>
+  <PageHeader
+    eyebrow={ko ? '연구' : 'Research'}
+    title={ko ? '연구과제' : 'Projects'}
+    lead={ko ? '정부 부처와 대학의 지원을 받아 수행하는 연구과제입니다.' : 'Funded research with national agencies and the university.'}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      {
+        groups.length === 0 ? (
+          <Pending
+            what={ko ? '아직 등록된 연구과제가 없습니다.' : 'No projects are listed yet.'}
+          />
+        ) : (
+          groups.map((g) => (
+            <div class={`group${g.role === 'Principal Investigator' ? ' group--lead' : ''}`}>
+              {ko ? (
+                <h2>{g.heading}</h2>
+              ) : (
+              <h2>
+                {g.label} <span class="ko">— <span lang="ko">{g.labelKo}</span></span>
+              </h2>
+              )}
+              <div class="stack">
+                {g.items.map((p) => (
+                  <article class="card" id={slugify(p.title)}>
+                    <p class={`status status--${p.status}`}>{ko ? statusKo[p.status] : p.status}</p>
+                    {ko && p.titleKo ? (
+                      <>
+                        <h3>{p.titleKo}</h3>
+                      </>
+                    ) : (
+                      <>
+                    <h3>{p.title}</h3>
+                    {p.titleKo && <p class="ko-title" lang="ko">{p.titleKo}</p>}
+                      </>
+                    )}
+                    <p class="meta">
+                      {funderLabel(p, lang)}
+                      {p.period && <span> · {ko ? periodKo(p.period) : p.period}</span>}
+                      {p.awardNumber && <span> · {ko ? '과제번호' : 'Award'} {p.awardNumber}</span>}
+                    </p>
+                    {(ko ? p.ko.summary : p.summary) && <p>{ko ? p.ko.summary : p.summary}</p>}
+                    {(p.url || p.relatedDois.length > 0) && (
+                      <p class="project-links">
+                        {p.url && <a href={p.url}>{ko ? '과제 정보' : 'Project source'}</a>}
+                        {p.relatedDois.map((doi) => (
+                          <a href={`https://doi.org/${doi}`}>{ko ? '관련 논문' : 'Related publication'}</a>
+                        ))}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+          ))
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .group + .group {
+    margin-top: 3rem;
+  }
+
+  .group h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  /* Work the lab leads reads first. The consortium and training programmes the
+     lab contributes to are real and funded, but they are not its own research
+     agenda, and giving both the same weight flattened that distinction. */
+  .group--lead h2 {
+    font-size: 1.45rem;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--c-accent);
+  }
+
+  .ko {
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--c-text-muted);
+  }
+
+  .stack {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  .card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .status {
+    display: inline-block;
+    margin: 0 0 0.55rem;
+    padding: 0.12em 0.6em;
+    border: 1px solid var(--c-border-strong);
+    border-radius: 999px;
+    color: var(--c-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .status--current {
+    color: var(--c-accent-hover);
+    background: var(--c-accent-soft);
+    border-color: var(--c-accent);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  .ko-title {
+    color: var(--c-text-muted);
+    font-size: 0.93rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .meta {
+    font-size: 0.92rem;
+    color: var(--c-text-muted);
+    margin-bottom: 0.7rem;
+  }
+
+  .card p:last-child {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,0 +1,17 @@
+---
+import View from '../../../views/NewsItem.astro';
+import { news } from '../../../data/content';
+import { newsSlug } from '../../../lib/content';
+
+// Both editions publish every item at the same slug.
+export function getStaticPaths() {
+  return news.map((item) => ({
+    params: { slug: newsSlug(item) },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+---
+
+<View item={item} />

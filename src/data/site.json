@@ -17,70 +17,85 @@
     {
       "label": "Research",
       "href": "/research/",
+      "labelKo": "연구",
       "children": [
         {
           "label": "Research areas",
-          "href": "/research/research-areas"
+          "href": "/research/research-areas",
+          "labelKo": "연구 분야"
         },
         {
           "label": "Funded projects",
-          "href": "/research/projects"
+          "href": "/research/projects",
+          "labelKo": "연구과제"
         }
       ]
     },
     {
       "label": "Software",
-      "href": "/research/software"
+      "href": "/research/software",
+      "labelKo": "소프트웨어"
     },
     {
       "label": "People",
       "href": "/team/",
+      "labelKo": "구성원",
       "children": [
         {
           "label": "Director",
-          "href": "/team/director"
+          "href": "/team/director",
+          "labelKo": "지도교수"
         },
         {
           "label": "Current members",
-          "href": "/team/current-members"
+          "href": "/team/current-members",
+          "labelKo": "학생 연구원"
         }
       ]
     },
     {
       "label": "Publications",
       "href": "/publications/",
+      "labelKo": "논문",
       "children": [
         {
           "label": "Journal papers",
-          "href": "/publications/journal-papers"
+          "href": "/publications/journal-papers",
+          "labelKo": "학술지 논문"
         },
         {
           "label": "Conference proceedings",
-          "href": "/publications/conference-proceedings"
+          "href": "/publications/conference-proceedings",
+          "labelKo": "학술대회 논문"
         }
       ]
     },
     {
       "label": "News",
-      "href": "/news"
+      "href": "/news",
+      "labelKo": "소식"
     },
     {
       "label": "Join us",
-      "href": "/join-us"
+      "href": "/join-us",
+      "labelKo": "학생 모집"
     }
   ],
   "secondaryNav": [
     {
       "label": "Home",
-      "href": "/"
+      "href": "/",
+      "labelKo": "홈"
     },
     {
       "label": "Teaching",
-      "href": "/teaching"
+      "href": "/teaching",
+      "labelKo": "강의"
     },
     {
       "label": "External links",
-      "href": "/links"
+      "href": "/links",
+      "labelKo": "관련 링크"
     }
   ],
   "verification": {
@@ -89,5 +104,13 @@
   },
   "analytics": {
     "cloudflareToken": ""
+  },
+  "ko": {
+    "name": "SMI Lab",
+    "fullName": "선박해양 구조역학 및 구조건전성평가 연구실",
+    "shortDescription": "인하대학교 조선해양공학과 선박해양 구조역학 및 구조건전성평가 연구실(SMI Lab). 선박·해양구조물의 파괴, 피로, 최종강도와 부유식 해상풍력 계류선·다이나믹 해저케이블을 연구합니다.",
+    "department": "조선해양공학과",
+    "university": "인하대학교",
+    "address": "(22212) 인천광역시 미추홀구 인하로 100 인하대학교 2N481호"
   }
 }

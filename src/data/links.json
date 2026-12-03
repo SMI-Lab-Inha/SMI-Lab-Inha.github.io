@@ -5,34 +5,41 @@
       {
         "label": "Inha University — 인하대학교 홈페이지",
         "url": "https://www.inha.ac.kr/kr/index.do",
-        "note": ""
+        "note": "",
+        "labelKo": "인하대학교 홈페이지"
       },
       {
         "label": "Dept. of Naval Architecture and Ocean Engineering — NAOE",
         "url": "https://naoe.inha.ac.kr/naoe/index.do",
-        "note": ""
+        "note": "",
+        "labelKo": "조선해양공학과"
       },
       {
         "label": "Dept. NAOE academic staff",
         "url": "https://naoe.inha.ac.kr/naoe/1786/subview.do",
-        "note": ""
+        "note": "",
+        "labelKo": "조선해양공학과 교수진"
       },
       {
         "label": "College of Engineering",
         "url": "https://engcollege.inha.ac.kr/engineering/index.do",
-        "note": ""
+        "note": "",
+        "labelKo": "공과대학"
       },
       {
         "label": "Graduate School",
         "url": "https://grad.inha.ac.kr/grad/index.do",
-        "note": ""
+        "note": "",
+        "labelKo": "일반대학원"
       },
       {
         "label": "Graduate School of Engineering",
         "url": "https://engrad.inha.ac.kr/engrad/index.do",
-        "note": ""
+        "note": "",
+        "labelKo": "공학대학원"
       }
-    ]
+    ],
+    "groupKo": "인하대학교"
   },
   {
     "group": "Professional organisations — Korea",
@@ -40,24 +47,29 @@
       {
         "label": "The Society of Naval Architects of Korea — SNAK",
         "url": "https://www.snak.or.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "대한조선학회 — SNAK"
       },
       {
         "label": "The Korean Society of Ocean Engineers — KSOE",
         "url": "http://ksoe.or.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국해양공학회 — KSOE"
       },
       {
         "label": "The Korea Wind Energy Association — KWEA",
         "url": "https://kwea.or.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국풍력산업협회 — KWEA"
       },
       {
         "label": "The Korean New and Renewable Energy Association — KSNRE",
         "url": "https://www.ksnre.or.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국신재생에너지학회 — KSNRE"
       }
-    ]
+    ],
+    "groupKo": "국내 학회·협회"
   },
   {
     "group": "Professional organisations — abroad",
@@ -65,24 +77,29 @@
       {
         "label": "The Royal Institution of Naval Architects — RINA",
         "url": "https://www.rina.org.uk/",
-        "note": ""
+        "note": "",
+        "labelKo": "영국왕립조선학회 — RINA"
       },
       {
         "label": "The Institute of Marine Engineering, Science and Technology — IMarEST",
         "url": "https://www.imarest.org/",
-        "note": ""
+        "note": "",
+        "labelKo": "영국 IMarEST — Institute of Marine Engineering, Science and Technology"
       },
       {
         "label": "The Society of Naval Architects and Marine Engineers — SNAME",
         "url": "https://sname.org/",
-        "note": ""
+        "note": "",
+        "labelKo": "미국조선해양공학회 — SNAME"
       },
       {
         "label": "The Japan Society of Naval Architects and Ocean Engineers — JASNAOE",
         "url": "https://www.jasnaoe.or.jp/en/",
-        "note": ""
+        "note": "",
+        "labelKo": "일본조선해양공학회 — JASNAOE"
       }
-    ]
+    ],
+    "groupKo": "해외 학회"
   },
   {
     "group": "Classification societies",
@@ -90,39 +107,47 @@
       {
         "label": "Korean Register — KR",
         "url": "https://www.krs.co.kr/kor/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국선급 — KR"
       },
       {
         "label": "Det Norske Veritas — DNV",
         "url": "https://www.dnv.co.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "노르웨이선급 — DNV"
       },
       {
         "label": "American Bureau of Shipping — ABS",
         "url": "https://ww2.eagle.org/en.html",
-        "note": ""
+        "note": "",
+        "labelKo": "미국선급 — ABS"
       },
       {
         "label": "Lloyd's Register — LR",
         "url": "https://www.lr.org/en/",
-        "note": ""
+        "note": "",
+        "labelKo": "로이드선급 — LR"
       },
       {
         "label": "Bureau Veritas — BV",
         "url": "https://group.bureauveritas.com/",
-        "note": ""
+        "note": "",
+        "labelKo": "프랑스선급 — BV"
       },
       {
         "label": "ClassNK",
         "url": "https://www.classnk.com/hp/en/index.html",
-        "note": ""
+        "note": "",
+        "labelKo": "일본선급 — ClassNK"
       },
       {
         "label": "International Association of Classification Societies — IACS",
         "url": "https://iacs.org.uk/",
-        "note": ""
+        "note": "",
+        "labelKo": "국제선급연합회 — IACS"
       }
-    ]
+    ],
+    "groupKo": "선급"
   },
   {
     "group": "Korean shipbuilders",
@@ -130,39 +155,47 @@
       {
         "label": "HD Hyundai Heavy Industries — HHI",
         "url": "https://hd-hhi.com/kr/main",
-        "note": ""
+        "note": "",
+        "labelKo": "HD현대중공업"
       },
       {
         "label": "Samsung Heavy Industries — SHI",
         "url": "https://www.samsungshi.com/En/Default.aspx",
-        "note": ""
+        "note": "",
+        "labelKo": "삼성중공업"
       },
       {
         "label": "Hanwha Ocean",
         "url": "https://www.hanwhaocean.com/",
-        "note": ""
+        "note": "",
+        "labelKo": "한화오션"
       },
       {
         "label": "HD Samho Heavy Industries",
         "url": "https://www.hd-samho.com/",
-        "note": ""
+        "note": "",
+        "labelKo": "HD현대삼호"
       },
       {
         "label": "HD Korea Shipbuilding & Offshore Engineering",
         "url": "https://www.hd-ksoe.com/kr/main",
-        "note": ""
+        "note": "",
+        "labelKo": "HD한국조선해양"
       },
       {
         "label": "HJ Shipbuilding & Construction",
         "url": "https://www.hjsc.co.kr/main/index.asp",
-        "note": ""
+        "note": "",
+        "labelKo": "HJ중공업"
       },
       {
         "label": "Korea Offshore & Shipbuilding Association — KOSHIPA",
         "url": "https://www.koshipa.or.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국조선해양플랜트협회 — KOSHIPA"
       }
-    ]
+    ],
+    "groupKo": "국내 조선사·협회"
   },
   {
     "group": "Korean research institutes",
@@ -170,29 +203,35 @@
       {
         "label": "Korea Research Institute of Ships & Ocean Engineering — KRISO",
         "url": "https://www.kriso.re.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "선박해양플랜트연구소 — KRISO"
       },
       {
         "label": "Research Institute of Medium & Small Shipbuilding — RIMSE",
         "url": "https://www.rims.re.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "중소조선연구원 — RIMSE"
       },
       {
         "label": "Korea Marine Equipment Research Institute — KOMERI",
         "url": "https://www.komeri.re.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국조선해양기자재연구원 — KOMERI"
       },
       {
         "label": "Korea Maritime Institute — KMI",
         "url": "https://www.kmi.re.kr/web/main/main.do?rbsIdx=1",
-        "note": ""
+        "note": "",
+        "labelKo": "한국해양수산개발원 — KMI"
       },
       {
         "label": "Korea Polar Research Institute — KOPRI",
         "url": "https://www.kopri.re.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "극지연구소 — KOPRI"
       }
-    ]
+    ],
+    "groupKo": "국내 연구기관"
   },
   {
     "group": "Materials and components",
@@ -200,29 +239,35 @@
       {
         "label": "POSCO",
         "url": "https://www.posco.co.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "포스코"
       },
       {
         "label": "Hyundai Steel",
         "url": "https://www.hyundai-steel.com/kr",
-        "note": ""
+        "note": "",
+        "labelKo": "현대제철"
       },
       {
         "label": "LS Cable — LS전선",
         "url": "https://www.lscns.co.kr",
-        "note": ""
+        "note": "",
+        "labelKo": "LS전선"
       },
       {
         "label": "Taihan Cable — 대한전선",
         "url": "https://www.taihan.com/",
-        "note": ""
+        "note": "",
+        "labelKo": "대한전선"
       },
       {
         "label": "Daihan Anchor Chain Mfg Co. Ltd.",
         "url": "http://www.dhac.co.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "대한앵카체인"
       }
-    ]
+    ],
+    "groupKo": "소재·부품"
   },
   {
     "group": "Government and funding agencies",
@@ -230,39 +275,47 @@
       {
         "label": "Ministry of Trade, Industry and Resources — MOTIR",
         "url": "https://www.motir.go.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "산업통상부"
       },
       {
         "label": "Ministry of Oceans and Fisheries — MOF",
         "url": "https://www.mof.go.kr/index.do",
-        "note": ""
+        "note": "",
+        "labelKo": "해양수산부"
       },
       {
         "label": "National Research Foundation of Korea — NRF",
         "url": "https://www.nrf.re.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국연구재단 — NRF"
       },
       {
         "label": "Korea Institute of Energy Technology Evaluation and Planning — KETEP",
         "url": "https://ketep.re.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국에너지기술평가원 — KETEP"
       },
       {
         "label": "Korea Institute of Marine Science & Technology Promotion — KIMST",
         "url": "https://www.kimst.re.kr/",
-        "note": ""
+        "note": "",
+        "labelKo": "한국해양과학기술진흥원 — KIMST"
       },
       {
         "label": "Horizon Europe",
         "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/programmes/horizon",
-        "note": ""
+        "note": "",
+        "labelKo": "호라이즌 유럽"
       },
       {
         "label": "Engineering and Physical Sciences Research Council — EPSRC, UK",
         "url": "https://www.ukri.org/councils/epsrc/",
-        "note": ""
+        "note": "",
+        "labelKo": "영국 공학·물리과학연구위원회 — EPSRC"
       }
-    ]
+    ],
+    "groupKo": "정부 부처와 연구관리 전문기관"
   },
   {
     "group": "International research networks",
@@ -270,9 +323,11 @@
       {
         "label": "IEA Wind Energy TCP",
         "url": "https://iea-wind.org/",
-        "note": ""
+        "note": "",
+        "labelKo": "IEA 풍력 기술협력프로그램"
       }
-    ]
+    ],
+    "groupKo": "국제 연구 네트워크"
   },
   {
     "group": "Key journals",
@@ -387,6 +442,7 @@
         "url": "https://eawe.eu/wes-journal/",
         "note": ""
       }
-    ]
+    ],
+    "groupKo": "주요 학술지"
   }
 ]

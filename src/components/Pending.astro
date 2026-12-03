@@ -1,14 +1,17 @@
 ---
+import { langOf } from '../lib/i18n';
+
 interface Props {
   what: string;
 }
 
 const { what } = Astro.props;
+const ko = langOf(Astro.url) === 'ko';
 ---
 
 <div class="pending">
   <p><strong>{what}</strong></p>
-  <p class="muted">This page will be updated when a verified record is available.</p>
+  <p class="muted">{ko ? '확인된 자료가 준비되면 이 페이지를 업데이트하겠습니다.' : 'This page will be updated when a verified record is available.'}</p>
 </div>
 
 <style>

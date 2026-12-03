@@ -1,0 +1,498 @@
+---
+import fs from 'node:fs';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { publications, researchAreas as areas, software, projects } from '../data/content';
+import { acceptanceLabel, funderLabel, publicationAnchor, slugify } from '../lib/content';
+import { href, langOf, periodKo } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+const to = (path: string) => href(path, lang);
+const packageStatus = ko
+  ? { public: '공개', alpha: '비공개 알파 — 개발 중', beta: '비공개 베타 — 개발 중', 'in-development': '개발 중' }
+  : { public: 'Public release', alpha: 'Private alpha — ongoing development', beta: 'Private beta — ongoing development', 'in-development': 'Ongoing development' };
+const statusKo = { current: '수행 중', planned: '예정', completed: '완료' } as const;
+// Each area's own wording in the current edition.
+const text = (area: (typeof areas)[number]) => (ko ? area.ko : area);
+
+// Areas store publication references; each citation is resolved from its
+// record at build time, so the two can never drift apart.
+const byDoi = new Map(publications.map((p) => [p.doi, p]));
+const cite = (doi: string) => byDoi.get(doi);
+
+// Intrinsic size comes from the file rather than the data, so a figure cannot
+// be redrawn at a new aspect ratio and leave a stale number behind. Width and
+// height reserve the space before the SVG loads, which is what stops the text
+// below it jumping on slow connections.
+const figureSize = (src: string) => {
+  const svg = fs.readFileSync(`public${src}`, 'utf8').slice(0, 800);
+  const w = svg.match(/\bwidth="([\d.]+)(?:px)?"/);
+  const h = svg.match(/\bheight="([\d.]+)(?:px)?"/);
+  if (!w || !h) throw new Error(`${src} has no intrinsic width and height`);
+  return { width: Math.round(Number(w[1])), height: Math.round(Number(h[1])) };
+};
+---
+
+<Base
+  title={ko ? '연구 분야: 해양 재생에너지·피로 및 파괴·최종강도' : 'Research areas'}
+  description={ko
+    ? '조선해양 구조역학 여섯 연구 분야: 해양 재생에너지, 피로 및 파괴, 운용 중 구조 건전성 평가, 사고 및 손상 한계상태, 동적 응답, 최종강도.'
+    : 'Six research areas in marine structural mechanics: offshore renewables, fatigue and fracture, operational assessment, accidental damage, dynamics and strength.'}
+>
+  <PageHeader
+    eyebrow={ko ? '연구' : 'Research'}
+    title={ko ? '연구 분야' : 'Research'}
+    lead={ko
+      ? '연구 분야는 국제 선박해양구조 학술회의(ISSC)의 위원회 체계에 따라 여섯 개로 구분합니다.'
+      : 'Six areas, following the committee structure of the International Ship and Offshore Structures Congress (ISSC).'}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="how">
+        {ko ? (
+          <>
+            <h2>연구 방식</h2>
+            <p>
+              모든 연구는 구조역학을 바탕으로 합니다. 하중의 전달, 균열의 발생과 진전, 반복하중과
+              극한하중에 의한 강도 저하를 규명하며, 데이터 기반 기법은 역학 모델의 상태와
+              매개변수를 추정하는 데 활용합니다.
+            </p>
+          </>
+        ) : (
+        <>
+        <h2>How we work</h2>
+        <p>
+          Our methods start from the mechanics of the structure: how load is carried, how
+          cracks start and grow, and how cyclic or extreme loading reduces strength. Where we
+          use data-driven methods, they estimate the states and parameters of mechanical
+          models.
+        </p>
+        </>
+        )}
+        {/* Six areas make a long page. This lets a reader who arrived for
+            one of them get there without scrolling past the other five. */}
+        <nav class="jump" aria-label={ko ? '연구 분야' : 'Research areas'}>
+          <ol>
+            {
+              areas.map((area, i) => (
+                <li>
+                  <a href={`#${area.slug}`}>
+                    <span class="jump-n">{String(i + 1).padStart(2, '0')}</span>
+                    {text(area).title}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </div>
+
+      {
+        areas.map((area, i) => (
+          <article class="area" id={area.slug}>
+            {area.aliases.map((alias) => <span class="legacy-anchor" id={alias} aria-hidden="true" />)}
+            <p class="area-index">{String(i + 1).padStart(2, '0')}</p>
+            <div>
+              <h2>{text(area).title}</h2>
+              <p>{text(area).summary}</p>
+              {area.highlightSoftware.length > 0 && <div class="software-highlight">
+                <h3>{ko ? '소프트웨어' : 'Software'}</h3>
+                {area.highlightSoftware.map((name) => {
+                  const pkg = software.find((item) => item.name === name)!;
+                  return <div>
+                    <h4><a href={to('/research/software#' + slugify(pkg.name))}>{pkg.name}</a></h4>
+                    <p>{ko ? pkg.ko.description : pkg.description}</p>
+                    <p class="muted">{packageStatus[pkg.status]}</p>
+                    {(pkg.repo || pkg.docs) && <p>
+                      {pkg.repo && <a href={pkg.repo}>{ko ? '저장소' : 'Repository'}</a>}
+                      {pkg.repo && pkg.docs && ' · '}
+                      {pkg.docs && <a href={pkg.docs}>{ko ? '문서' : 'Documentation'}</a>}
+                    </p>}
+                  </div>;
+                })}
+              </div>}
+              {text(area).development && <p class="aside"><strong>{ko ? '진행 중인 연구:' : 'Ongoing development.'}</strong> {text(area).development}</p>}
+
+              {area.figure && (
+                <figure class="area-figure">
+                  <img
+                    src={area.figure}
+                    alt={area.figureAlt}
+                    width={figureSize(area.figure).width}
+                    height={figureSize(area.figure).height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>{area.figureCaption}</figcaption>
+                </figure>
+              )}
+
+              <h3>{ko ? '연구 주제' : 'Research topics'}</h3>
+              <ul class="topics">
+                {text(area).topics.map((topic) => (
+                  <li>{topic}</li>
+                ))}
+              </ul>
+
+              {(area.projectTitles.length > 0 || area.funding?.length) && (
+                <div class="funding">
+                  <h3>{ko ? '관련 연구과제' : 'Related funded projects'}</h3>
+                  <ul>
+                    {area.projectTitles.length > 0 ? area.projectTitles.map((title) => {
+                      const project = projects.find((item) => item.title === title)!;
+                      return ko
+                        ? <li><a href={to('/research/projects#' + slugify(project.title))}>{project.titleKo || project.title}</a>
+                          {' — '}{statusKo[project.status]}, {periodKo(project.period)}. {funderLabel(project, 'ko')}.</li>
+                        : <li><a href={'/research/projects#' + slugify(project.title)}>{project.title}</a>
+                        {' — '}{project.status}, {project.period}. {funderLabel(project)}.</li>;
+                    }) : area.funding?.map((f) => <li>{f}</li>)}
+                  </ul>
+                  <p><a href={to('/research/projects')}>{ko ? '연구과제 전체 보기' : 'All projects'}</a></p>
+                </div>
+              )}
+
+              {((area.selected?.length ?? 0) > 0 || area.selectedIds.length > 0) && (
+                <div class="selected">
+                  <h3>{ko ? '대표 논문' : 'Selected papers'}</h3>
+                  <ol class="list-plain">
+                    {[...(area.selected ?? []).map(cite), ...area.selectedIds.map((id) => publications.find((paper) => paper.id === id))].map((p) => {
+                      return p ? (
+                        <li>
+                          <a class="cite-title" href={p.doi ? `https://doi.org/${p.doi}` : to(`/publications/journal-papers#${publicationAnchor(p)}`)}>
+                            {p.title}{p.doi && <span aria-hidden="true"> ↗</span>}
+                          </a>
+                          <span class="cite-authors">{p.authors}</span> ({p.year}).{' '}
+                          <em>{p.venue}</em>
+                          {p.volume && <span> {p.volume}</span>}
+                          {p.pages && <span>: {p.pages}</span>}.
+                          {p.inPress && <p class="acceptance">{acceptanceLabel(p, lang)}</p>}
+                        </li>
+                      ) : null;
+                    })}
+                  </ol>
+                  <p>
+                    <a href={to('/publications/journal-papers')}>{ko ? '논문 전체 보기' : 'The full list'}</a>
+                  </p>
+                </div>
+              )}
+
+              {text(area).lineage && (
+                <p class="lineage">
+                  <strong>{ko ? '배경:' : 'Background.'}</strong> {text(area).lineage}
+                </p>
+              )}
+
+              {'emerging' in area && area.emerging && (
+                <p class="aside">
+                  <strong>Emerging direction.</strong> {area.emerging}
+                </p>
+              )}
+
+              {area.software.filter((name) => !area.highlightSoftware.includes(name)).length > 0 && <p class="methods">
+                <strong>{ko ? '관련 소프트웨어:' : 'Related software.'}</strong>{' '}
+                {area.software.filter((name) => !area.highlightSoftware.includes(name)).map((name, index) => <>
+                  {index > 0 && ' · '}<a href={to('/research/software#' + slugify(name))}>{name}</a>
+                </>)}
+              </p>}
+              {text(area).methods && (
+                <p class="methods">
+                  <strong>{ko ? '연구 방법 및 도구:' : 'Methods and tools.'}</strong> {text(area).methods}{' '}
+                  <a href={to('/research/software')}>{ko ? '소프트웨어 보기' : 'See the software portfolio'}</a>.
+                </p>
+              )}
+            </div>
+          </article>
+        ))
+      }
+
+      <article class="area cross">
+        <p class="area-index">+</p>
+        {ko ? (
+        <div>
+          <h2>공통 기반: 연구 소프트웨어 개발</h2>
+          <p>
+            연구 분야마다 필요한 소프트웨어를 직접 개발합니다. 개발한 소프트웨어는 버전 관리, 자동
+            테스트, 문서화를 갖추어 관리하고, 해당 논문을 투고할 때 공개합니다. 학생들은 첫
+            학기부터 이러한 개발 방식을 익힙니다.
+          </p>
+          <p>
+            <a class="btn btn--ghost" href={to('/research/software')}>소프트웨어와 전산 장비</a>
+          </p>
+        </div>
+        ) : (
+        <div>
+          <h2>Cross-cutting capability: research software engineering</h2>
+          <p>
+            Each area produces software. Packages are kept under version control with automated
+            tests and documentation, and are made public when the paper describing them is
+            submitted. Students learn this way of working from their first semester.
+          </p>
+          <p>
+            <a class="btn btn--ghost" href="/research/software">Software &amp; facilities</a>
+          </p>
+        </div>
+        )}
+      </article>
+
+      {ko ? (
+      <div class="partners">
+        <h2>공동연구와 산학협력</h2>
+        <ul>
+          <li>
+            해양수산부 BEACON 해양 인재 양성 사업(2025–2029)과 산업통상부 디지털조선소 전문인력양성
+            사업(2026–2031)에 참여하고 있습니다.
+          </li>
+          <li>
+            선급, 조선소, 해양에너지 기업, 연구 그룹과 파괴·피로 평가, 전산 역학, 상태 모니터링 분야의
+            협력을 환영합니다. <a href="mailto:jaehoon.seo@inha.ac.kr">jaehoon.seo@inha.ac.kr</a>로
+            연락해 주세요.
+          </li>
+        </ul>
+      </div>
+      ) : (
+      <div class="partners">
+        <h2>Partnerships and roles</h2>
+        <ul>
+          <li>
+            The lab is a co-investigator in the BEACON marine workforce project
+            (Ministry of Oceans and Fisheries, 2025–2029) and the Digital Shipyard professional
+            training programme (Ministry of Trade, Industry and Resources, 2026–2031).
+          </li>
+          <li>
+            We would welcome collaboration with classification societies, shipyards, offshore
+            energy companies and research groups on fracture and fatigue assessment,
+            computational mechanics and condition monitoring. Please write to{' '}
+            <a href="mailto:jaehoon.seo@inha.ac.kr">jaehoon.seo@inha.ac.kr</a>.
+          </li>
+        </ul>
+      </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legacy-anchor { position: absolute; top: 0; left: 0; scroll-margin-top: 2rem; }
+  .area > div { min-width: 0; }
+  .area h2, .jump a { overflow-wrap: anywhere; }
+  .software-highlight { border-left: 3px solid var(--c-sky); padding-left: 1.2rem; margin-block: 1.5rem; }
+  .software-highlight h4 { text-transform: none; font-size: 1rem; letter-spacing: normal; }
+  .software-highlight p { margin-bottom: 0.6rem; }
+  .acceptance { color: var(--c-text-muted); margin: 0.2rem 0 0; }
+
+  .how {
+    padding-bottom: 2.2rem;
+  }
+
+  .jump ol {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0.3rem 1.4rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: jump;
+  }
+
+  .jump a {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.35rem 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .jump a:hover {
+    text-decoration: none;
+  }
+
+  .jump-n {
+    flex: none;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--c-accent);
+    padding-top: 0.15em;
+  }
+
+  .how h2 {
+    margin-top: 0;
+  }
+
+  .area {
+    position: relative;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.5rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--c-border);
+    scroll-margin-top: 2rem;
+  }
+
+  .area h2 {
+    margin-top: 0;
+  }
+
+  /* Figures are drawn for paper white, so they keep a light panel in dark mode
+     rather than being inverted or left to float on a dark background. */
+  .area-figure {
+    margin: 1.6rem 0 0;
+    padding: 0.9rem 0.9rem 0.6rem;
+    background: #ffffff;
+    border: 1px solid var(--c-border);
+    border-radius: 3px;
+  }
+
+  .area-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .area-figure figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #46484d;
+  }
+
+  .area h3 {
+    font-size: 0.82rem;
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--c-text-muted);
+    margin-top: 1.6em;
+  }
+
+  .area-index {
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    color: var(--c-accent);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .topics {
+    padding-left: 1.1rem;
+  }
+
+  .topics li {
+    margin-bottom: 0.5rem;
+  }
+
+  .funding ul {
+    padding-left: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .funding li {
+    font-size: 0.92rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .funding p,
+  .selected p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .selected ol {
+    counter-reset: cite;
+    margin-bottom: 0.7rem;
+  }
+
+  .selected li {
+    counter-increment: cite;
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    max-width: 76ch;
+  }
+
+  .selected li::before {
+    content: counter(cite) '.';
+    position: absolute;
+    left: 0;
+    color: var(--c-text-faint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cite-authors {
+    color: var(--c-text-muted);
+  }
+
+  .selected a {
+    text-decoration: none;
+  }
+
+  .selected a:hover {
+    text-decoration: none;
+  }
+
+  .selected .cite-title {
+    display: block;
+    width: fit-content;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+  }
+
+  .selected .cite-title:hover,
+  .selected .cite-title:focus-visible {
+    text-decoration: none;
+    background: var(--c-accent-soft);
+  }
+
+  .lineage {
+    font-size: 0.94rem;
+    border-left: 3px solid var(--c-sky);
+    padding: 0.8rem 1.1rem;
+    background: var(--c-accent-soft);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    max-width: 72ch;
+  }
+
+  .aside,
+  .methods {
+    font-size: 0.94rem;
+    color: var(--c-text-muted);
+    border-left: 3px solid var(--c-border-strong);
+    padding: 0.7rem 1rem;
+    background: var(--c-bg-subtle);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    max-width: 72ch;
+  }
+
+
+  .cross .area-index {
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
+  .partners {
+    border-top: 1px solid var(--c-border);
+    padding-top: 2.5rem;
+  }
+
+  .partners h2 {
+    margin-top: 0;
+  }
+
+  .partners li {
+    margin-bottom: 0.6rem;
+  }
+
+  @media (max-width: 640px) {
+    .area {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+</style>

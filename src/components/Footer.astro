@@ -1,6 +1,11 @@
 ---
 import site from '../data/site.json';
 import d from '../data/director.json';
+import { href, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+const s = ko ? site.ko : site;
 
 const year = new Date().getFullYear();
 const profiles = d.profiles.filter((p) => p.url);
@@ -16,17 +21,16 @@ const footerLinks = [...(home ? [home] : []), ...site.nav, ...secondary];
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <p class="footer-name">{site.fullName}</p>
+      <p class="footer-name">{s.fullName}</p>
       <p class="footer-meta">
-        {site.department}<br />
-        {site.university}<br />
-        {site.address}
+        {ko ? <>{s.university} {s.department}<br /></> : <>{s.department}<br />{s.university}<br /></>}
+        {s.address}
       </p>
       <p class="footer-meta">
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
       <p class="footer-meta">
-        Director: Professor {d.name}
+        {ko ? `지도교수: ${d.nameKo} 교수` : `Director: Professor ${d.name}`}
       </p>
       <ul class="footer-profiles list-plain">
         {
@@ -39,12 +43,12 @@ const footerLinks = [...(home ? [home] : []), ...site.nav, ...secondary];
       </ul>
     </div>
 
-    <nav class="footer-nav" aria-label="Footer">
+    <nav class="footer-nav" aria-label={ko ? '바닥글 메뉴' : 'Footer'}>
       <ul class="list-plain">
         {
           footerLinks.map((item: any) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a href={href(item.href, lang)}>{ko ? item.labelKo : item.label}</a>
             </li>
           ))
         }
@@ -53,7 +57,7 @@ const footerLinks = [...(home ? [home] : []), ...site.nav, ...secondary];
   </div>
 
   <div class="wrap footer-base">
-    <p>© {year} {site.fullName}, {site.university}</p>
+    <p>{ko ? `© ${year} ${s.university} ${s.fullName}` : `© ${year} ${site.fullName}, ${site.university}`}</p>
   </div>
 </footer>
 

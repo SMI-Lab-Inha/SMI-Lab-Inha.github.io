@@ -155,6 +155,15 @@ body {
   min-height: 100vh;
 }
 
+/* Korean breaks between words (eojeol), never inside one: by default a browser
+   may split Hangul between any two syllables, which put "인 / 하대학교" on two
+   lines in the footer address. overflow-wrap still rescues a word too long
+   for its box. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 main {
   flex: 1 0 auto;
 }

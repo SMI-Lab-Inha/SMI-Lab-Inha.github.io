@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { publications } from '../data/content';
+import { publicationSchema } from '../lib/content';
+import { href, langOf } from '../lib/i18n';
+
+const lang = langOf(Astro.url);
+const ko = lang === 'ko';
+
+const items = publications.filter((p) => p.type === 'journal');
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const articleSchema = publicationSchema(items, origin);
+---
+
+<Base
+  title={ko ? '학술지 논문: 피로·파괴·최종강도·부유식 해상풍력' : 'Journal papers'}
+  description={ko
+    ? '선박과 해양구조물의 파괴, 피로, 충돌, 충격, 최종강도, 구조건전성 평가에 관한 학술지 논문.'
+    : 'Peer-reviewed work in fracture, fatigue, collision, impact, ultimate strength, and integrity assessment of ships and offshore structures.'}
+  structuredData={articleSchema}
+>
+  <PageHeader
+    eyebrow={ko ? '논문' : 'Publications'}
+    title={ko ? '학술지 논문' : 'Journal papers'}
+    lead={ko
+      ? '심사를 거쳐 게재된 학술지 논문입니다. 2025년까지의 국제 논문은 Burak Can Cerik, 국내 학술지 논문과 2026년 이후 논문은 서재훈(Jae Hoon Seo)이라는 이름으로 발표되었습니다. Burak Can Cerik과 서재훈은 동일 인물입니다.'
+      : 'Peer-reviewed journal articles. International papers up to 2025 appear under the name Burak Can Cerik; Korean-language journals and papers from 2026 use Jae Hoon Seo. Both names refer to the same author.'}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <PublicationList
+        items={items}
+        emptyWhat={ko ? '아직 등록된 학술지 논문이 없습니다.' : 'No journal papers are listed yet.'}
+      />
+    </div>
+  </section>
+</Base>
