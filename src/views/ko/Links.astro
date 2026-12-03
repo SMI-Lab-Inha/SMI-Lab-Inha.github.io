@@ -29,7 +29,7 @@ const parts = (item: (typeof links)[number]['items'][number]) => splitScript(ite
                 {item.url ? (
                   <a href={item.url} rel="external noopener">{parts(item).map((p) => (p.korean ? p.text : <span lang="en">{p.text}</span>))}</a>
                 ) : (
-                  <span>{parts(item).map((p) => (p.korean ? p.text : <span lang="en">{p.text}</span>))}</span>
+                  <span class="kl-plain">{parts(item).map((p) => (p.korean ? p.text : <span lang="en">{p.text}</span>))}</span>
                 )}
               </li>
             ))}
@@ -52,8 +52,10 @@ const parts = (item: (typeof links)[number]['items'][number]) => splitScript(ite
   .kl-grid li {
     border-bottom: 1px solid var(--c-border);
   }
+  /* A class, not span:only-child: that also matched the English span inside
+     each link and broke "영국왕립조선학회 — RINA" onto two indented lines. */
   .kl-grid a,
-  .kl-grid span:only-child {
+  .kl-grid .kl-plain {
     display: block;
     height: 100%;
     padding: 0.75rem 0.9rem;

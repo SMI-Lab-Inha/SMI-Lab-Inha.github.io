@@ -531,7 +531,9 @@ function paperId(publication: Publication) {
       grid-template-columns: 1fr;
     }
 
-    .pubs li {
+    /* Must match the specificity of the row rule above, or the two-column
+       grid survives on phones and the entry falls into the number column. */
+    .pubs li:not([hidden]) {
       grid-template-columns: 1fr;
       gap: 0.1rem;
     }

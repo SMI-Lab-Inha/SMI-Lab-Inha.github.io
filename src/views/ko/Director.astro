@@ -71,14 +71,14 @@ const personSchema = {
 
     <h2 class="k-h2">학력</h2>
     <div class="k-table-wrap">
-      <table class="k-table">
+      <table class="k-table k-table--stack">
         <thead><tr><th scope="col">졸업 연도</th><th scope="col">학위</th><th scope="col">학교</th></tr></thead>
         <tbody>
           {t.education.map((e) => (
             <tr>
               <td class="k-c">{e.year}</td>
-              <td>{e.degree}{e.note && <span class="k-pill kd-pill">{e.note}</span>}</td>
-              <td>{e.institution}</td>
+              <td data-label="학위">{e.degree}{e.note && <span class="k-pill kd-pill">{e.note}</span>}</td>
+              <td data-label="학교">{e.institution}</td>
             </tr>
           ))}
         </tbody>
@@ -87,14 +87,14 @@ const personSchema = {
 
     <h2 class="k-h2">경력</h2>
     <div class="k-table-wrap">
-      <table class="k-table">
+      <table class="k-table k-table--stack">
         <thead><tr><th scope="col">기간</th><th scope="col">직위</th><th scope="col">기관</th></tr></thead>
         <tbody>
           {t.appointments.map((a) => (
             <tr>
               <td class="k-c">{a.period}</td>
-              <td>{a.role}</td>
-              <td>{a.institution}{a.note && <span class="kd-note"> · {a.note}</span>}</td>
+              <td data-label="직위">{a.role}</td>
+              <td data-label="기관">{a.institution}{a.note && <span class="kd-note"> · {a.note}</span>}</td>
             </tr>
           ))}
         </tbody>

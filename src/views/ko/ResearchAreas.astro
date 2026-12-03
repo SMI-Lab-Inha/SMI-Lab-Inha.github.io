@@ -86,14 +86,14 @@ const papersOf = (area: (typeof areas)[number]) =>
             <>
               <h3>관련 연구과제</h3>
               <div class="k-table-wrap">
-                <table class="k-table">
+                <table class="k-table k-table--stack">
                   <thead><tr><th scope="col">과제명</th><th scope="col">연구기간</th><th scope="col">상태</th></tr></thead>
                   <tbody>
                     {related.map((p) => (
                       <tr>
                         <td><a href={`/ko/research/projects/#${slugify(p.title)}`}>{p.titleKo || p.title}</a></td>
-                        <td class="k-c">{periodKo(p.period)}</td>
-                        <td class="k-c"><span class:list={['k-pill', p.status === 'completed' && 'k-pill--done']}>{statusKo[p.status]}</span></td>
+                        <td class="k-c" data-label="연구기간">{periodKo(p.period)}</td>
+                        <td class="k-c" data-label="상태"><span class:list={['k-pill', p.status === 'completed' && 'k-pill--done']}>{statusKo[p.status]}</span></td>
                       </tr>
                     ))}
                   </tbody>

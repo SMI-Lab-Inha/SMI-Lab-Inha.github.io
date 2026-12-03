@@ -192,6 +192,69 @@ const { section, page } = koLocate(Astro.url.pathname);
     background: var(--ko-teal);
   }
 
+  /* Tables opt in with .k-table--stack. On phones each row becomes a block:
+     the row's first cell reads as its title and every other cell carries its
+     column name from data-label, so nothing scrolls sideways or squeezes into
+     a 90px column. */
+  @media (max-width: 640px) {
+    .ko-content :global(.k-table--stack) {
+      min-width: 0;
+    }
+    .ko-content :global(.k-table--stack thead) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .ko-content :global(.k-table--stack),
+    .ko-content :global(.k-table--stack tbody),
+    .ko-content :global(.k-table--stack tr),
+    .ko-content :global(.k-table--stack th),
+    .ko-content :global(.k-table--stack td) {
+      display: block;
+    }
+    .ko-content :global(.k-table--stack tr) {
+      padding: 0.85rem 0.2rem;
+      border-bottom: 1px solid var(--c-border);
+    }
+    .ko-content :global(.k-table--stack tbody th),
+    .ko-content :global(.k-table--stack td) {
+      width: auto;
+      padding: 0.15rem 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      white-space: normal;
+    }
+    /* .k-table .k-c centres desktop columns at the same specificity; this
+       comes later, so it wins. */
+    .ko-content :global(.k-table--stack .k-c) {
+      text-align: left;
+      white-space: normal;
+    }
+    .ko-content :global(.k-table--stack tbody > tr > :first-child) {
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    .ko-content :global(.k-table--stack td[data-label]) {
+      position: relative;
+      padding-left: 5.5rem;
+      font-weight: 400;
+    }
+    .ko-content :global(.k-table--stack td[data-label]::before) {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      width: 5rem;
+      text-align: left;
+      color: var(--c-text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+  }
+
   @media (max-width: 860px) {
     .ko-sub {
       grid-template-columns: 1fr;

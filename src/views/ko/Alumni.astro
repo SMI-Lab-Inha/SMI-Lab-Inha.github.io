@@ -19,11 +19,11 @@ import { alumni } from '../../data/content';
       </p>
     ) : (
       <div class="k-table-wrap">
-        <table class="k-table">
+        <table class="k-table k-table--stack">
           <thead><tr><th scope="col">졸업 연도</th><th scope="col">성명</th><th scope="col">학위</th><th scope="col">학위논문</th><th scope="col">현재</th></tr></thead>
           <tbody>
             {alumni.map((a) => (
-              <tr><td class="k-c">{a.year}</td><td class="k-c">{a.name}</td><td class="k-c">{a.degree}</td><td>{a.thesis}</td><td>{a.now}</td></tr>
+              <tr><td class="k-c">{a.year}</td><td class="k-c" data-label="성명">{a.name}</td><td class="k-c" data-label="학위">{a.degree}</td><td data-label="학위논문">{a.thesis}</td><td data-label="현재">{a.now}</td></tr>
             ))}
           </tbody>
         </table>
