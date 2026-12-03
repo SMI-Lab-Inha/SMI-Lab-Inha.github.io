@@ -265,10 +265,10 @@
   {
     "slug": "dynamic-response",
     "title": "Dynamic Response",
-    "summary": "Following the mandate of ISSC Committee II.2, this area concerns vibration: the dynamic response of marine structures as it bears on safety, serviceability and habitability, and its uncertainty. We work on transient hull girder vibration and whipping under underwater explosion, the shock acceleration transmitted to equipment, and the modal behaviour of floating offshore wind turbines, including their natural frequencies and damping ratios and the effect of azimuth sampling on both.",
-    "short": "Vibration of ships and offshore structures: whipping, shock and modal behaviour.",
+    "summary": "Following the mandate of ISSC Committee II.2, this area concerns the dynamic response of marine structures as it bears on safety, serviceability and habitability, and its uncertainty. We work on the transient response and whipping of the hull girder under underwater explosion, the shock acceleration transmitted to equipment, and the modal behaviour of floating offshore wind turbines, including their natural frequencies and damping ratios and the effect of azimuth sampling on both.",
+    "short": "Dynamic response of ships and offshore structures: whipping, shock and modal behaviour.",
     "keywords": [
-      "vibration",
+      "dynamic response",
       "hull whipping",
       "modal analysis",
       "shock response"
@@ -290,7 +290,7 @@
       "pyBModes"
     ],
     "methods": "Explicit nonlinear finite element analysis in Abaqus; OpenFAST linearisation with multiblade coordinate transformation and Floquet analysis; our in-house packages VANE and pyBModes.",
-    "development": "Propeller–ice interaction and ice milling is a current student topic, within the mandate’s propeller-induced and ice-induced vibration. The lab has no publications on it yet.",
+    "development": "Propeller–ice interaction and ice milling is a current student topic, within the mandate’s dynamic response to propeller and ice loads. The lab has no publications on it yet.",
     "ko": {
       "title": "동적 응답",
       "short": "충격·폭발 하중에 대한 선박 구조와 부유식 해상풍력발전기의 동적 응답",
