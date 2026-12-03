@@ -336,8 +336,8 @@ const isCurrent = (href: string) => (path.endsWith('/') ? path : `${path}/`) ===
     list-style: none;
     background: var(--c-bg);
     border: 1px solid var(--c-border);
-    border-top: 3px solid var(--c-accent);
-    box-shadow: 0 10px 24px rgba(5, 23, 102, 0.12);
+    border-radius: var(--ko-radius);
+    box-shadow: 0 12px 28px rgba(0, 27, 55, 0.12);
   }
   .ko-gnb-item.is-open .ko-gnb-sub,
   .ko-header:not(.is-enhanced) .ko-gnb-item:hover .ko-gnb-sub {
@@ -411,7 +411,7 @@ const isCurrent = (href: string) => (path.endsWith('/') ? path : `${path}/`) ===
       right: 0;
       background: var(--c-bg);
       border-bottom: 1px solid var(--c-border);
-      box-shadow: 0 12px 24px rgba(5, 23, 102, 0.12);
+      box-shadow: 0 12px 28px rgba(0, 27, 55, 0.1);
     }
     .ko-gnb.is-open {
       display: block;

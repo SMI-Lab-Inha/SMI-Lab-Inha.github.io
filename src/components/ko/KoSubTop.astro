@@ -67,9 +67,8 @@ const here = page?.label ?? current;
   .ko-visual {
     color: #fff;
     background:
-      radial-gradient(ellipse 60% 120% at 88% 110%, rgba(83, 170, 226, 0.45), transparent 60%),
-      radial-gradient(ellipse 40% 90% at 70% -20%, rgba(83, 170, 226, 0.25), transparent 60%),
-      linear-gradient(115deg, #030d3d 0%, #051766 50%, #0a3a9a 100%);
+      radial-gradient(ellipse 60% 120% at 88% 110%, rgba(83, 170, 226, 0.4), transparent 60%),
+      linear-gradient(120deg, var(--ko-blue-deep) 0%, #1442b0 55%, var(--ko-blue) 100%);
     padding-block: 2.1rem 2.3rem;
   }
   .ko-visual-kicker {
@@ -153,7 +152,8 @@ const here = page?.label ?? current;
     list-style: none;
     background: var(--c-bg);
     border: 1px solid var(--c-border);
-    box-shadow: 0 10px 20px rgba(5, 23, 102, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(0, 27, 55, 0.1);
     z-index: 10;
   }
   .ko-crumb-menu.is-open ul {

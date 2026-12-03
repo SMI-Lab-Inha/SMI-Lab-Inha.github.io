@@ -49,30 +49,31 @@ const { section, page } = koLocate(Astro.url.pathname);
     font-size: 1.2rem;
     font-weight: 700;
     color: #fff;
-    background: #051766;
+    background: linear-gradient(120deg, var(--ko-blue-deep) 0%, #1442b0 55%, var(--ko-blue) 100%);
+    border-radius: var(--ko-radius) var(--ko-radius) 0 0;
   }
   .ko-lnb ul {
     margin: 0;
-    padding: 0;
+    padding: 0.5rem;
     list-style: none;
     border: 1px solid var(--c-border);
     border-top: 0;
-  }
-  .ko-lnb li + li {
-    border-top: 1px solid var(--c-border);
+    border-radius: 0 0 var(--ko-radius) var(--ko-radius);
   }
   .ko-lnb a {
     display: block;
-    padding: 0.8rem 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
     color: var(--c-text);
     text-decoration: none;
   }
   .ko-lnb a:hover {
-    color: var(--c-accent);
+    color: var(--ko-blue-ink);
+    background: var(--c-bg-subtle);
   }
   .ko-lnb a.is-current {
-    color: #fff;
-    background: var(--ko-blue);
+    color: var(--ko-blue-ink);
+    background: var(--ko-blue-soft);
     font-weight: 700;
   }
   .ko-content {
@@ -90,17 +91,27 @@ const { section, page } = koLocate(Astro.url.pathname);
      university sites: barred section headings, ruled tables with a heavy top
      rule, label/value rows, and a board list. Pages opt in by class. */
   .ko-content :global(.k-h2) {
+    position: relative;
     margin: 2.5rem 0 1rem;
-    padding-left: 0.7rem;
-    border-left: 4px solid var(--ko-blue);
+    padding-left: 0.85rem;
     font-size: 1.25rem;
     line-height: 1.3;
   }
+  .ko-content :global(.k-h2::before) {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--ko-blue);
+  }
   .ko-content :global(.k-intro) {
     margin: 0 0 2rem;
-    padding: 1.2rem 1.4rem;
-    background: var(--c-accent-soft);
-    border-left: 4px solid var(--ko-blue);
+    padding: 1.25rem 1.5rem;
+    background: var(--ko-blue-soft);
+    border-radius: var(--ko-radius);
     line-height: 1.75;
   }
   .ko-content :global(.k-table-wrap) {
@@ -174,22 +185,25 @@ const { section, page } = koLocate(Astro.url.pathname);
     color: var(--c-text-muted);
     font-size: 0.9rem;
   }
+  /* Badges are soft tints with coloured lettering, as Korean sites now
+     set them, rather than solid blocks. */
   .ko-content :global(.k-pill) {
     display: inline-block;
-    padding: 0.1rem 0.55rem;
-    border-radius: 3px;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 700;
     white-space: nowrap;
-    color: #fff;
-    background: var(--ko-blue);
+    color: var(--ko-blue-ink);
+    background: var(--ko-blue-soft);
   }
   .ko-content :global(.k-pill--done) {
     color: var(--c-text-muted);
     background: var(--c-bg-inset);
   }
   .ko-content :global(.k-pill--teal) {
-    background: var(--ko-teal);
+    color: var(--ko-teal-ink);
+    background: var(--ko-teal-soft);
   }
 
   /* Tables opt in with .k-table--stack. On phones each row becomes a block:

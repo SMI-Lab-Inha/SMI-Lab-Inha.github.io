@@ -36,9 +36,16 @@
      pair the navy and sky with a bright university blue and a teal. These sit
      under white lettering (blue 6.3:1, teal 5.4:1) and are the same in both
      themes; the director judged two colours too few (2026-12-03). */
-  --ko-blue: #0d5bc6;
-  --ko-teal: #13787e;
+  --ko-blue: #1b64da;
+  --ko-blue-deep: #0b2a8a;
+  --ko-teal: #0b7a70;
   --ko-sky-tint: #e3f1fb;
+  /* Soft tints carry their own colour as text: blue 5.9:1, teal 4.7:1. */
+  --ko-blue-soft: #e8f3ff;
+  --ko-blue-ink: #1957c2;
+  --ko-teal-soft: #e5f6f3;
+  --ko-teal-ink: #0b7a70;
+  --ko-radius: 12px;
 
   /* Type — Helvetica throughout. macOS resolves the first two names to the real
      thing; elsewhere the self-hosted Arimo takes over, which is metrically
@@ -67,6 +74,52 @@
   /* Korean pages run text to the width of their box, as Korean sites do; the
      English reading measure left intro boxes and tables misaligned. */
   --measure: none;
+}
+
+/* The Korean edition's light theme takes the palette of current Korean web
+   design (director, 2026-12-03: "more modern Korean looking"): cool greys,
+   near-black ink, and a vivid blue in place of navy for links and accents.
+   Navy stays as the deep end of the hero gradients. The dark theme keeps the
+   shared tokens. White on #1b64da is 5.4:1; #646e7b on #f9fafb is 4.8:1. */
+@media (prefers-color-scheme: light) {
+  :root:lang(ko):not([data-theme='dark']) {
+    --c-bg-subtle: #f9fafb;
+    --c-bg-inset: #f2f4f6;
+    --c-border: #e5e8eb;
+    --c-border-strong: #d1d6db;
+    --c-text: #191f28;
+    --c-text-muted: #4e5968;
+    --c-text-faint: #646e7b;
+    --c-accent: #1b64da;
+    --c-accent-hover: #1957c2;
+    --c-accent-soft: #e8f3ff;
+  }
+}
+:root:lang(ko)[data-theme='light'] {
+  --c-bg-subtle: #f9fafb;
+  --c-bg-inset: #f2f4f6;
+  --c-border: #e5e8eb;
+  --c-border-strong: #d1d6db;
+  --c-text: #191f28;
+  --c-text-muted: #4e5968;
+  --c-text-faint: #646e7b;
+  --c-accent: #1b64da;
+  --c-accent-hover: #1957c2;
+  --c-accent-soft: #e8f3ff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:lang(ko):not([data-theme='light']) {
+    --ko-blue-soft: #13284d;
+    --ko-blue-ink: #a9c8ff;
+    --ko-teal-soft: #0f2f2d;
+    --ko-teal-ink: #7fd8cc;
+  }
+}
+:root:lang(ko)[data-theme='dark'] {
+  --ko-blue-soft: #13284d;
+  --ko-blue-ink: #a9c8ff;
+  --ko-teal-soft: #0f2f2d;
+  --ko-teal-ink: #7fd8cc;
 }
 
 @media (prefers-color-scheme: dark) {

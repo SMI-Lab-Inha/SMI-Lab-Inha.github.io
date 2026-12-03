@@ -89,10 +89,12 @@ const peopleSchema = members.map((member) => ({
     gap: 1.1rem;
     padding: 1.1rem;
     border: 1px solid var(--c-border);
-    border-top: 3px solid var(--ko-blue);
+    border-radius: var(--ko-radius);
   }
   .km-photo {
     aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 8px;
     background: var(--c-bg-inset);
   }
   .km-photo :global(img) {

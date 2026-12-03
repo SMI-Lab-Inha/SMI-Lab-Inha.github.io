@@ -53,15 +53,12 @@ import { researchAreas as areas } from '../../data/content';
     height: 100%;
     padding: 1.2rem 1.3rem;
     border: 1px solid var(--c-border);
-    border-top: 3px solid var(--ko-blue);
+    border-radius: var(--ko-radius);
     color: var(--c-text);
     text-decoration: none;
   }
-  .kr-fields > li:nth-child(3n + 2) > a {
-    border-top-color: var(--c-sky);
-  }
-  .kr-fields > li:nth-child(3n) > a {
-    border-top-color: var(--ko-teal);
+  .kr-fields > li > a:hover {
+    border-color: var(--ko-blue);
   }
   .kr-fields > li > a:hover h3 {
     color: var(--ko-blue);
@@ -98,6 +95,7 @@ import { researchAreas as areas } from '../../data/content';
     padding: 1.1rem 1.2rem;
     background: var(--c-bg-subtle);
     border: 1px solid var(--c-border);
+    border-radius: var(--ko-radius);
     color: var(--c-text);
     text-decoration: none;
   }
