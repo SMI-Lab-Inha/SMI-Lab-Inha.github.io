@@ -1,0 +1,117 @@
+---
+// 연구 개요: the research section landing — the six fields in the Korean
+// site's own names, each with its lines of work, then the section's pages.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import { researchAreas as areas } from '../../data/content';
+---
+
+<Base
+  title="연구: 선박·해양구조물의 피로·파괴·구조건전성"
+  description="구조역학, 가상 센싱, 자체 개발 소프트웨어를 바탕으로 선박과 해양구조물의 파괴와 피로를 연구합니다."
+>
+  <KoSub title="연구 개요">
+    <p class="k-intro">
+      모든 연구는 구조역학을 바탕으로 합니다. 하중의 전달, 균열의 발생과 진전, 반복하중과 극한하중에
+      의한 강도 저하를 규명하며, 데이터 기반 기법은 역학 모델의 상태와 매개변수를 추정하는 데
+      활용합니다.
+    </p>
+
+    <h2 class="k-h2">주요 연구분야</h2>
+    <ol class="kr-fields">
+      {areas.map((a, i) => (
+        <li>
+          <a href={`/ko/research/research-areas/#${a.slug}`}>
+            <span class="kr-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{a.ko.field}</h3>
+            <ul>{a.ko.work.map((w) => <li>{w}</li>)}</ul>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <h2 class="k-h2">바로가기</h2>
+    <ul class="kr-links">
+      <li><a href="/ko/research/research-areas/"><strong>연구분야</strong><span>분야별 연구 내용과 대표 논문</span></a></li>
+      <li><a href="/ko/research/projects/"><strong>연구과제</strong><span>수행 중인 과제와 지원기관</span></a></li>
+      <li><a href="/ko/research/software/"><strong>소프트웨어·장비</strong><span>자체 소프트웨어와 전산 장비</span></a></li>
+    </ul>
+  </KoSub>
+</Base>
+
+<style>
+  .kr-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kr-fields > li > a {
+    display: block;
+    height: 100%;
+    padding: 1.2rem 1.3rem;
+    border: 1px solid var(--c-border);
+    border-top: 3px solid var(--ko-blue);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .kr-fields > li:nth-child(3n + 2) > a {
+    border-top-color: var(--c-sky);
+  }
+  .kr-fields > li:nth-child(3n) > a {
+    border-top-color: var(--ko-teal);
+  }
+  .kr-fields > li > a:hover h3 {
+    color: var(--ko-blue);
+  }
+  .kr-n {
+    color: var(--ko-blue);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .kr-fields h3 {
+    margin: 0.2rem 0 0.6rem;
+    font-size: 1.08rem;
+    line-height: 1.45;
+  }
+  .kr-fields ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    color: var(--c-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  .kr-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kr-links a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--c-bg-subtle);
+    border: 1px solid var(--c-border);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .kr-links span {
+    color: var(--c-text-muted);
+    font-size: 0.9rem;
+  }
+  .kr-links a:hover strong {
+    color: var(--ko-blue);
+  }
+  @media (max-width: 760px) {
+    .kr-fields,
+    .kr-links {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

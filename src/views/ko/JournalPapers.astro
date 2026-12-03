@@ -1,0 +1,26 @@
+---
+// 학술지 논문: the filterable publication list inside the Korean subpage frame.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import PublicationList from '../../components/PublicationList.astro';
+import { publications } from '../../data/content';
+import { publicationSchema } from '../../lib/content';
+
+const items = publications.filter((p) => p.type === 'journal');
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+---
+
+<Base
+  title="학술지 논문: 피로·파괴·최종강도·부유식 해상풍력"
+  description="선박과 해양구조물의 파괴, 피로, 충돌, 충격, 최종강도, 구조건전성 평가에 관한 학술지 논문."
+  structuredData={publicationSchema(items, origin)}
+>
+  <KoSub title="학술지 논문">
+    <p class="k-intro">
+      심사를 거쳐 게재된 국제학술지 논문 {items.length}편입니다. 2025년까지의 국제 논문은 Burak Can
+      Cerik, 국내 학술지 논문과 2026년 이후 논문은 서재훈(Jae Hoon Seo)이라는 이름으로
+      발표되었습니다. Burak Can Cerik과 서재훈은 동일 인물입니다.
+    </p>
+    <PublicationList items={items} emptyWhat="아직 등록된 학술지 논문이 없습니다." />
+  </KoSub>
+</Base>

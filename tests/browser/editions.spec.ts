@@ -50,14 +50,43 @@ test('Korean pages link within the Korean edition and name both editions', async
 
 test('Korean member cards carry Korean names only', async ({ page }) => {
   await page.goto('/ko/team/current-members/');
-  const names = await page.locator('.person h2').allTextContents();
+  const names = await page.locator('.person h3').allTextContents();
   expect(names.length).toBeGreaterThan(0);
   for (const name of names) expect(name).toMatch(/^[가-힣]+$/);
   await expect(page.locator('main')).not.toContainText(/Class of|joined/);
 });
 
-test('research areas keep one order in both editions', async ({ page }) => {
+test('the Korean home lists research fields in research-area order', async ({ page }) => {
   const areas = JSON.parse(fs.readFileSync(path.join('src', 'data', 'research-areas.json'), 'utf8'));
   await page.goto('/ko/');
-  await expect(page.locator('.thrust h3')).toHaveText(areas.map((a: { ko: { title: string } }) => a.ko.title));
+  await expect(page.locator('.kh-fields h3')).toHaveText(areas.map((a: { ko: { field: string } }) => a.ko.field));
+});
+
+// The Korean edition is its own site with its own header (director,
+// 3 December 2026); its menu keeps the same open/closed guarantees.
+test('the Korean switch is visible on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('/ko/');
+  await expect(page.locator('#ko-gnb')).toBeHidden();
+  await expect(page.locator('.lang-switch')).toBeVisible();
+});
+
+test('Korean menus open on click and close on Escape and outside clicks', async ({ page }) => {
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/ko/');
+    if (width < 1024) await page.locator('.ko-toggle').click();
+    const button = page.locator('.ko-gnb-button').nth(1);
+    const sub = page.locator('.ko-gnb-sub').nth(1);
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(sub).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(sub).toBeHidden();
+    await button.click();
+    await expect(sub).toBeVisible();
+    await page.locator('.ko-footer').click({ position: { x: 5, y: 5 } });
+    await expect(sub).toBeHidden();
+  }
 });

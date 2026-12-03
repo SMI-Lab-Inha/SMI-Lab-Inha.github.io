@@ -1,0 +1,33 @@
+---
+// 졸업생: MSc and PhD graduates only (director, 2026-11-04). Empty until the
+// first graduates, and noindex while it is.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import { alumni } from '../../data/content';
+---
+
+<Base
+  title="졸업생"
+  description="인하대학교 조선해양공학과 SMI Lab에서 석사·박사 학위를 받은 졸업생의 학위논문과 진로를 소개합니다."
+  noindex
+>
+  <KoSub title="졸업생">
+    {alumni.length === 0 ? (
+      <p class="k-intro">
+        연구실은 2025년 3월에 문을 열었습니다. 첫 석사·박사 졸업생이 나오면 학위논문과 진로를 이곳에
+        소개하겠습니다.
+      </p>
+    ) : (
+      <div class="k-table-wrap">
+        <table class="k-table">
+          <thead><tr><th scope="col">졸업 연도</th><th scope="col">성명</th><th scope="col">학위</th><th scope="col">학위논문</th><th scope="col">현재</th></tr></thead>
+          <tbody>
+            {alumni.map((a) => (
+              <tr><td class="k-c">{a.year}</td><td class="k-c">{a.name}</td><td class="k-c">{a.degree}</td><td>{a.thesis}</td><td>{a.now}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </KoSub>
+</Base>

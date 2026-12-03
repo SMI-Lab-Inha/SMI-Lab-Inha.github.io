@@ -1,0 +1,135 @@
+---
+// 논문 실적: the record in the form Korean labs report it — figure boxes, a
+// per-year count table, then the lists. Counts are computed, never stored.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import d from '../../data/director.json';
+import { publications } from '../../data/content';
+
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const asOfKo = (() => {
+  const m = d.stats.asOf.match(/^(\d{1,2}) (\w+) (\d{4})$/);
+  if (!m || !months.includes(m[2])) throw new Error(`Unrecognised stats.asOf: ${d.stats.asOf}`);
+  return `${m[3]}년 ${months.indexOf(m[2]) + 1}월 ${m[1]}일`;
+})();
+
+const journals = publications.filter((p) => p.type === 'journal');
+const conferences = publications.filter((p) => p.type === 'conference');
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b.localeCompare(a));
+const count = (list: typeof publications, year: string) => list.filter((p) => p.year === year).length;
+---
+
+<Base
+  title="논문: 서재훈 교수 연구 성과"
+  description="SMI Lab의 논문 목록: 선박과 해양구조물의 파괴, 피로, 충격, 최종강도, 구조건전성 평가."
+>
+  <KoSub title="논문 실적">
+    <ul class="kpi">
+      <li><a href="/ko/publications/journal-papers/"><span>국제학술지 논문</span><strong>{journals.length}<small>편</small></strong></a></li>
+      <li><a href="/ko/publications/conference-proceedings/"><span>국제학술대회 논문</span><strong>{conferences.length}<small>편</small></strong></a></li>
+      <li><span>피인용 수</span><strong>{d.stats.citations}<small>회</small></strong></li>
+      <li><span>h-index</span><strong>{d.stats.hIndex}</strong></li>
+    </ul>
+    <p class="k-note">
+      피인용 수와 h-index는 {asOfKo} 기준 {d.stats.source} 자료이고, 논문 수는 이 홈페이지에 수록된
+      목록 기준입니다. 전체 기록은 <a href={`https://orcid.org/${d.orcid}`}>ORCID {d.orcid}</a>에서 볼
+      수 있습니다.
+    </p>
+
+    <p class="k-intro kpi-names">
+      2025년까지의 국제 논문은 <strong lang="en-GB">{d.formerName}</strong>, 국내 학술지 논문과 2026년
+      이후 논문은 <strong>{d.nameKo}({d.name})</strong>이라는 이름으로 발표되었습니다. {d.formerName}과{' '}
+      {d.nameKo}은 동일 인물입니다.
+    </p>
+
+    <h2 class="k-h2">연도별 논문 실적</h2>
+    <div class="k-table-wrap">
+      <table class="k-table kpi-years">
+        <thead><tr><th scope="col">연도</th><th scope="col">국제학술지</th><th scope="col">국제학술대회</th><th scope="col">계</th></tr></thead>
+        <tbody>
+          {years.map((y) => (
+            <tr>
+              <th scope="row" class="k-c">{y}</th>
+              <td class="k-c">{count(journals, y) || '–'}</td>
+              <td class="k-c">{count(conferences, y) || '–'}</td>
+              <td class="k-c">{count(publications, y)}</td>
+            </tr>
+          ))}
+          <tr class="kpi-total">
+            <th scope="row" class="k-c">합계</th>
+            <td class="k-c">{journals.length}</td>
+            <td class="k-c">{conferences.length}</td>
+            <td class="k-c">{publications.length}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </KoSub>
+</Base>
+
+<style>
+  .kpi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .kpi li > a,
+  .kpi li:not(:has(a)) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    height: 100%;
+    padding: 1.2rem 1.3rem;
+    color: #fff;
+    text-decoration: none;
+  }
+  .kpi li {
+    background: var(--c-navy);
+  }
+  .kpi li:nth-child(2) {
+    background: var(--ko-blue);
+  }
+  .kpi li:nth-child(3) {
+    background: var(--ko-teal);
+  }
+  .kpi li:nth-child(4) {
+    background: var(--c-sky);
+  }
+  .kpi li:nth-child(4),
+  .kpi li:nth-child(4) * {
+    color: #051766;
+  }
+  .kpi span {
+    font-size: 0.92rem;
+  }
+  .kpi strong {
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .kpi small {
+    margin-left: 0.15rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .kpi a:hover {
+    filter: brightness(1.15);
+  }
+  .kpi-names {
+    margin-top: 1.75rem;
+  }
+  .kpi-years {
+    max-width: 36rem;
+  }
+  .kpi-total > * {
+    font-weight: 700;
+    background: var(--c-bg-inset);
+  }
+  @media (max-width: 760px) {
+    .kpi {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

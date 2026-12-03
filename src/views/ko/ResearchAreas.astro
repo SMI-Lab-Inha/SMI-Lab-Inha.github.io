@@ -1,0 +1,272 @@
+---
+// 연구분야: each area under the Korean site's own field name, with the ISSC
+// committee it follows as a label, then its work set out in Korean-site
+// sections. Paper titles stay verbatim; citations resolve from publications.json.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import { publications, researchAreas as areas, software, projects } from '../../data/content';
+import { acceptanceLabel, slugify } from '../../lib/content';
+import { periodKo } from '../../lib/i18n';
+
+const statusKo = { current: '수행 중', planned: '예정', completed: '종료' } as const;
+const packageStatus = { public: '공개', alpha: '비공개 알파', beta: '비공개 베타', 'in-development': '개발 중' } as const;
+const byDoi = new Map(publications.map((p) => [p.doi, p]));
+const papersOf = (area: (typeof areas)[number]) =>
+  [...(area.selected ?? []).map((doi) => byDoi.get(doi)), ...area.selectedIds.map((id) => publications.find((p) => p.id === id))]
+    .filter((p): p is (typeof publications)[number] => Boolean(p));
+---
+
+<Base
+  title="연구 분야: 해양 재생에너지·피로 및 파괴·최종강도"
+  description="조선해양 구조역학 여섯 연구 분야: 해양 재생에너지, 피로 및 파괴, 운용 중 구조 건전성 평가, 사고 및 손상 한계상태, 동적 응답, 최종강도."
+>
+  <KoSub title="연구분야">
+    <p class="k-intro">
+      연구 분야는 국제 선박해양구조 학술회의(ISSC)의 위원회 체계에 따라 여섯 개로 구분합니다. 모든
+      연구는 구조역학을 바탕으로 하며, 데이터 기반 기법은 역학 모델의 상태와 매개변수를 추정하는 데
+      활용합니다.
+    </p>
+
+    <nav class="ka-jump" aria-label="연구분야 바로가기">
+      <ol>
+        {areas.map((a, i) => (
+          <li><a href={`#${a.slug}`}><span>{String(i + 1).padStart(2, '0')}</span>{a.ko.field}</a></li>
+        ))}
+      </ol>
+    </nav>
+
+    {areas.map((a, i) => {
+      const papers = papersOf(a);
+      const related = a.projectTitles.map((title) => projects.find((p) => p.title === title)!);
+      return (
+        <section class="ka-area" id={a.slug} aria-labelledby={`${a.slug}-h`}>
+          {a.aliases.map((alias) => <span class="legacy-anchor" id={alias} aria-hidden="true" />)}
+          <header class="ka-head">
+            <span class="ka-n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h2 id={`${a.slug}-h`}>{a.ko.field}</h2>
+              <p class="ka-issc">ISSC 분류 · {a.ko.title}</p>
+            </div>
+          </header>
+
+          <p class="ka-summary">{a.ko.summary}</p>
+
+          <h3>주요 연구내용</h3>
+          <ul class="k-list">{a.ko.topics.map((t) => <li>{t}</li>)}</ul>
+
+          {a.ko.development && (
+            <p class="ka-aside"><strong>진행 중인 연구</strong>{a.ko.development}</p>
+          )}
+
+          {a.ko.methods && (
+            <>
+              <h3>연구 방법 및 도구</h3>
+              <ul class="ka-tags">{a.ko.methods.split(/;\s*/).map((m) => <li>{m}</li>)}</ul>
+            </>
+          )}
+
+          {a.software.length > 0 && (
+            <>
+              <h3>관련 소프트웨어</h3>
+              <ul class="ka-sw">
+                {a.software.map((name) => {
+                  const pkg = software.find((s) => s.name === name)!;
+                  return (
+                    <li>
+                      <a href={`/ko/research/software/#${slugify(pkg.name)}`}>{pkg.ko.name ?? pkg.name}</a>
+                      <span class="k-pill k-pill--done">{packageStatus[pkg.status]}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+
+          {related.length > 0 && (
+            <>
+              <h3>관련 연구과제</h3>
+              <div class="k-table-wrap">
+                <table class="k-table">
+                  <thead><tr><th scope="col">과제명</th><th scope="col">연구기간</th><th scope="col">상태</th></tr></thead>
+                  <tbody>
+                    {related.map((p) => (
+                      <tr>
+                        <td><a href={`/ko/research/projects/#${slugify(p.title)}`}>{p.titleKo || p.title}</a></td>
+                        <td class="k-c">{periodKo(p.period)}</td>
+                        <td class="k-c"><span class:list={['k-pill', p.status === 'completed' && 'k-pill--done']}>{statusKo[p.status]}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+
+          {papers.length > 0 && (
+            <>
+              <h3>대표 논문</h3>
+              <ol class="ka-papers">
+                {papers.map((p) => (
+                  <li>
+                    {p.doi ? <a href={`https://doi.org/${p.doi}`} lang="en">{p.title}</a> : <span lang="en">{p.title}</span>}
+                    <span class="ka-cite" lang="en">{p.authors} ({p.year}). <em>{p.venue}</em>{p.volume && ` ${p.volume}`}{p.pages && `: ${p.pages}`}.</span>
+                    {p.inPress && <span class="k-pill k-pill--teal">{acceptanceLabel(p, 'ko')}</span>}
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+
+          {a.ko.lineage && <p class="ka-aside"><strong>배경</strong>{a.ko.lineage}</p>}
+        </section>
+      );
+    })}
+
+    <h2 class="k-h2">공동연구와 산학협력</h2>
+    <ul class="k-list">
+      <li>
+        해양수산부 BEACON 해양 인재 양성 사업(2025–2029)과 산업통상부 디지털조선소 전문인력양성
+        사업(2026–2031)에 참여하고 있습니다.
+      </li>
+      <li>
+        선급, 조선소, 해양에너지 기업, 연구 그룹과 파괴·피로 평가, 전산 역학, 상태 모니터링 분야의 협력을
+        환영합니다. <a href="mailto:jaehoon.seo@inha.ac.kr">jaehoon.seo@inha.ac.kr</a>로 연락해 주세요.
+      </li>
+    </ul>
+  </KoSub>
+</Base>
+
+<style>
+  .ka-jump ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+  .ka-jump a {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    height: 100%;
+    padding: 0.7rem 0.9rem;
+    background: var(--c-bg-subtle);
+    border: 1px solid var(--c-border);
+    color: var(--c-text);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+  .ka-jump a:hover {
+    color: var(--ko-blue);
+    border-color: var(--ko-blue);
+  }
+  .ka-jump span {
+    color: var(--ko-blue);
+    font-weight: 700;
+  }
+  .ka-area {
+    position: relative;
+    padding-top: 2.5rem;
+    scroll-margin-top: 1rem;
+  }
+  .legacy-anchor {
+    position: absolute;
+    top: 0;
+  }
+  .ka-head {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 1.1rem 1.3rem;
+    background: var(--c-navy);
+    color: #fff;
+  }
+  .ka-n {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--c-sky);
+  }
+  .ka-head h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+  .ka-issc {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .ka-summary {
+    margin: 1.2rem 0 0;
+    line-height: 1.8;
+  }
+  .ka-area h3 {
+    margin: 1.6rem 0 0.6rem;
+    font-size: 1.05rem;
+    color: var(--c-accent);
+  }
+  .ka-aside {
+    margin: 1.2rem 0 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--c-accent-soft);
+    font-size: 0.93rem;
+    line-height: 1.7;
+  }
+  .ka-aside strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--c-accent);
+  }
+  .ka-tags,
+  .ka-sw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ka-tags li {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--c-border-strong);
+    font-size: 0.88rem;
+  }
+  .ka-sw li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    background: var(--c-bg-subtle);
+    border: 1px solid var(--c-border);
+    font-size: 0.9rem;
+  }
+  .ka-sw a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ka-papers {
+    margin: 0;
+    padding-left: 1.3rem;
+    line-height: 1.6;
+  }
+  .ka-papers li + li {
+    margin-top: 0.6rem;
+  }
+  .ka-papers a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .ka-cite {
+    display: block;
+    color: var(--c-text-muted);
+    font-size: 0.88rem;
+  }
+  @media (max-width: 760px) {
+    .ka-jump ol {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

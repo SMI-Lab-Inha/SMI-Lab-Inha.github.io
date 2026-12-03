@@ -1,0 +1,143 @@
+---
+// 구성원: member cards in the Korean lab-site form — photo beside a short
+// table of 학번·합류, 연구분야 and e-mail. Degree level is deliberately not shown
+// (director, 2026-10-20), and names are Korean only.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import Pending from '../../components/Pending.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import { members } from '../../data/content';
+
+const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// "Class of ’21 · joined September 2025" → 21학번, 2025년 9월. Two different facts.
+function yearKo(year: string) {
+  const m = year.match(/^Class of ’(\d{2}) · joined (\w+) (\d{4})$/);
+  if (!m || !months.includes(m[2])) throw new Error(`Unrecognised member year: ${year}`);
+  return { entry: `${m[1]}학번`, joined: `${m[3]}년 ${months.indexOf(m[2]) + 1}월` };
+}
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const peopleSchema = members.map((member) => ({
+  '@type': 'Person',
+  name: member.nameKo || member.name,
+  alternateName: member.name || undefined,
+  affiliation: { '@id': `${origin}/#lab` },
+  memberOf: { '@id': `${origin}/#lab` },
+  jobTitle: member.ko.role || '연구원',
+  knowsAbout: member.ko.topic || undefined,
+  email: member.email || undefined,
+}));
+---
+
+<Base
+  title="학생 연구원"
+  description="SMI Lab 학생 연구원을 소개합니다. 파괴, 피로, 다이나믹 케이블, 계류 체인, 최종강도, 프로펠러–빙 상호작용을 연구합니다."
+  structuredData={peopleSchema}
+>
+  <KoSub title="구성원">
+    {members.length === 0 ? (
+      <Pending what="아직 등록된 구성원이 없습니다." />
+    ) : (
+      <>
+        <h2 class="k-h2">학생 연구원</h2>
+        <ul class="km-list">
+          {members.map((m) => {
+            const y = m.year ? yearKo(m.year) : undefined;
+            return (
+              <li class="person">
+                <div class="km-photo">
+                  {m.photo && (
+                    <AssetImage
+                      src={m.photo}
+                      alt={`${m.nameKo} 사진`}
+                      sizes="(min-width: 600px) 140px, 120px"
+                      widths={[240, 360]}
+                    />
+                  )}
+                </div>
+                <div class="km-info">
+                  <h3>{m.nameKo || m.name}</h3>
+                  {m.ko.role && <span class="k-pill k-pill--teal">{m.ko.role}</span>}
+                  <dl>
+                    {y && <div><dt>학번</dt><dd>{y.entry}</dd></div>}
+                    {y && <div><dt>합류</dt><dd>{y.joined}</dd></div>}
+                    {m.ko.topic && <div><dt>연구분야</dt><dd>{m.ko.topic}</dd></div>}
+                    {m.email && <div><dt>E-mail</dt><dd><a href={`mailto:${m.email}`}>{m.email}</a></dd></div>}
+                  </dl>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    )}
+  </KoSub>
+</Base>
+
+<style>
+  .km-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .person {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1.1rem;
+    border: 1px solid var(--c-border);
+    border-top: 3px solid var(--ko-blue);
+  }
+  .km-photo {
+    aspect-ratio: 3 / 4;
+    background: var(--c-bg-inset);
+  }
+  .km-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .km-info h3 {
+    display: inline-block;
+    margin: 0 0.5rem 0.6rem 0;
+    font-size: 1.2rem;
+  }
+  .km-info dl {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .km-info dl div {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    gap: 0.4rem;
+    padding-block: 0.3rem;
+    border-top: 1px solid var(--c-border);
+  }
+  .km-info dt {
+    color: var(--c-text-muted);
+    font-weight: 600;
+  }
+  .km-info dd {
+    margin: 0;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .km-info a {
+    text-decoration: none;
+  }
+
+  @media (max-width: 1100px) {
+    .km-list {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 420px) {
+    .person {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+  }
+</style>

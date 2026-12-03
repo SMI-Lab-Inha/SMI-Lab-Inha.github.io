@@ -1,0 +1,120 @@
+---
+// 연구과제: project tables in the form Korean labs list their awards —
+// 수행 중 and 종료, each row 과제명 · 지원기관 · 연구기간 · 역할.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import Pending from '../../components/Pending.astro';
+import { projects } from '../../data/content';
+import { funderLabel, slugify } from '../../lib/content';
+import { periodKo } from '../../lib/i18n';
+
+const roleKo = { 'Principal Investigator': '연구책임자', 'Co-Investigator': '참여연구원' } as const;
+const roleOrder = { 'Principal Investigator': 0, 'Co-Investigator': 1 } as const;
+const sorted = (list: typeof projects) => [...list].sort((a, b) => roleOrder[a.role] - roleOrder[b.role]);
+const groups = [
+  { heading: '수행 중인 과제', items: sorted(projects.filter((p) => p.status !== 'completed')) },
+  { heading: '종료된 과제', items: sorted(projects.filter((p) => p.status === 'completed')) },
+].filter((g) => g.items.length > 0);
+
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const grantSchema = projects.map((project) => ({
+  '@type': 'MonetaryGrant',
+  name: project.title,
+  alternateName: project.titleKo || undefined,
+  description: project.summary || undefined,
+  identifier: project.awardNumber || undefined,
+  funder: { '@type': 'Organization', name: project.funder },
+  sponsor: project.agency ? { '@type': 'Organization', name: project.agency } : undefined,
+  fundedItem: { '@id': `${origin}/#lab` },
+  url: project.url || undefined,
+}));
+---
+
+<Base
+  title="연구과제: 부유식 해상풍력 계류·다이나믹 해저케이블"
+  description="SMI Lab 연구과제: 부유식 해상풍력 계류 핵심부품, 다이나믹 해저케이블(동적 전력선), 계류선 장력 추정, 해양 인재 양성, 디지털 조선소."
+  structuredData={grantSchema}
+>
+  <KoSub title="연구과제">
+    <p class="k-intro">정부 부처와 대학의 지원을 받아 수행하는 연구과제입니다.</p>
+
+    {groups.length === 0 ? (
+      <Pending what="아직 등록된 연구과제가 없습니다." />
+    ) : (
+      groups.map((g) => (
+        <>
+          <h2 class="k-h2">{g.heading} <span class="kp-count">{g.items.length}건</span></h2>
+          <div class="k-table-wrap">
+            <table class="k-table kp-table">
+              <thead>
+                <tr><th scope="col">과제명</th><th scope="col">지원기관</th><th scope="col">연구기간</th><th scope="col">역할</th></tr>
+              </thead>
+              <tbody>
+                {g.items.map((p) => (
+                  <tr id={slugify(p.title)}>
+                    <td>
+                      <strong class="kp-title">{p.titleKo || p.title}</strong>
+                      {p.ko.summary && <span class="kp-summary">{p.ko.summary}</span>}
+                      {p.relatedDois.length > 0 && (
+                        <span class="kp-links">
+                          {p.relatedDois.map((doi) => <a href={`https://doi.org/${doi}`}>관련 논문</a>)}
+                        </span>
+                      )}
+                    </td>
+                    <td class="kp-funder">{funderLabel(p, 'ko')}</td>
+                    <td class="k-c">{periodKo(p.period)}</td>
+                    <td class="k-c">
+                      <span class:list={['k-pill', p.role === 'Co-Investigator' && 'k-pill--teal']}>{roleKo[p.role]}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ))
+    )}
+  </KoSub>
+</Base>
+
+<style>
+  .kp-count {
+    margin-left: 0.3rem;
+    color: var(--c-text-muted);
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+  .kp-table {
+    min-width: 44rem;
+  }
+  .kp-table tr {
+    scroll-margin-top: 1rem;
+  }
+  .kp-table tr:target td {
+    background: var(--c-accent-soft);
+  }
+  .kp-title {
+    display: block;
+    line-height: 1.5;
+  }
+  .kp-summary {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--c-text-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+  .kp-links {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+  }
+  .kp-links a {
+    color: var(--ko-blue);
+  }
+  .kp-funder {
+    width: 13rem;
+    font-size: 0.9rem;
+  }
+</style>

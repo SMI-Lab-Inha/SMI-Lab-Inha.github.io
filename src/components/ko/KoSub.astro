@@ -1,0 +1,205 @@
+---
+// A Korean subpage: sub-visual and breadcrumb, then a left menu (LNB) headed
+// by the section name beside the content, which opens with the page title on
+// a heavy rule. Pages written for the Korean edition use this frame.
+import KoSubTop from './KoSubTop.astro';
+import { koLocate } from '../../lib/ko-nav';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const { section, page } = koLocate(Astro.url.pathname);
+---
+
+<KoSubTop current={title} />
+
+<div class:list={['wrap', 'ko-sub', !section?.children.length && 'ko-sub--single']}>
+  {section && section.children.length > 0 && (
+    <aside class="ko-lnb" aria-label={`${section.label} 메뉴`}>
+      <p class="ko-lnb-title">{section.label}</p>
+      <ul>
+        {section.children.map((child) => (
+          <li><a href={child.href} class:list={[child === page && 'is-current']}>{child.label}</a></li>
+        ))}
+      </ul>
+    </aside>
+  )}
+  <div class="ko-content">
+    <h1 class="ko-title">{title}</h1>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .ko-sub {
+    display: grid;
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-block: 2.5rem 4rem;
+    align-items: start;
+  }
+  .ko-sub--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ko-lnb-title {
+    margin: 0;
+    padding: 1.4rem 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    background: #051766;
+  }
+  .ko-lnb ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--c-border);
+    border-top: 0;
+  }
+  .ko-lnb li + li {
+    border-top: 1px solid var(--c-border);
+  }
+  .ko-lnb a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .ko-lnb a:hover {
+    color: var(--c-accent);
+  }
+  .ko-lnb a.is-current {
+    color: #fff;
+    background: var(--ko-blue);
+    font-weight: 700;
+  }
+  .ko-content {
+    min-width: 0;
+  }
+  .ko-title {
+    display: inline-block;
+    margin: 0 0 2rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 3px solid var(--c-text);
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
+  }
+
+  /* Shared content styles for Korean subpages, in the manner of Korean
+     university sites: barred section headings, ruled tables with a heavy top
+     rule, label/value rows, and a board list. Pages opt in by class. */
+  .ko-content :global(.k-h2) {
+    margin: 2.5rem 0 1rem;
+    padding-left: 0.7rem;
+    border-left: 4px solid var(--ko-blue);
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  .ko-content :global(.k-intro) {
+    margin: 0 0 2rem;
+    padding: 1.2rem 1.4rem;
+    background: var(--c-accent-soft);
+    border-left: 4px solid var(--ko-blue);
+    line-height: 1.75;
+  }
+  .ko-content :global(.k-table-wrap) {
+    overflow-x: auto;
+  }
+  .ko-content :global(.k-table) {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 2px solid var(--c-text);
+    font-size: 0.95rem;
+  }
+  .ko-content :global(.k-table th),
+  .ko-content :global(.k-table td) {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--c-border);
+    text-align: left;
+    vertical-align: middle;
+    line-height: 1.6;
+  }
+  .ko-content :global(.k-table thead th) {
+    background: var(--c-bg-inset);
+    border-bottom-color: var(--c-border-strong);
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .ko-content :global(.k-table tbody th) {
+    font-weight: 600;
+    background: var(--c-bg-subtle);
+  }
+  .ko-content :global(.k-table .k-c) {
+    text-align: center;
+    white-space: nowrap;
+  }
+  .ko-content :global(.k-table a) {
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .ko-content :global(.k-table a:hover) {
+    color: var(--ko-blue);
+  }
+  .ko-content :global(.k-dl) {
+    margin: 0;
+    border-top: 2px solid var(--c-text);
+  }
+  .ko-content :global(.k-dl > div) {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .ko-content :global(.k-dl dt) {
+    padding: 0.75rem 0.9rem;
+    background: var(--c-bg-subtle);
+    font-weight: 600;
+  }
+  .ko-content :global(.k-dl dd) {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    line-height: 1.6;
+  }
+  .ko-content :global(.k-dl a) {
+    text-decoration: none;
+  }
+  .ko-content :global(.k-list) {
+    margin: 0;
+    padding-left: 1.2rem;
+    line-height: 1.8;
+  }
+  .ko-content :global(.k-note) {
+    margin: 0.6rem 0 0;
+    color: var(--c-text-muted);
+    font-size: 0.9rem;
+  }
+  .ko-content :global(.k-pill) {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border-radius: 3px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--ko-blue);
+  }
+  .ko-content :global(.k-pill--done) {
+    color: var(--c-text-muted);
+    background: var(--c-bg-inset);
+  }
+  .ko-content :global(.k-pill--teal) {
+    background: var(--ko-teal);
+  }
+
+  @media (max-width: 860px) {
+    .ko-sub {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-block: 1.75rem 3rem;
+    }
+    .ko-lnb {
+      display: none;
+    }
+  }
+</style>

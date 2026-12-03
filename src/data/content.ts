@@ -158,6 +158,11 @@ export const researchAreaSchema = z.object({
   ko: z.object({
     title: z.string().min(1),
     short: z.string().min(1).max(120),
+    // The Korean site's own name for the area, in the vocabulary Korean industry
+    // and students use (cf. shipyard research recruitment), with two or three
+    // concrete lines of work. Not a translation of the ISSC committee title.
+    field: z.string().min(1).max(40),
+    work: z.array(z.string().min(1)).min(2).max(4),
     summary: z.string().min(1),
     topics: z.array(z.string().min(1)).min(1),
     methods: optionalText.optional(),

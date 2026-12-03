@@ -1,4 +1,7 @@
 ---
+import KoSubTop from './ko/KoSubTop.astro';
+import { langOf } from '../lib/i18n';
+
 interface Props {
   eyebrow?: string;
   title: string;
@@ -6,15 +9,28 @@ interface Props {
 }
 
 const { eyebrow, title, lead } = Astro.props;
+// The Korean edition has its own subpage frame (sub-visual and breadcrumb);
+// the eyebrow is an English-site device and is not shown there.
+const ko = langOf(Astro.url) === 'ko';
 ---
 
-<div class="page-header">
-  <div class="wrap">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
-    {lead && <p class="lead">{lead}</p>}
+{ko ? (
+  <>
+    <KoSubTop current={title} />
+    <div class="wrap ko-page-title">
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+  </>
+) : (
+  <div class="page-header">
+    <div class="wrap">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
   </div>
-</div>
+)}
 
 <style>
   .page-header {
@@ -29,5 +45,19 @@ const { eyebrow, title, lead } = Astro.props;
 
   .page-header .lead {
     margin-bottom: 0;
+  }
+
+  .ko-page-title {
+    padding-top: 2.5rem;
+  }
+  .ko-page-title h1 {
+    display: inline-block;
+    margin: 0 0 0.5rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 3px solid var(--c-text);
+    font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem);
+  }
+  .ko-page-title .lead {
+    margin: 0.75rem 0 0;
   }
 </style>

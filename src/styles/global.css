@@ -32,6 +32,14 @@
   --c-accent-soft: #eaf4fc;
   --c-on-accent: #ffffff;
 
+  /* The Korean edition's wider set, after inha.ac.kr and naoe.inha.ac.kr, which
+     pair the navy and sky with a bright university blue and a teal. These sit
+     under white lettering (blue 6.3:1, teal 5.4:1) and are the same in both
+     themes; the director judged two colours too few (2026-12-03). */
+  --ko-blue: #0d5bc6;
+  --ko-teal: #13787e;
+  --ko-sky-tint: #e3f1fb;
+
   /* Type — Helvetica throughout. macOS resolves the first two names to the real
      thing; elsewhere the self-hosted Arimo takes over, which is metrically
      compatible so the measure does not shift between platforms. Korean falls
@@ -50,6 +58,15 @@
   --space: 1rem;
 
   color-scheme: light;
+}
+
+/* The Korean edition is set wholly in Pretendard, Latin included, as Korean
+   sites are (director, 2026-12-03). The English edition keeps Helvetica. */
+:root:lang(ko) {
+  --font-body: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* Korean pages run text to the width of their box, as Korean sites do; the
+     English reading measure left intro boxes and tables misaligned. */
+  --measure: none;
 }
 
 @media (prefers-color-scheme: dark) {

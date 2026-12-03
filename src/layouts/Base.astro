@@ -3,6 +3,8 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import KoHeader from '../components/ko/KoHeader.astro';
+import KoFooter from '../components/ko/KoFooter.astro';
 import site from '../data/site.json';
 import d from '../data/director.json';
 import directorPhoto from '../assets/images/director.webp';
@@ -131,6 +133,8 @@ const identityGraph = isHome
         '다이나믹 해저케이블',
         '해상풍력 동적 전력선',
         '부유식 해상풍력발전기 동적 전력선',
+        '부유식 해상풍력발전기 시스템 엔지니어링',
+        '통합하중해석',
         '해상 부유식 태양광',
         '가상 센싱',
         '디지털 트윈',
@@ -309,10 +313,12 @@ const schema = {
 
   <body>
     <a class="skip-link" href="#main">{ko ? '본문 바로가기' : 'Skip to content'}</a>
-    <Nav />
+    {/* Two sites, not one in two languages: the Korean edition has its own
+        header and footer in the Korean university idiom (director, 2026-12-03). */}
+    {ko ? <KoHeader /> : <Nav />}
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    {ko ? <KoFooter /> : <Footer />}
   </body>
 </html>

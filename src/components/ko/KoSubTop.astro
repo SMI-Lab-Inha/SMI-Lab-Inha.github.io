@@ -1,0 +1,185 @@
+---
+// Top of every Korean subpage: a sub-visual band, then the breadcrumb bar
+// (⌂ › 섹션 › 페이지 ▾), whose last step opens the section's other pages, as
+// Korean university sites do.
+import site from '../../data/site.json';
+import { koLocate } from '../../lib/ko-nav';
+
+interface Props {
+  /** Page name for the breadcrumb when the page is not itself in the menu. */
+  current: string;
+}
+const { current } = Astro.props;
+const { section, page } = koLocate(Astro.url.pathname);
+const here = page?.label ?? current;
+---
+
+<div class="ko-visual">
+  <div class="wrap">
+    <p class="ko-visual-kicker">{site.ko.university} {site.ko.department}</p>
+    <p class="ko-visual-title">{section?.label ?? here}</p>
+  </div>
+</div>
+
+<nav class="ko-crumbs" aria-label="현재 위치">
+  <div class="wrap ko-crumbs-inner">
+    <a class="ko-crumb-home" href="/ko/" aria-label="홈">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" /></svg>
+    </a>
+    {section && section.children.length > 0 && <a class="ko-crumb" href={section.href}>{section.label}</a>}
+    {section && section.children.length > 1 ? (
+      <div class="ko-crumb ko-crumb-menu">
+        <button type="button" aria-expanded="false" aria-controls="ko-crumb-list">
+          <span>{here}</span><span class="ko-caret" aria-hidden="true"></span>
+        </button>
+        <ul id="ko-crumb-list">
+          {section.children.map((child) => (
+            <li><a href={child.href} aria-current={child === page ? 'page' : undefined}>{child.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <span class="ko-crumb is-current" aria-current="page">{here}</span>
+    )}
+  </div>
+</nav>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('.ko-crumb-menu');
+  const button = menu?.querySelector<HTMLButtonElement>('button');
+  const set = (open: boolean) => {
+    button?.setAttribute('aria-expanded', String(open));
+    menu?.classList.toggle('is-open', open);
+  };
+  button?.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (event) => {
+    if (menu && event.target instanceof Node && !menu.contains(event.target)) set(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      set(false);
+      button.focus();
+    }
+  });
+</script>
+
+<style>
+  .ko-visual {
+    color: #fff;
+    background:
+      radial-gradient(ellipse 60% 120% at 88% 110%, rgba(83, 170, 226, 0.45), transparent 60%),
+      radial-gradient(ellipse 40% 90% at 70% -20%, rgba(83, 170, 226, 0.25), transparent 60%),
+      linear-gradient(115deg, #030d3d 0%, #051766 50%, #0a3a9a 100%);
+    padding-block: 2.1rem 2.3rem;
+  }
+  .ko-visual-kicker {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    opacity: 0.85;
+  }
+  .ko-visual-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .ko-crumbs {
+    background: var(--c-bg-subtle);
+    border-bottom: 1px solid var(--c-border);
+    font-size: 0.95rem;
+  }
+  .ko-crumbs-inner {
+    display: flex;
+    align-items: stretch;
+    min-height: 3.1rem;
+  }
+  .ko-crumb-home,
+  .ko-crumb {
+    display: flex;
+    align-items: center;
+    padding-inline: 1.1rem;
+    border-right: 1px solid var(--c-border);
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .ko-crumb-home {
+    border-left: 1px solid var(--c-border);
+    color: var(--c-text-muted);
+  }
+  .ko-crumb-home svg {
+    fill: currentColor;
+  }
+  .ko-crumb-home:hover,
+  a.ko-crumb:hover {
+    color: var(--c-accent);
+  }
+  .ko-crumb.is-current {
+    color: var(--c-accent);
+    font-weight: 600;
+  }
+  .ko-crumb-menu {
+    position: relative;
+    padding: 0;
+  }
+  .ko-crumb-menu button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 100%;
+    padding-inline: 1.1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--c-accent);
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .ko-caret {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .ko-crumb-menu ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: -1px;
+    min-width: calc(100% + 2px);
+    margin: 0;
+    padding: 0.35rem 0;
+    list-style: none;
+    background: var(--c-bg);
+    border: 1px solid var(--c-border);
+    box-shadow: 0 10px 20px rgba(5, 23, 102, 0.1);
+    z-index: 10;
+  }
+  .ko-crumb-menu.is-open ul {
+    display: block;
+  }
+  .ko-crumb-menu ul a {
+    display: block;
+    padding: 0.5rem 1.1rem;
+    color: var(--c-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ko-crumb-menu ul a:hover,
+  .ko-crumb-menu ul a[aria-current='page'] {
+    color: var(--c-accent);
+    background: var(--c-accent-soft);
+  }
+
+  @media (max-width: 560px) {
+    .ko-crumb-home,
+    .ko-crumb,
+    .ko-crumb-menu button {
+      padding-inline: 0.75rem;
+    }
+    .ko-crumbs {
+      font-size: 0.88rem;
+    }
+  }
+</style>

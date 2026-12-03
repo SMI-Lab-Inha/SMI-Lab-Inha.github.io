@@ -1,0 +1,176 @@
+---
+// A Korean board post: title bar with date, the body, then 이전글/다음글 and a
+// 목록 button, as Korean notice boards end a post.
+import Base from '../../layouts/Base.astro';
+import KoSub from '../../components/ko/KoSub.astro';
+import AssetImage from '../../components/AssetImage.astro';
+import { recruitment, type NewsItem } from '../../data/content';
+import { newsBody, newsSlug, recruitmentStatusLabel } from '../../lib/content';
+import { boardNews, dotDate } from '../../lib/ko-news';
+import { href } from '../../lib/i18n';
+
+interface Props {
+  item: NewsItem;
+}
+
+const { item } = Astro.props;
+const body = newsBody(item, 'ko');
+const title = item.ko.title;
+const when = item.pinned ? recruitmentStatusLabel('ko') : item.date ? dotDate(item.date) : item.ko.display;
+const index = boardNews.indexOf(item);
+const newer = index > 0 ? boardNews[index - 1] : undefined;
+const older = index < boardNews.length - 1 ? boardNews[index + 1] : undefined;
+const origin = (Astro.site ?? new URL(Astro.url.origin)).origin;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: title,
+  description: body,
+  inLanguage: 'ko',
+  datePublished: item.date || undefined,
+  dateModified: item.date || undefined,
+  mainEntityOfPage: Astro.url.href,
+  image: new URL('/images/og-banner.png', Astro.site ?? Astro.url.origin).href,
+  author: { '@id': `${origin}/#lab` },
+  publisher: { '@id': `${origin}/#lab` },
+};
+---
+
+<Base title={title} description={body} ogType="article" structuredData={articleSchema}>
+  <KoSub title="연구실소식">
+    <article class="kv">
+      <header class="kv-head">
+        <h2>{title}</h2>
+        {when && <p class="kv-meta"><span>등록일</span>{item.date ? <time datetime={item.date}>{when}</time> : when}</p>}
+      </header>
+      <div class="kv-body">
+        {item.image && (
+          <AssetImage
+            src={item.image}
+            alt={item.ko.imageAlt}
+            sizes="(min-width: 1000px) 760px, 100vw"
+            widths={[480, 720, 960, 1280]}
+          />
+        )}
+        <p>{body}</p>
+        {item.kind === 'recruitment' && recruitment.active && (
+          <p><a class="kv-btn" href="/ko/join-us/">모집 요강 보기</a></p>
+        )}
+        {item.link && item.kind !== 'recruitment' && (
+          <p class="kv-source">
+            <span>관련 자료</span>
+            <a href={href(item.link, 'ko')} rel={item.link.startsWith('http') ? 'external' : undefined}>
+              {item.ko.linkText || '바로가기'}
+            </a>
+          </p>
+        )}
+      </div>
+    </article>
+
+    <dl class="kv-nav">
+      <div><dt>이전글</dt><dd>{older ? <a href={`/ko/news/${newsSlug(older)}/`}>{older.ko.title}</a> : '이전 글이 없습니다.'}</dd></div>
+      <div><dt>다음글</dt><dd>{newer ? <a href={`/ko/news/${newsSlug(newer)}/`}>{newer.ko.title}</a> : '다음 글이 없습니다.'}</dd></div>
+    </dl>
+    <p class="kv-list"><a href="/ko/news/">목록</a></p>
+  </KoSub>
+</Base>
+
+<style>
+  .kv {
+    border-top: 2px solid var(--c-text);
+  }
+  .kv-head {
+    padding: 1.1rem 1rem;
+    background: var(--c-bg-subtle);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .kv-head h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+  .kv-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    color: var(--c-text-muted);
+    font-size: 0.88rem;
+  }
+  .kv-meta span {
+    font-weight: 600;
+  }
+  .kv-body {
+    padding: 1.6rem 1rem 2rem;
+    border-bottom: 1px solid var(--c-border);
+    line-height: 1.85;
+  }
+  .kv-body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 1.2rem;
+  }
+  .kv-source {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.4rem;
+    padding: 0.8rem 1rem;
+    background: var(--c-bg-subtle);
+    font-size: 0.92rem;
+  }
+  .kv-source span {
+    font-weight: 600;
+  }
+  .kv-source a {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .kv-btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background: var(--ko-blue);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .kv-nav {
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--c-border-strong);
+  }
+  .kv-nav div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    border-bottom: 1px solid var(--c-border);
+  }
+  .kv-nav dt {
+    padding: 0.75rem 1rem;
+    background: var(--c-bg-subtle);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .kv-nav dd {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    color: var(--c-text-muted);
+    font-size: 0.92rem;
+  }
+  .kv-nav a {
+    color: var(--c-text);
+    text-decoration: none;
+  }
+  .kv-nav a:hover {
+    color: var(--ko-blue);
+  }
+  .kv-list {
+    margin: 1.5rem 0 0;
+    text-align: right;
+  }
+  .kv-list a {
+    display: inline-block;
+    padding: 0.6rem 1.6rem;
+    background: var(--c-navy);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+</style>
