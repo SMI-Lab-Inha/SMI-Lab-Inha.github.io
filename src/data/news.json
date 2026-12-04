@@ -22,16 +22,16 @@
     "date": "2026-11-24",
     "display": "24 November 2026",
     "title": "CableXSec paper accepted by Ocean Engineering",
-    "body": "Jae Hoon Seo’s paper “Global-to-local fatigue and fretting loading analysis of dynamic power cables for floating offshore wind turbines” was accepted for publication in Ocean Engineering on 24 November 2026, for a special issue on mooring and cable systems. It is the paper behind CableXSec, the lab’s Python library for the cross-section mechanics and fatigue of dynamic power cables, which is now public.",
-    "link": "/publications/journal-papers#paper-cable-global-local-fatigue-fretting",
-    "linkText": "Publication details",
+    "body": "Jae Hoon Seo’s paper “Global-to-local fatigue and fretting loading analysis of dynamic power cables for floating offshore wind turbines” was accepted for publication in Ocean Engineering on 24 November 2026, for a special issue on mooring and cable systems. It is the paper behind CableXSec, the lab’s Python library for the cross-section mechanics and fatigue of dynamic power cables, which is now public. The paper appears in volume 376, article 129821.",
+    "link": "https://doi.org/10.1016/j.oceaneng.2026.129821",
+    "linkText": "Read the paper",
     "image": "",
     "imageAlt": "",
     "ko": {
       "title": "CableXSec 논문, Ocean Engineering 게재 확정",
       "display": "2026년 11월 24일",
-      "body": "다이나믹 해저케이블(해상풍력 동적 전력선)의 피로·프레팅 하중을 글로벌 해석에서 국부 해석까지 연결해 평가한 논문 “Global-to-local fatigue and fretting loading analysis of dynamic power cables for floating offshore wind turbines”가 Ocean Engineering 계류·케이블 시스템 특별호에 게재 확정되었습니다. 연구실이 공개한 케이블 단면 해석 라이브러리 CableXSec의 바탕이 되는 연구입니다.",
-      "linkText": "논문 정보",
+      "body": "다이나믹 해저케이블(해상풍력 동적 전력선)의 피로·프레팅 하중을 글로벌 해석에서 국부 해석까지 연결해 평가한 논문 “Global-to-local fatigue and fretting loading analysis of dynamic power cables for floating offshore wind turbines”가 Ocean Engineering 계류·케이블 시스템 특별호에 게재 확정되었습니다. 연구실이 공개한 케이블 단면 해석 라이브러리 CableXSec의 바탕이 되는 연구입니다. 논문은 제376권(논문 번호 129821)로 출판되었습니다.",
+      "linkText": "논문 보기",
       "imageAlt": ""
     }
   },
