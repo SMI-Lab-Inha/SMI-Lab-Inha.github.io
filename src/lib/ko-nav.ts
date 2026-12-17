@@ -1,5 +1,5 @@
 // The Korean edition's menu, in the manner of the department site
-// naoe.inha.ac.kr: short unspaced top menus (연구실소개 · 연구분야 · 연구실적 ·
+// naoe.inha.ac.kr: short unspaced top menus (연구실소개 · 연구활동 · 연구실적 ·
 // 연구실소식 · 학생모집), not a translation of the English navigation. The
 // Korean site is its own site for Inha students and Korean industry (director,
 // 2026-12-03). Teaching and external links are deliberately not in it.
@@ -27,7 +27,9 @@ export const koNav: KoNavSection[] = [
     ],
   },
   {
-    label: '연구분야',
+    // Not 연구분야: that is the first page under it, and the menu read 연구분야 › 연구분야
+    // (director, 2026-12-17).
+    label: '연구활동',
     href: '/ko/research/',
     children: [
       { label: '연구분야', href: '/ko/research/research-areas/', note: '주요 연구분야 소개' },
