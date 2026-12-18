@@ -1,59 +1,55 @@
 ---
+// Alumni: former members and where they went next. Not only graduates — an
+// undergraduate researcher who moves on to industry is listed too (director,
+// 2026-12-18). Indexed once it has an entry.
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import AssetImage from '../components/AssetImage.astro';
 import { alumni } from '../data/content';
-
-const list = alumni;
-import { href, langOf } from '../lib/i18n';
-
-const lang = langOf(Astro.url);
-const ko = lang === 'ko';
 ---
 
 <Base
-  title={ko ? '졸업생' : 'Alumni'}
-  description={ko ? '인하대학교 조선해양공학과 SMI Lab에서 석사·박사 학위를 받은 졸업생의 학위논문과 진로를 소개합니다.' : 'MSc and PhD graduates of the SMI Lab and where they went next.'}
-  noindex
+  title="Alumni"
+  description="Former members of the SMI Lab at Inha University and where they went next, including dynamic power cable work carried into industry."
+  noindex={alumni.length === 0}
 >
-  <PageHeader eyebrow={ko ? '구성원' : 'Team'} title={ko ? '졸업생' : 'Alumni'} />
+  <PageHeader eyebrow="Team" title="Alumni" />
 
   <section class="section">
     <div class="wrap">
       {
-        list.length === 0 ? (
-          ko ? (
-            <div class="empty-state">
-              <p class="eyebrow">2025년 개설</p>
-              <h2>아직 졸업생이 없습니다</h2>
-              <p class="muted">
-                연구실은 2025년 3월에 문을 열었습니다. 첫 석사·박사 졸업생이 나오면 학위논문과
-                진로를 이곳에 소개하겠습니다.
-              </p>
-            </div>
-          ) : (
+        alumni.length === 0 ? (
           <div class="empty-state">
             <p class="eyebrow">Lab established in 2025</p>
             <h2>The first alumni will be listed here</h2>
             <p class="muted">
-              The lab was established in March 2025 and has no graduates yet. MSc and PhD
-              graduates will be listed here with their degree, thesis and next position.
+              The lab was established in March 2025. Former members will be listed here with
+              their work in the lab and their next position.
             </p>
           </div>
-          )
         ) : (
-          <ul class="list-plain alumni">
-            {list.map((a) => (
-              <li>
-                <span class="year">{a.year}</span>
-                <span>
-                  <strong>{a.name}</strong>
-                  {a.degree && <span class="muted"> · {a.degree}</span>}
-                  {a.thesis && <div class="thesis">{a.thesis}</div>}
-                  {a.now && <div class="muted">{ko ? '현재: ' : 'Now: '}{a.now}</div>}
-                </span>
-              </li>
+          <div class="grid alumni-grid">
+            {alumni.map((a) => (
+              <article class="card person">
+                {a.photo && (
+                  <AssetImage
+                    src={a.photo}
+                    alt={`Portrait of ${a.name}`}
+                    sizes="(min-width: 1000px) 250px, (min-width: 600px) 40vw, 100vw"
+                    widths={[240, 360, 480]}
+                  />
+                )}
+                <h2>{a.name}</h2>
+                {a.nameKo && <p class="name-ko" lang="ko">{a.nameKo}</p>}
+                {(a.degree || a.year) && (
+                  <p class="muted year">{[a.degree, a.year].filter(Boolean).join(', ')}</p>
+                )}
+                {a.topic && <p class="muted">{a.topic}</p>}
+                {a.thesis && <p class="thesis">{a.thesis}</p>}
+                {a.now && <p class="now">Now at {a.now}</p>}
+              </article>
             ))}
-          </ul>
+          </div>
         )
       }
     </div>
@@ -71,29 +67,50 @@ const ko = lang === 'ko';
     margin-top: 0;
   }
 
-  .alumni li {
-    display: grid;
-    grid-template-columns: 5rem 1fr;
-    gap: 1rem;
-    padding-block: 1rem;
-    border-top: 1px solid var(--c-border);
-    max-width: none;
+  /* auto-fill, not the shared auto-fit: a single card keeps the width of a
+     member card instead of stretching across the row. */
+  .alumni-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .person img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+    background: var(--c-bg-inset);
+  }
+
+  .person h2 {
+    font-size: 1.08rem;
+    margin-bottom: 0.1rem;
+  }
+
+  .person p {
+    margin-bottom: 0.35rem;
+  }
+
+  .person p:last-child {
+    margin-bottom: 0;
+  }
+
+  .name-ko {
+    font-family: var(--font-body);
+    color: var(--c-text-muted);
   }
 
   .year {
-    color: var(--c-text-muted);
+    font-size: 0.88rem;
   }
 
   .thesis {
     font-style: italic;
     color: var(--c-text-muted);
-    margin-top: 0.2rem;
   }
 
-  @media (max-width: 620px) {
-    .alumni li {
-      grid-template-columns: 1fr;
-      gap: 0.2rem;
-    }
+  .now {
+    font-weight: 600;
+    color: var(--c-accent);
   }
 </style>

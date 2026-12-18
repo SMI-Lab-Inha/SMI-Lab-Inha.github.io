@@ -50,6 +50,11 @@
           "label": "Current members",
           "href": "/team/current-members",
           "labelKo": "학생 연구원"
+        },
+        {
+          "label": "Alumni",
+          "href": "/team/alumni",
+          "labelKo": "졸업생"
         }
       ]
     },

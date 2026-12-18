@@ -24,6 +24,7 @@ export const koNav: KoNavSection[] = [
     children: [
       { label: '지도교수', href: '/ko/team/director/', note: '서재훈 교수 약력' },
       { label: '구성원', href: '/ko/team/current-members/', note: '학생 연구원과 연구 주제' },
+      { label: '졸업생', href: '/ko/team/alumni/', note: '졸업생의 진로' },
     ],
   },
   {

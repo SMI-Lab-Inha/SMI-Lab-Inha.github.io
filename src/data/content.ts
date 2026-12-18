@@ -27,12 +27,22 @@ export const memberSchema = z.object({
   ko: z.object({ topic: optionalText, role: optionalText }),
 });
 
+// Former members, not only graduates: an undergraduate researcher who goes on to
+// industry is listed too (director, 2026-12-18, superseding MSc/PhD only).
 export const alumniSchema = z.object({
   name: z.string().min(1),
+  nameKo: optionalText,
+  /** The role held in the lab, or the degree earned there. */
   degree: optionalText,
   year: optionalText,
+  topic: optionalText,
   thesis: optionalText,
   now: optionalText,
+  photo: optionalText,
+  // The Korean edition's wording. Written for Korean readers, not translated.
+  ko: z
+    .object({ degree: optionalText, topic: optionalText, thesis: optionalText, now: optionalText })
+    .default({ degree: '', topic: '', thesis: '', now: '' }),
 });
 
 export const publicationSchema = z.object({

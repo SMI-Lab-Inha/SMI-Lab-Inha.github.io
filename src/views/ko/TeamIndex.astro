@@ -6,7 +6,7 @@ import KoSub from '../../components/ko/KoSub.astro';
 import site from '../../data/site.json';
 import d from '../../data/director.json';
 import { telKo } from '../../lib/i18n';
-import { members } from '../../data/content';
+import { alumni, members } from '../../data/content';
 
 const tel = telKo(d.phone);
 ---
@@ -33,6 +33,7 @@ const tel = telKo(d.phone);
     <ul class="kt-cards">
       <li><a href="/ko/team/director/"><strong>지도교수</strong><span>{d.nameKo} 교수 약력과 연구자 정보</span></a></li>
       <li><a href="/ko/team/current-members/"><strong>구성원</strong><span>학생 연구원과 연구 주제</span></a></li>
+      {alumni.length > 0 && <li><a href="/ko/team/alumni/"><strong>졸업생</strong><span>연구실을 거친 구성원의 진로</span></a></li>}
     </ul>
   </KoSub>
 </Base>
@@ -40,7 +41,7 @@ const tel = telKo(d.phone);
 <style>
   .kt-cards {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;

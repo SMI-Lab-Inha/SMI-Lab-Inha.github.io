@@ -1,33 +1,117 @@
 ---
-// 졸업생: MSc and PhD graduates only (director, 2026-11-04). Empty until the
-// first graduates, and noindex while it is.
+// 졸업생: former members and where they went, in the card form of the 구성원
+// page. Not only graduates — an undergraduate researcher who moves on to
+// industry is listed too (director, 2026-12-18). Indexed once it has an entry.
 import Base from '../../layouts/Base.astro';
 import KoSub from '../../components/ko/KoSub.astro';
+import AssetImage from '../../components/AssetImage.astro';
 import { alumni } from '../../data/content';
 ---
 
 <Base
   title="졸업생"
-  description="인하대학교 조선해양공학과 SMI Lab에서 석사·박사 학위를 받은 졸업생의 학위논문과 진로를 소개합니다."
-  noindex
+  description="인하대학교 조선해양공학과 SMI Lab 졸업생의 연구 주제와 진로를 소개합니다."
+  noindex={alumni.length === 0}
 >
   <KoSub title="졸업생">
     {alumni.length === 0 ? (
       <p class="k-intro">
-        연구실은 2025년 3월에 문을 열었습니다. 첫 석사·박사 졸업생이 나오면 학위논문과 진로를 이곳에
+        연구실은 2025년 3월에 문을 열었습니다. 연구실을 거친 구성원의 연구 주제와 진로를 이곳에
         소개하겠습니다.
       </p>
     ) : (
-      <div class="k-table-wrap">
-        <table class="k-table k-table--stack">
-          <thead><tr><th scope="col">졸업 연도</th><th scope="col">성명</th><th scope="col">학위</th><th scope="col">학위논문</th><th scope="col">현재</th></tr></thead>
-          <tbody>
-            {alumni.map((a) => (
-              <tr><td class="k-c">{a.year}</td><td class="k-c" data-label="성명">{a.name}</td><td class="k-c" data-label="학위">{a.degree}</td><td data-label="학위논문">{a.thesis}</td><td data-label="현재">{a.now}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ul class="ka-list">
+        {alumni.map((a) => (
+          <li class="person">
+            <div class="ka-photo">
+              {a.photo && (
+                <AssetImage
+                  src={a.photo}
+                  alt={`${a.nameKo || a.name} 사진`}
+                  sizes="(min-width: 600px) 140px, 120px"
+                  widths={[240, 360]}
+                />
+              )}
+            </div>
+            <div class="ka-info">
+              <h2>{a.nameKo || a.name}</h2>
+              <dl>
+                {a.ko.degree && <div><dt>구분</dt><dd>{a.ko.degree}</dd></div>}
+                {a.year && <div><dt>연도</dt><dd>{a.year}</dd></div>}
+                {a.ko.topic && <div><dt>연구분야</dt><dd>{a.ko.topic}</dd></div>}
+                {a.ko.thesis && <div><dt>학위논문</dt><dd>{a.ko.thesis}</dd></div>}
+                {a.ko.now && <div><dt>진로</dt><dd>{a.ko.now}</dd></div>}
+              </dl>
+            </div>
+          </li>
+        ))}
+      </ul>
     )}
   </KoSub>
 </Base>
+
+<style>
+  .ka-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .person {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.1rem;
+    padding: 1.1rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--ko-radius);
+  }
+  .ka-photo {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--c-bg-inset);
+  }
+  .ka-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ka-info h2 {
+    display: inline-block;
+    margin: 0 0.5rem 0.6rem 0;
+    font-size: 1.2rem;
+  }
+  .ka-info dl {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .ka-info dl div {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    gap: 0.4rem;
+    padding-block: 0.3rem;
+    border-top: 1px solid var(--c-border);
+  }
+  .ka-info dt {
+    color: var(--c-text-muted);
+    font-weight: 600;
+  }
+  .ka-info dd {
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1100px) {
+    .ka-list {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 420px) {
+    .person {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+  }
+</style>
