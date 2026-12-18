@@ -34,7 +34,9 @@ export const alumniSchema = z.object({
   nameKo: optionalText,
   /** The role held in the lab, or the degree earned there. */
   degree: optionalText,
-  year: optionalText,
+  /** Month joined the lab and month of graduation, as YYYY-MM, or empty. */
+  joined: z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}$/)]).default(''),
+  graduated: z.union([z.literal(''), z.string().regex(/^\d{4}-\d{2}$/)]).default(''),
   topic: optionalText,
   thesis: optionalText,
   now: optionalText,
@@ -208,6 +210,13 @@ export const linkGroupSchema = z.object({
 
 export const members = z.array(memberSchema).parse(membersRaw);
 export const alumni = z.array(alumniSchema).parse(alumniRaw);
+
+/** True once the graduation month is over, judged at build time; until then the
+ *  pages say "graduating" (졸업 예정), and the next deploy after it flips them. */
+export function hasGraduated(ym: string, now = new Date()): boolean {
+  const [y, m] = ym.split('-').map(Number);
+  return now >= new Date(y, m, 1);
+}
 export const publications = z.array(publicationSchema).parse(publicationsRaw);
 export const publicationTags = z.array(z.string().min(1)).parse(publicationTagsRaw);
 export const projects = z.array(projectSchema).parse(projectsRaw);

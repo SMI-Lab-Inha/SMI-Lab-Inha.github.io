@@ -5,7 +5,8 @@
 import Base from '../../layouts/Base.astro';
 import KoSub from '../../components/ko/KoSub.astro';
 import AssetImage from '../../components/AssetImage.astro';
-import { alumni } from '../../data/content';
+import { alumni, hasGraduated } from '../../data/content';
+import { longDate } from '../../lib/i18n';
 ---
 
 <Base
@@ -37,7 +38,10 @@ import { alumni } from '../../data/content';
               <h2>{a.nameKo || a.name}</h2>
               <dl>
                 {a.ko.degree && <div><dt>구분</dt><dd>{a.ko.degree}</dd></div>}
-                {a.year && <div><dt>연도</dt><dd>{a.year}</dd></div>}
+                {a.joined && <div><dt>합류</dt><dd>{longDate(a.joined, 'ko')}</dd></div>}
+                {a.graduated && (
+                  <div><dt>졸업</dt><dd>{longDate(a.graduated, 'ko')}{hasGraduated(a.graduated) ? '' : ' 예정'}</dd></div>
+                )}
                 {a.ko.topic && <div><dt>연구분야</dt><dd>{a.ko.topic}</dd></div>}
                 {a.ko.thesis && <div><dt>학위논문</dt><dd>{a.ko.thesis}</dd></div>}
                 {a.ko.now && <div><dt>진로</dt><dd>{a.ko.now}</dd></div>}

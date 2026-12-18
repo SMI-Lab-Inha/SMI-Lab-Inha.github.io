@@ -5,7 +5,8 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import AssetImage from '../components/AssetImage.astro';
-import { alumni } from '../data/content';
+import { alumni, hasGraduated } from '../data/content';
+import { longDate } from '../lib/i18n';
 ---
 
 <Base
@@ -41,12 +42,19 @@ import { alumni } from '../data/content';
                 )}
                 <h2>{a.name}</h2>
                 {a.nameKo && <p class="name-ko" lang="ko">{a.nameKo}</p>}
-                {(a.degree || a.year) && (
-                  <p class="muted year">{[a.degree, a.year].filter(Boolean).join(', ')}</p>
+                {a.degree && (
+                  <p class="muted year">
+                    {a.degree}{a.joined && `, joined ${longDate(a.joined, 'en')}`}
+                  </p>
+                )}
+                {a.graduated && (
+                  <p class="muted year">
+                    {hasGraduated(a.graduated) ? 'Graduated' : 'Graduating'} {longDate(a.graduated, 'en')}
+                  </p>
                 )}
                 {a.topic && <p class="muted">{a.topic}</p>}
                 {a.thesis && <p class="thesis">{a.thesis}</p>}
-                {a.now && <p class="now">Now at {a.now}</p>}
+                {a.now && <p class="now">Next position: {a.now}</p>}
               </article>
             ))}
           </div>
